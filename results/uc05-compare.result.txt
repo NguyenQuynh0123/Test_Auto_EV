@@ -1,0 +1,14 @@
+===== KẾT QUẢ TEST SO SÁNH =====
+
+SS01: So sánh 3 sản phẩm: PASS ✅
+SS02: So sánh ít hơn tối thiểu: PASS ✅
+SS03: So sánh nhiều hơn 5 sản phẩm: PASS ✅
+SS04: Thêm sản phẩm khi so sánh: PASS ✅
+SS05: Thay đổi thứ tự sản phẩm: FAIL ❌
+
+    ===== TỔNG KẾT =====
+    Tổng test case: 5
+    ✅ Passed: 4
+    ❌ Failed: 1
+    Tỷ lệ thành công: 80.0%
+    

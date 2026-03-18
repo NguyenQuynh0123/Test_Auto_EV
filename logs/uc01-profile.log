@@ -1,0 +1,202 @@
+===== TEST QUẢN LÝ HỒ SƠ CÁ NHÂN =====
+🔐 Đăng nhập...
+
+🔐 Đăng nhập...
+
+----- CN01: Cập nhật nhiều trường thông tin hợp lệ -----
+Dữ liệu: Họ tên="Nguyễn Như Quỳnh", Địa chỉ="Ninh Bình Việt Nam", CMND="3463575357"
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Nguyễn Như Quỳnh
+✅ Đã nhập địa chỉ: Ninh Bình Việt Nam
+✅ Đã nhập số CMND: 3463575357
+✅ Đã click: nút Lưu thay đổi
+✅ Hiển thị thông báo thành công
+✅ Đã click: nút Xem thông tin
+✅ Đã lấy họ tên hiển thị: Nguyễn Như Quỳnh
+✅ Họ tên đã xác minh: Nguyễn Như Quỳnh
+✅ Đã lấy địa chỉ hiển thị: Ninh Bình Việt Nam
+✅ Địa chỉ đã xác minh: Ninh Bình Việt Nam
+✅ Đã lấy CMND hiển thị: ***5357
+✅ CMND đã xác minh (4 số cuối): 5357
+✅ PASS: Cập nhật nhiều trường thông tin hợp lệ
+
+----- CN02: Chỉ cập nhật Họ và tên hợp lệ -----
+Dữ liệu: Họ tên="Lê Hà"
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Lê Hà
+✅ Đã click: nút Lưu thay đổi
+✅ Hiển thị thông báo thành công
+✅ Đã click: nút Xem thông tin
+✅ Đã lấy họ tên hiển thị: Lê Hà
+✅ PASS: Chỉ cập nhật Họ và tên hợp lệ - Họ tên đã được cập nhật thành công
+
+----- CN03: Chỉ cập nhật Địa chỉ hợp lệ -----
+Dữ liệu: Địa chỉ="Phường Đức Thắng Quận Bắc Từ Liêm"
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập địa chỉ: Phường Đức Thắng Quận Bắc Từ Liêm
+✅ Đã click: nút Lưu thay đổi
+✅ Hiển thị thông báo thành công
+✅ Đã click: nút Xem thông tin
+✅ Đã lấy địa chỉ hiển thị: Phường Đức Thắng Quận Bắc Từ Liêm
+✅ PASS: Chỉ cập nhật Địa chỉ hợp lệ - Địa chỉ đã được cập nhật thành công
+
+----- CN04: Chỉ cập nhật Số CMND/CCCD hợp lệ -----
+Dữ liệu: Số CMND/CCCD="90345556598"
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập số CMND: 90345556598
+✅ Đã click: nút Lưu thay đổi
+✅ Hiển thị thông báo thành công
+✅ Đã click: nút Xem thông tin
+✅ Đã lấy CMND hiển thị: ***6598
+✅ PASS: Chỉ cập nhật Số CMND/CCCD hợp lệ - CMND đã được cập nhật thành công (4 số cuối: 6598)
+
+----- CN05: Chỉ upload avatar hợp lệ -----
+Dữ liệu: Ảnh="C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhHopLe.jpg"
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã upload ảnh: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhHopLe.jpg
+⚠️ Không tìm thấy thông báo upload thành công, tiếp tục...
+✅ Avatar tại trang xem thông tin sau reload: http://localhost:9190/uploads/images/c079d9a3-c9cd-4a95-b964-493c6ba8a24d.jpg
+✅ Đã click: nút Chỉnh sửa
+✅ Avatar preview trên trang chỉnh sửa: http://localhost:9190/uploads/images/c079d9a3-c9cd-4a95-b964-493c6ba8a24d.jpg
+✅ PASS: Chỉ upload avatar hợp lệ - Avatar đã được upload và đồng bộ thành công sau reload
+
+----- CN06: Xóa avt và upload ảnh mới -----
+Dữ liệu: Ảnh="C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhHopLe2.jpg"
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã click: nút Xóa avt
+✅ Đã upload ảnh: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhHopLe2.jpg
+⚠️ Không tìm thấy thông báo upload thành công, tiếp tục...
+✅ Đã click: nút Xem thông tin
+✅ Avatar tại trang xem thông tin sau reload: http://localhost:9190/uploads/images/a971c9bd-414d-498c-8d0b-04d6cf0cca96.jpg
+✅ Đã click: nút Chỉnh sửa
+✅ Avatar preview trên trang chỉnh sửa: http://localhost:9190/uploads/images/a971c9bd-414d-498c-8d0b-04d6cf0cca96.jpg
+✅ PASS: Xóa avt và upload ảnh mới - Avatar đã được xóa và upload mới thành công, đồng bộ sau reload
+
+----- CN07: Kiểm tra Hủy chỉnh sửa hồ sơ -----
+Dữ liệu: Họ tên mới="Nguyễn Văn Test"
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+📝 Giá trị gốc - Họ tên: "Lê Hà", Địa chỉ: "Phường Đức Thắng Quận Bắc Từ Liêm", CMND: "90345556598"
+✅ Đã nhập họ tên mới: Nguyễn Văn Test
+📜 Đã cuộn xuống 100px
+✅ Đã click: nút Hủy thay đổi
+❌ Không thể click nút Xem thông tin: element click intercepted: Element <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 rounded-b-none">...</button> is not clickable at point (406, 20). Other element would receive the click: <div class="flex items-center gap-8">...</div>
+  (Session info: chrome=145.0.7632.160)
+❌ Lỗi: element click intercepted: Element <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 rounded-b-none">...</button> is not clickable at point (406, 20). Other element would receive the click: <div class="flex items-center gap-8">...</div>
+  (Session info: chrome=145.0.7632.160)
+
+----- CN08: Không cập nhật trường nào -----
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã click: nút Lưu thay đổi
+✅ PASS: Không cập nhật trường nào - Hiển thị thông báo validation
+
+----- CN09: Xóa và để trống tất cả các trường thông tin -----
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã click: nút Lưu thay đổi
+✅ PASS: Xóa và để trống tất cả các trường thông tin - Hiển thị thông báo validation khi để trống tất cả
+
+----- CN10: Họ tên vượt quá 100 ký tự -----
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Thiên nhiên luôn là nguồn cảm hứng vô tận khi đặt tên cho con gái. Những cái tên lấy cảm hứng từ trời, biển, sông, hoa lá.
+✅ Đã nhập địa chỉ: Ninh Bình Việt Nam
+✅ Đã nhập số CMND: 3463575357
+✅ Đã click: nút Lưu thay đổi
+✅ PASS: Họ tên vượt quá 100 ký tự - Hiển thị thông báo "Họ tên không được vượt quá 100 ký tự"
+
+----- CN11: Địa chỉ vượt quá 500 ký tự -----
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Nguyễn Như Quỳnh
+✅ Đã nhập địa chỉ: Địa chỉ là tập hợp thông tin cố định (số nhà, tên đường, khu vực) dùng để xác định vị trí vật lý của nhà, căn hộ, hoặc đất đai. Nó giúp định vị, giao hàng, và tìm kiếm trên các bản đồ số như Google Maps. Hiện nay có thêm địa chỉ số (dãy số thay thế địa chỉ vật lý) và tọa độ GPS.Địa chỉ là tập hợp thông tin cố định (số nhà, tên đường, khu vực) dùng để xác định vị trí vật lý của nhà, căn hộ, hoặc đất đai. Nó giúp định vị, giao hàng, và tìm kiếm trên các bản đồ số như Google Maps. Hiện nay có thêm địa chỉ số (dãy số thay thế
+✅ Đã nhập số CMND: 3463575357
+✅ Đã click: nút Lưu thay đổi
+✅ PASS: Địa chỉ vượt quá 500 ký tự - Hiển thị thông báo "Địa chỉ không được vượt quá 500 ký tự"
+
+----- CN12: CMND/CCCD không hợp lệ (chứa ký tự đặc biệt/ không đủ 9 chữ số hoặc vượt quá 12 chữ số) -----
+
+--- Kiểm tra với idNumber: 0912345 ---
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Nguyễn Như Quỳnh
+✅ Đã nhập địa chỉ: Ninh Bình Việt Nam
+✅ Đã nhập số CMND: 0912345
+✅ Đã click: nút Lưu thay đổi
+✅ PASS: Hiển thị thông báo "Số CMND/CCCD phải có 9-12 chữ số" cho 0912345
+
+--- Kiểm tra với idNumber: 01234567890121223 ---
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Nguyễn Như Quỳnh
+✅ Đã nhập địa chỉ: Ninh Bình Việt Nam
+✅ Đã nhập số CMND: 01234567890121223
+✅ Đã click: nút Lưu thay đổi
+✅ PASS: Hiển thị thông báo "Số CMND/CCCD phải có 9-12 chữ số" cho 01234567890121223
+
+--- Kiểm tra với idNumber: 123445sdfsdv ---
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Nguyễn Như Quỳnh
+✅ Đã nhập địa chỉ: Ninh Bình Việt Nam
+✅ Đã nhập số CMND: 123445sdfsdv
+✅ Đã click: nút Lưu thay đổi
+✅ PASS: Hiển thị thông báo "Số CMND/CCCD phải có 9-12 chữ số" cho 123445sdfsdv
+
+----- CN13: Upload ảnh sai định dạng (khác JPG, JPEG, PNG) -----
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Nguyễn Như Quỳnh
+✅ Đã nhập địa chỉ: Ninh Bình Việt Nam
+✅ Đã nhập số CMND: 3463575357
+✅ Đã upload ảnh: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhSaiDinhDang.txt
+✅ PASS: Upload ảnh sai định dạng (khác JPG, JPEG, PNG) - Hiển thị thông báo "Vui lòng chọn file ảnh"
+
+----- CN14: Upload ảnh quá dung lượng (>5MB) -----
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+✅ Đã click: nút Chỉnh sửa
+✅ Đã nhập họ tên: Gia Huy
+✅ Đã nhập địa chỉ: Đà Nẵng
+✅ Đã nhập số CMND: 0463575357
+✅ Đã upload ảnh: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhTren5MB.jpg
+✅ PASS: Upload ảnh quá dung lượng (>5MB) - Hiển thị thông báo "Kích thước ảnh không được vượt quá 5MB"
+
+----- CN15: Xóa avatar nhưng không upload ảnh mới -----
+✅ Đã click: nút menu profile
+✅ Đã click: menu Trang cá nhân
+📸 Avatar gốc: http://localhost:9190/uploads/images/a971c9bd-414d-498c-8d0b-04d6cf0cca96.jpg
+✅ Đã click: nút Chỉnh sửa
+✅ Đã click: nút Xóa avt
+✅ Đã click: nút Lưu thay đổi
+✅ PASS: Xóa avatar nhưng không upload ảnh mới - Hiển thị thông báo "Vui lòng thay đổi ít nhất một trường thông tin"
+✅ Hoàn thành các test đã triển khai
+
+===== TỔNG KẾT =====
+Tổng test case: 15
+✅ Passed: 14
+❌ Failed: 1
+Tỷ lệ thành công: 93.3%
+🏁 Đã đóng trình duyệt

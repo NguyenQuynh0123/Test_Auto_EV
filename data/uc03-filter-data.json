@@ -1,0 +1,189 @@
+{
+  "testCases": [
+    {
+      "id": "BL1",
+      "name": "Chỉ lọc theo danh mục",
+      "data": {
+        "category": "Xe điện"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo 1 danh mục đã chọn"
+    },
+    {
+      "id": "BL2",
+      "name": "Chỉ lọc theo Thương hiệu",
+      "data": {
+        "brand": "Honda"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo 1 thương hiệu đã chọn"
+    },
+    {
+      "id": "BL3",
+      "name": "Chỉ lọc theo Model",
+      "data": {
+        "model": "Theon"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo 1 model đã chọn"
+    },
+    {
+      "id": "BL4",
+      "name": "Chỉ lọc theo Địa điểm",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vào ô input nhập địa điểm: //input[@placeholder='VD: Hà Nội, TP.HCM...'] 2.Nhập giá trị 3. Quan sát sản phẩm tự hiện sau vài giây số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "location": "Hà Nội"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo 1 địa điểm đã chọn"
+    },
+    {
+      "id": "BL5",
+      "name": "Chỉ lọc theo Khoảng giá Từ",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vào ô input nhập giá đó có xpath là (//input[@placeholder='Từ'])[1] 2. Nhập giá vào 3.số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "priceMin": "32000000"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo mức giá lớn hơn hoặc bằng mức giá đã chọn"
+    },
+    {
+      "id": "BL6",
+      "name": "Chỉ lọc theo khoảng giá Đến",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vao ô nhập giá có xpath (//input[@placeholder='Đến'])[1] 2. Nhập giá trị vào ô đó 3.số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "priceMax": "20000000"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo mức giá nhỏ hơn hoặc bằng mức giá đã chọn"
+    },
+    {
+      "id": "BL7",
+      "name": "Chỉ lọc theo Năm sản xuất từ",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vào ô nhập năm sản suất từ có xpath là //label[contains(normalize-space(),'Năm sản xuất')]/following::input[@placeholder='Từ'][1] 2. Nhập data 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "yearFrom": "2023"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo năm từ năm đã chọn"
+    },
+    {
+      "id": "BL8",
+      "name": "Chỉ lọc theo Năm sản xuất đến",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Clcik vào ô Nhập năm sản xuất đến: //label[contains(normalize-space(),'Năm sản xuất')]/following::input[@placeholder='Đến'][1] 2. Nhập data 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "yearTo": "2023"
+      },
+      "expected": "Danh sách sản phẩm hiển thị từ năm đã chọn trở về trước"
+    },
+    {
+      "id": "BL9",
+      "name": "Chỉ lọc theo Dung lượng pin Từ",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Clcik vào ô nhập dung lượng pin từ //label[contains(normalize-space(),'Dung lượng pin')]/following::input[@placeholder='Từ'][1] 2. Nhập data 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "batteryFrom": "4"
+      },
+      "expected": "Danh sách sản phẩm hiển thị lớn hơn hoặc bằng dung lượng pin đã chọn"
+    },
+    {
+      "id": "BL10",
+      "name": "Chỉ lọc theo Dung lượng pin Đến",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Clcik vào ô nhập dung lượng pin đến : //label[contains(normalize-space(),'Dung lượng pin')]/following::input[@placeholder='Đến'][1] 2. Nhập data 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "batteryTo": "4"
+      },
+      "expected": "Danh sách sản phẩm hiển thị nhỏ hơn hoặc bằng dung lượng pin đã chọn"
+    },
+    {
+      "id": "BL11",
+      "name": "Chỉ lọc theo tình trạng",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Mở dropdown của tình trạng có//label[contains(text(),'Tình trạng')]/following-sibling::button[@role=\"combobox\"] 2. Chọn tình trạng có xpath : //div[@role='option']//span[normalize-space()='Đã sử dụng - Như mới'] 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "status": "Đã sử dụng - Như mới"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo 1 tình trạngđã chọn"
+    },
+    {
+      "id": "BL12",
+      "name": "Chỉ lọc theo loại đăng",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Mở dropdown loại đăng có///label[contains(text(),'Loại đăng')]/following-sibling::button[@role=\"combobox\"] 2. Chọn loại đăng có xpath : //div[@role='option']//span[contains(normalize-space(.),'Mua bán thường')] 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "postType": "Mua bán thường"
+      },
+      "expected": "Danh sách sản phẩm hiển thị theo 1 loại đăng đã chọn"
+    },
+    {
+      "id": "BL13",
+      "name": "Lọc theo nhiều tiêu chí kết hợp",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Mở dropdown của danh mục có ://label[contains(text(),'Danh mục')]/following-sibling::button[@role=\"combobox\"] 2. Chọn xe điện có xpath : //div[@role='option']//span[normalize-space()='Xe điện'], nhập data 3. Click vào ô input có xpath : //input[@placeholder='VD: VinFast, Tesla...'] Nhập giá trị vào ô input 4. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "category": "Xe điện",
+        "brand": "Honda"
+      },
+      "expected": "Chỉ hiển thị sản phẩm thỏa mãn tất cả các tiêu chí lọc"
+    },
+    {
+      "id": "BL14",
+      "name": "Điều chỉnh bộ lọc nhiều lần",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vao ô nhập giá có xpath (//input[@placeholder='Đến'])[1] 2. Nhập giá trị lần 1 vào ô đó 3. Quan sát số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span 4. nhập lại giá trị lần 2 vào ô giá 5.quan sát sau khi đã thay đổi số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "priceFrom1": "10000000",
+        "priceFrom2": "70000000"
+      },
+      "expected": "Danh sách sản phẩm được cập nhật đúng theo bộ lọc mới nhất"
+    },
+    {
+      "id": "BL15",
+      "name": "Xóa toàn bộ tiêu chí lọc",
+      "steps": "1. Mở dropdown của danh mục có ://label[contains(text(),'Danh mục')]/following-sibling::button[@role=\"combobox\"] 2. Chọn xe điện có xpath : //div[@role='option']//span[normalize-space()='Xe điện'] 3 .Xóa nội dung của 1 tiêu chí lọc bằng nút //button[normalize-space()='Xóa'] 3. Quan sát số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
+      "data": {
+        "category": "Xe điện"
+      },
+      "expected": "Tất cả tiêu chí lọc được xóa. Danh sách sản phẩm quay về trạng thái mặc định ban đầu"
+    },
+    {
+      "id": "BL16",
+      "name": "Lưu bộ lọc",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Mở dropdown của tình trạng có//label[contains(text(),'Tình trạng')]/following-sibling::button[@role=\"combobox\"] 2. Chọn tình trạng có xpath : //div[@role='option']//span[normalize-space()='Đã sử dụng - Như mới'] 3. Chọn \"Lưu bộ lọc\" xpath : nút lưu bộ lọc: //button[contains(text(),'Lưu bộ lọc')] 4. Đợi popup hiện ra nhập tên \" Bộ lọc 1\" xpath ô nhập : //input[@id='filter-name'] 5. Nhấn \"Lưu bộ lọc\" có xpath //button[normalize-space()='Lưu']",
+      "data": {
+        "filterName": "Bộ lọc 1"
+      },
+      "expected": "Bộ lọc lưu thành công, hiển thị thông báo \"Đã lưu bộ lọc thành công\". Bộ lọc xuất hiện trong danh sách Bộ lọc đã lưu"
+    },
+    {
+      "id": "BL17",
+      "name": "Sử dụng lại bộ lọc đã lưu",
+      "steps": "1. chọn 1 trong số các bộ lọc đã lưu có xpath là //div[contains(@class,'max-h') and contains(@class,'overflow-y-auto')]//div[contains(@class,'group') and contains(@class,'p-2')] 2. Quan sát danh sách bộ lọc",
+      "data": {},
+      "expected": "Các tiêu chí của bộ lọc được tự động áp dụng. Danh sách sản phẩm hiển thị đúng theo bộ lọc đã lưu"
+    },
+    {
+      "id": "BL18",
+      "name": "Xóa bộ lọc đã lưu",
+      "steps": "1.Di chuột đến bộ lọc muốn xóa, chờ nó hiện ra icon ba chấm 2. Nhấn icon More options (⋮) của bộ lọc muốn xóa 3. click Xóa 4. Quan sát bộ lọc bị xóa khỏi danh sách",
+      "data": {},
+      "expected": "Bộ lọc bị xóa khỏi danh sách. Danh sách bộ lọc được cập nhật"
+    },
+    {
+      "id": "BL19",
+      "name": "Đổi tên bộ lọc",
+      "steps": "1.Di chuột đến bộ lọc muốn đổi tên, chờ nó hiện ra icon ba chấm 2. Nhấn icon More options (⋮) của bộ lọc muốn đổi tên 3. click đổi tên 4.Chờ popup hiện ra 5. Nhập tên vào ô xpath //input[@id='edit-filter-name'] 6. Click nút lưu có xpath là //button[normalize-space()='Lưu'] 5. Quan sát danh sách bộ lọc",
+      "data": {
+        "newFilterName": "Bộ lọc đổi tên"
+      },
+      "expected": "Hiển thị thông báo \"Đã cập nhật tên bộ lọc\". Tên mới được cập nhật trong danh sách"
+    },
+    {
+      "id": "BL20",
+      "name": "Giá trị bộ lọc không hợp lệ",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vào ô input nhập giá đó có xpath là (//input[@placeholder='Từ'])[1] 2. Nhập 5000000000 3. Click vao ô nhập giá có xpath (//input[@placeholder='Đến'])[1] 2. Nhập giá trị 1000000 3.Quan sát kết quả hiển thị",
+      "data": {
+        "priceFrom": "5000000000",
+        "priceTo": "1000000"
+      },
+      "expected": "Hiển thị thông báo lỗi cho tiêu chí không hợp lệ không hiển thị ra danh sách nào"
+    },
+    {
+      "id": "BL21",
+      "name": "Lưu bộ lọc không thành công",
+      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Mở dropdown của tình trạng có//label[contains(text(),'Tình trạng')]/following-sibling::button[@role=\"combobox\"] 2. Chọn tình trạng có xpath : //div[@role='option']//span[normalize-space()='Đã sử dụng - Như mới'] 3. Chọn \"Lưu bộ lọc\" xpath : nút lưu bộ lọc: //button[contains(text(),'Lưu bộ lọc')] 4. Đợi popup hiện ra nhập tên đã tồn tại trong bộ lọc xpath ô nhập : //input[@id='filter-name'] 5. Nhấn \"Lưu bộ lọc\" có xpath //button[normalize-space()='Lưu']",
+      "data": {
+        "existingFilterName": "Bộ lọc"
+      },
+      "expected": "Hiển thị thông báo lỗi \" Tên bộ lọc đã tồn tại, vui lòng chọn tên khác\""
+    }
+  ]
+}

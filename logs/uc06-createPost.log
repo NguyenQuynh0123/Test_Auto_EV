@@ -1,0 +1,348 @@
+===== TEST TẠO BÀI ĐĂNG =====
+🔐 Đăng nhập...
+
+🔐 Đăng nhập...
+
+🧪 Chạy test case: TB01 - Tạo bài đăng Xe điện hợp lệ
+✅ Đã mở trang chủ
+💰 Credit ban đầu: 3184
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Hyundai Ioniq 5
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 500000000
+✅ Đã nhập địa điểm: Hà Nội
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Đã nhập thương hiệu: Hyundai
+✅ Đã nhập model: Hyundai Ioniq 5
+✅ Đã nhập dung lượng pin: 58
+✅ Đã nhập SOH: 90
+✅ Đã nhập số lần sạc: 5
+✅ Đã nhập năm sản xuất: 2023
+✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+✅ Đã nhập số km: 100
+✅ Đã nhấn Tiếp theo (Bước 2)
+✅ Đã upload ảnh product: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\Ảnh xe, soh\Hyundai Ioniq 5.jpg
+✅ Đã upload ảnh soh: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\Ảnh xe, soh\Hyundai Ioniq 5-km.png
+✅ Đã upload ảnh sản phẩm và ảnh SOH/KM
+✅ Đã nhấn Tiếp theo (Bước 3)
+✅ Đã chọn gói Luxury
+✅ Đã nhấn Gửi để duyệt
+✅ Thông báo: Gửi bài đăng thành công
+✅ Trạng thái bài đăng: Chờ duyệt
+💰 Credit sau: 3184
+✅ Test case PASSED
+
+🧪 Chạy test case: TB02 - Tạo bài đăng Pin hợp lệ
+✅ Đã mở trang chủ
+💰 Credit ban đầu: 3184
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Pin
+✅ Đã nhập tiêu đề: Pin điện VinFast VF 6
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 15000000
+✅ Đã nhập địa điểm: Hà Nội
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Đã nhập thương hiệu: VinFast
+✅ Đã nhập model: VinFast VF 6
+✅ Đã nhập dung lượng pin: 59.6
+✅ Đã nhập số lần sạc: 5
+✅ Đã nhập năm sản xuất: 2023
+✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+✅ Đã nhấn Tiếp theo (Bước 2)
+✅ Đã upload ảnh product: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\Ảnh xe, soh\Pin-xe-o-to-dien-vinfast-vf6.png
+✅ Đã upload ảnh soh: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\Ảnh xe, soh\Pin-xe-o-to-dien-vinfast-vf6-SOH.png
+✅ Đã upload ảnh sản phẩm và ảnh SOH/KM
+✅ Đã nhấn Tiếp theo (Bước 3)
+✅ Đã chọn gói Luxury
+✅ Đã nhấn Gửi để duyệt
+✅ Thông báo: Gửi bài đăng thành công
+✅ Trạng thái bài đăng: Chờ duyệt
+💰 Credit sau: 3184
+✅ Test case PASSED
+
+🧪 Chạy test case: TB03 - Tạo bài khi nhập các trường bắt buộc
+✅ Đã mở trang chủ
+💰 Credit ban đầu: 3184
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: vinfast vf5
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 500000
+✅ Đã nhập địa điểm: Hà Nội
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Đã nhập thương hiệu: vinfast
+✅ Đã nhập model: vinfast vf5
+✅ Đã nhập dung lượng pin: 34
+✅ Đã nhập năm sản xuất: 2022
+✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+✅ Đã nhập số km: 10
+✅ Đã nhấn Tiếp theo (Bước 2)
+✅ Đã upload ảnh product: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\Ảnh xe, soh\vinfast vf5.png
+✅ Đã upload ảnh soh: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\Ảnh xe, soh\vinfast vf5-km.png
+✅ Đã upload ảnh sản phẩm và ảnh SOH/KM
+✅ Đã nhấn Tiếp theo (Bước 3)
+✅ Đã chọn gói Luxury
+✅ Đã nhấn Gửi để duyệt
+✅ Thông báo: Gửi bài đăng thành công
+✅ Trạng thái bài đăng: Chờ duyệt
+💰 Credit sau: 3184
+✅ Test case PASSED
+
+🧪 Chạy test case: TB04 - Không chọn Loại sản phẩm
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+⏭️  Bỏ qua bước chọn loại sản phẩm
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 800000000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Thông báo lỗi xuất hiện: Thiếu thông tin
+✅ Test case PASSED
+
+🧪 Chạy test case: TB05 - Để trống Tiêu đề
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Tiêu đề để trống
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 800000000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Thông báo lỗi xuất hiện: Tiêu đề phải có ít nhất 10 ký tự
+✅ Test case PASSED
+
+🧪 Chạy test case: TB06 - Để trống Mô tả chi tiết
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Mô tả để trống
+✅ Đã nhập giá: 800000000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Thông báo lỗi xuất hiện: Mô tả phải có ít nhất 50 ký tự
+✅ Test case PASSED
+
+🧪 Chạy test case: TB07 - Mô tả chi tiết không hợp lệ
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả không hợp lệ: Bao gồm động cơ điện (20 ký tự)
+✅ Đã nhập giá: 800000000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Thông báo lỗi xuất hiện: 
+✅ Test case PASSED
+
+🧪 Chạy test case: TB08 - Để trống Giá bán
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả
+✅ Giá để trống
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Thông báo lỗi xuất hiện: Vui lòng nhập giá hợp lệ (lớn hơn 0)
+✅ Test case PASSED
+
+🧪 Chạy test case: TB09 - Giá bán không hợp lệ (3 variations)
+
+  --- Variation 1: price="0" ---
+  ✅ Đã mở trang chủ
+  ✅ Đã click Đăng tin
+  ✅ Đã chọn loại sản phẩm: Xe điện
+  ✅ Đã nhập tiêu đề
+  ✅ Đã nhập mô tả
+  ✅ Đã nhập giá: 0
+  ✅ Đã nhập địa điểm
+  ✅ Đã nhấn Tiếp theo (Bước 1)
+  ✅ Variation 1 PASSED - Lỗi: Vui lòng nhập giá hợp lệ (lớn hơn 0)
+
+  --- Variation 2: price="-20 000 000" ---
+  ✅ Đã mở trang chủ
+  ✅ Đã click Đăng tin
+  ✅ Đã chọn loại sản phẩm: Xe điện
+  ✅ Đã nhập tiêu đề
+  ✅ Đã nhập mô tả
+  ✅ Đã nhập giá: -20 000 000
+  ✅ Đã nhập địa điểm
+  ✅ Đã nhấn Tiếp theo (Bước 1)
+  ✅ Variation 2 PASSED - Lỗi: 
+
+  --- Variation 3: price="Năm" ---
+  ✅ Đã mở trang chủ
+  ✅ Đã click Đăng tin
+  ✅ Đã chọn loại sản phẩm: Xe điện
+  ✅ Đã nhập tiêu đề
+  ✅ Đã nhập mô tả
+  ✅ Đã nhập giá: Năm
+  ✅ Đã nhập địa điểm
+  ✅ Đã nhấn Tiếp theo (Bước 1)
+  ✅ Variation 3 PASSED - Lỗi: 
+✅ Test case TB09 PASSED (tất cả variations)
+
+🧪 Chạy test case: TB10 - Để trống Địa điểm
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 800 000 000
+✅ Địa điểm để trống
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Thông báo lỗi xuất hiện: 
+✅ Test case PASSED
+
+🧪 Chạy test case: TB11 - Để trống Thương hiệu
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 800 000 000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Thương hiệu để trống
+✅ Đã nhập model: Model 3
+✅ Đã nhập dung lượng pin: 75
+✅ Đã nhập SOH: 95
+✅ Đã nhập số lần sạc: 10
+✅ Đã nhập năm sản xuất: 2023
+✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+✅ Đã nhập số km: 200
+✅ Đã nhấn Tiếp theo (Bước 2)
+✅ Thông báo lỗi xuất hiện: Vui lòng nhập thương hiệu
+✅ Test case PASSED
+
+🧪 Chạy test case: TB12 - Để trống Model
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 800 000 000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Đã nhập thương hiệu: Tesla
+✅ Model để trống
+✅ Đã nhập dung lượng pin: 75
+✅ Đã nhập SOH: 95
+✅ Đã nhập số lần sạc: 10
+✅ Đã nhập năm sản xuất: 2023
+✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+✅ Đã nhập số km: 200
+✅ Đã nhấn Tiếp theo (Bước 2)
+✅ Thông báo lỗi xuất hiện: Vui lòng nhập model
+✅ Test case PASSED
+
+🧪 Chạy test case: TB13 - Để trống Dung lượng pin
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 800 000 000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Đã nhập thương hiệu: Tesla
+✅ Đã nhập model: Model 3
+✅ Dung lượng pin để trống
+✅ Đã nhập SOH: 95
+✅ Đã nhập số lần sạc: 10
+✅ Đã nhập năm sản xuất: 2023
+✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+✅ Đã nhập số km: 200
+✅ Đã nhấn Tiếp theo (Bước 2)
+✅ Thông báo lỗi xuất hiện: 
+✅ Test case PASSED
+
+🧪 Chạy test case: TB14 - Dung lượng pin không hợp lệ
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 800 000 000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Đã nhập thương hiệu: Tesla
+✅ Đã nhập model: Model 3
+✅ Đã nhập dung lượng pin không hợp lệ: Tám mươi
+✅ Đã nhập SOH: 95
+✅ Đã nhập số lần sạc: 10
+✅ Đã nhập năm sản xuất: 2023
+✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+✅ Đã nhập số km: 200
+✅ Đã nhấn Tiếp theo (Bước 2)
+✅ Thông báo lỗi xuất hiện: Vui lòng nhập dung lượng pin hợp lệ (lớn hơn 0)
+✅ Test case PASSED
+
+🧪 Chạy test case: TB15 - Để trống Năm sản xuất
+✅ Đã mở trang chủ
+✅ Đã click Đăng tin
+✅ Đã chọn loại sản phẩm: Xe điện
+✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+✅ Đã nhập mô tả
+✅ Đã nhập giá: 800 000 000
+✅ Đã nhập địa điểm: Hồ Chí Minh
+✅ Đã nhấn Tiếp theo (Bước 1)
+✅ Đã nhập thương hiệu: Tesla
+✅ Đã nhập model: Model 3
+✅ Đã nhập dung lượng pin: 75
+✅ Đã nhập SOH: 95
+✅ Đã nhập số lần sạc: 10
+✅ Năm sản xuất để trống
+✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+✅ Đã nhập số km: 200
+✅ Đã nhấn Tiếp theo (Bước 2)
+✅ Thông báo lỗi xuất hiện: Vui lòng nhập năm sản xuất hợp lệ
+✅ Test case PASSED
+
+🧪 Chạy test case: TB16 - Năm sản xuất ngoài phạm vi
+
+  🔄 Test variation: Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.
+  ✅ Đã mở trang chủ
+  ✅ Đã click Đăng tin
+  ✅ Đã chọn loại sản phẩm: Xe điện
+  ✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+  ✅ Đã nhập mô tả
+  ✅ Đã nhập giá: 800 000 000
+  ✅ Đã nhập địa điểm: Hồ Chí Minh
+  ✅ Đã nhấn Tiếp theo (Bước 1)
+  ✅ Đã nhập thương hiệu: Tesla
+  ✅ Đã nhập model: Model 3
+  ✅ Đã nhập dung lượng pin: 75
+  ✅ Đã nhập SOH: 95
+  ✅ Đã nhập số lần sạc: 10
+  ✅ Đã nhập năm sản xuất không hợp lệ: 1999
+  ✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+  ✅ Đã nhập số km: 200
+  ✅ Đã nhấn Tiếp theo (Bước 2)
+  ❌ Variation FAILED - Không tìm thấy thông báo lỗi
+
+  🔄 Test variation: Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.
+  ✅ Đã mở trang chủ
+  ✅ Đã click Đăng tin
+  ✅ Đã chọn loại sản phẩm: Xe điện
+  ✅ Đã nhập tiêu đề: Xe điện Tesla Model 3
+  ✅ Đã nhập mô tả
+  ✅ Đã nhập giá: 800 000 000
+  ✅ Đã nhập địa điểm: Hồ Chí Minh
+  ✅ Đã nhấn Tiếp theo (Bước 1)
+  ✅ Đã nhập thương hiệu: Tesla
+  ✅ Đã nhập model: Model 3
+  ✅ Đã nhập dung lượng pin: 75
+  ✅ Đã nhập SOH: 95
+  ✅ Đã nhập số lần sạc: 10
+  ✅ Đã nhập năm sản xuất không hợp lệ: 2027
+  ✅ Đã chọn tình trạng: Đã sử dụng - Như mới
+  ✅ Đã nhập số km: 200
+  ✅ Đã nhấn Tiếp theo (Bước 2)
+  ❌ Variation FAILED - Không tìm thấy thông báo lỗi
+❌ Test case FAILED (một số variations thất bại)
+❌ Lỗi tổng thể: testCreateWithEmptyCondition is not defined
+🏁 Đã đóng trình duyệt

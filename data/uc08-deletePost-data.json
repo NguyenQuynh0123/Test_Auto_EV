@@ -1,0 +1,24 @@
+{
+  "testCases": [
+    {
+      "id": "XB01",
+      "name": "Xóa bài đăng ở trạng thái Đã duyệt"
+    },
+    {
+      "id": "XB02",
+      "name": "Hủy thao tác xóa bài đăng"
+    },
+    {
+      "id": "XB03",
+      "name": "Xóa bài đăng ở trạng thái Nháp"
+    },
+    {
+      "id": "XB04",
+      "name": "Xóa bài đăng ở trạng thái Chờ duyệt"
+    },
+    {
+      "id": "XB05",
+      "name": "Xóa bài đăng ở trạng thái Bị từ chối"
+    }
+  ]
+}

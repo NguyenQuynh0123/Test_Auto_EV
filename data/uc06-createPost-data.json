@@ -1,0 +1,511 @@
+{
+  "testCases": [
+    {
+      "id": "TB01",
+      "name": "Tạo bài đăng Xe điện hợp lệ",
+      "data": {
+        "title": "Xe điện Hyundai Ioniq 5",
+        "description": "Xe được bảo quản tốt, còn mới. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
+        "location": "Hà Nội",
+        "brand": "Hyundai",
+        "model": "Hyundai Ioniq 5",
+        "batteryCapacity": "58",
+        "soh": "90",
+        "chargeCount": "5",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "100",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
+        "package": "Gói Luxury"
+      }
+    },
+    {
+      "id": "TB02",
+      "name": "Tạo bài đăng Pin hợp lệ",
+      "data": {
+        "title": "Pin điện VinFast VF 6",
+        "description": "Đặc điểm nổi bật: Thiết kế SUV nhỏ gọn, phù hợp gia đình trẻ.",
+        "price": "15000000",
+        "location": "Hà Nội",
+        "brand": "VinFast",
+        "model": "VinFast VF 6",
+        "batteryCapacity": "59.6",
+        "soh": "92",
+        "chargeCount": "5",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Pin-xe-o-to-dien-vinfast-vf6.png",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Pin-xe-o-to-dien-vinfast-vf6-SOH.png",
+        "package": "Gói Luxury"
+      }
+    },
+    {
+      "id": "TB03",
+      "name": "Tạo bài khi nhập các trường bắt buộc",
+      "data": {
+        "title": "vinfast vf5",
+        "description": "VinFast VF 5 (Plus) là mẫu SUV điện cỡ A hiện đại, thiết kế gọn gàng (3.967 x 1.723 x 1.578 mm) phù hợp di chuyển đô thị",
+        "price": "500000",
+        "location": "Hà Nội",
+        "brand": "vinfast",
+        "model": "vinfast vf5",
+        "batteryCapacity": "34",
+        "kilometers": "10",
+        "yearOfManufacture": "2022",
+        "condition": "Đã sử dụng - Như mới",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\vinfast vf5.png",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\vinfast vf5-km.png",
+        "package": "Gói Luxury"
+      }
+    },
+    {
+      "id": "TB04",
+      "name": "Không chọn Loại sản phẩm",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800000000",
+        "location": "Hồ Chí Minh"
+      }
+    },
+    {
+      "id": "TB05",
+      "name": "Để trống Tiêu đề",
+      "data": {
+        "title": "",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800000000",
+        "location": "Hồ Chí Minh"
+      }
+    },
+    {
+      "id": "TB06",
+      "name": "Để trống Mô tả chi tiết",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "",
+        "price": "800000000",
+        "location": "Hồ Chí Minh"
+      }
+    },
+    {
+      "id": "TB07",
+      "name": "Mô tả chi tiết không hợp lệ",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Bao gồm động cơ điện",
+        "price": "800000000",
+        "location": "Hồ Chí Minh"
+      }
+    },
+    {
+      "id": "TB08",
+      "name": "Để trống Giá bán",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "",
+        "location": "Hồ Chí Minh"
+      }
+    },
+    {
+      "id": "TB09",
+      "name": "Giá bán không hợp lệ",
+      "variations": [
+        {
+          "price": "0",
+          "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên."
+        },
+        {
+          "price": "-20 000 000",
+          "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên."
+        },
+        {
+          "price": "Năm",
+          "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên."
+        }
+      ],
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "0",
+        "location": "Hồ Chí Minh"
+      }
+    },
+    {
+      "id": "TB10",
+      "name": "Để trống Địa điểm",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": ""
+      }
+    },
+    {
+      "id": "TB11",
+      "name": "Để trống Thương hiệu",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": "Hồ Chí Minh",
+        "brand": "",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "200"
+      }
+    },
+    {
+      "id": "TB12",
+      "name": "Để trống Model",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": "Hồ Chí Minh",
+        "brand": "Tesla",
+        "model": "",
+        "batteryCapacity": "75",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "200"
+      }
+    },
+    {
+      "id": "TB13",
+      "name": "Để trống Dung lượng pin",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": "Hồ Chí Minh",
+        "brand": "Tesla",
+        "model": "Model 3",
+        "batteryCapacity": "",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "200"
+      }
+    },
+    {
+      "id": "TB14",
+      "name": "Dung lượng pin không hợp lệ",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": "Hồ Chí Minh",
+        "brand": "Tesla",
+        "model": "Model 3",
+        "batteryCapacity": "Tám mươi",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "200"
+      }
+    },
+    {
+      "id": "TB15",
+      "name": "Để trống Năm sản xuất",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": "Hồ Chí Minh",
+        "brand": "Tesla",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "200"
+      }
+    },
+    {
+      "id": "TB16",
+      "name": "Năm sản xuất ngoài phạm vi",
+      "variations": [
+        {
+          "yearOfManufacture": "1999",
+          "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên."
+        },
+        {
+          "yearOfManufacture": "2027",
+          "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên."
+        }
+      ],
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": "Hồ Chí Minh",
+        "brand": "Tesla",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "1999",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "200"
+      }
+    },
+    {
+      "id": "TB17",
+      "name": "Để trống Số KM đã đi đối với xe điện",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": "Hồ Chí Minh",
+        "brand": "Tesla",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": ""
+      }
+    },
+    {
+      "id": "TB18",
+      "name": "Số KM đã đi không hợp lệ",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "800 000 000",
+        "location": "Hồ Chí Minh",
+        "brand": "Tesla",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "Sau mươi"
+      }
+    },
+    {
+      "id": "TB19",
+      "name": "Để trống ảnh sản phẩm",
+      "data": {
+        "title": "Xe điện BMW i3",
+        "description": "Xe điện BMW i3 trong tình trạng tốt. Nội thất hiện đại với công nghệ tiên tiến. Xe được bảo quản cẩn thận và có lịch bảo dưỡng đầy đủ.",
+        "price": "600 000 000",
+        "location": "Hà Nội",
+        "brand": "BMW",
+        "model": "i3",
+        "batteryCapacity": "42",
+        "soh": "88",
+        "chargeCount": "8",
+        "yearOfManufacture": "2022",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "200",
+        "productImage": "",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\vinfast vf5.png",
+        "package": "Gói Luxury"
+      }
+    },
+    {
+      "id": "TB20",
+      "name": "Để trống ảnh bằng chứng SOH/KM",
+      "data": {
+        "title": "Xe điện Audi e-tron",
+        "description": "Xe điện Audi e-tron được bảo quản rất tốt, chạy nhẹ, không va chạm. Nội thất sang trọng, trang bị công nghệ hiện đại, hệ thống điều hòa thông minh.",
+        "price": "700 000 000",
+        "location": "TP Hồ Chí Minh",
+        "brand": "Audi",
+        "model": "e-tron",
+        "batteryCapacity": "55",
+        "soh": "92",
+        "chargeCount": "5",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "150",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\vinfast vf5-km.png",
+        "sohImage": "",
+        "package": "Gói Luxury"
+      }
+    },
+    {
+      "id": "TB21",
+      "name": "Ảnh sản phẩm và ảnh bằng chứng SOH/KM không hợp lệ",
+      "variations": [
+        {
+          "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\anhTren5MB.jpg",
+          "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\anhTren5MB.jpg",
+          "description": "Cả 2 ảnh > 5MB"
+        },
+        {
+          "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\file.txt",
+          "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\file.txt",
+          "description": "Cả 2 file không phải ảnh"
+        }
+      ],
+      "data": {
+        "title": "Xe điện BYD Song Plus",
+        "description": "Xe điện BYD Song Plus nguyên zin, chạy an toàn. Nội thất vô cùng tiện nghi, gương chiếu hậu điều chỉnh điện, không gian rộng rãi.",
+        "price": "500 000 000",
+        "location": "Cần Thơ",
+        "brand": "BYD",
+        "model": "Song Plus",
+        "batteryCapacity": "50",
+        "soh": "90",
+        "chargeCount": "10",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "300",
+        "package": "Gói Luxury"
+      }
+    },
+    {
+      "id": "TB22",
+      "name": "Gợi ý giá bằng AI",
+      "data": {
+        "title": "Xe điện VinFast VF 3",
+        "description": "Xe điện VinFast VF 3 mới, hiệu năng tốt, tiết kiệm năng lượng. Nội thất hiện đại, trang bị công nghệ giám sát an toàn. Đã bảo dưỡng định kỳ.",
+        "price": "600000",
+        "location": "Hà Nội",
+        "brand": "VinFast",
+        "model": "VF 3",
+        "batteryCapacity": "40",
+        "soh": "95",
+        "chargeCount": "3",
+        "yearOfManufacture": "2024",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "50",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\gợi ý AI vf3.jpg",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\gợi ý AI vf3.jpg",
+        "package": "Gói Luxury"
+      }
+    },
+    {
+      "id": "TB23",
+      "name": "Để trống gói tin",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 hiệu năng cao, công nghệ tự động lái tiên tiến. Nội thất sang trọng, trang bị đầy đủ tiện nghi.",
+        "price": "800000000",
+        "location": "Hà Nội",
+        "brand": "Tesla",
+        "model": "Model 3",
+        "batteryCapacity": "60",
+        "soh": "95",
+        "chargeCount": "10",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "200",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Pin-xe-o-to-dien-vinfast-vf6.png",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Pin-xe-o-to-dien-vinfast-vf6-SOH.png",
+        "package": ""
+      }
+    },
+    {
+      "id": "TB24",
+      "name": "Lưu bài đăng ở trạng thái nháp",
+      "data": {
+        "title": "Xe điện BYD Yuan Plus",
+        "description": "BYD Yuan Plus là chiếc SUV điện cỡ nhỏ xinh xắn, kinh tế và an toàn. Được trang bị công nghệ pin LFP tiên tiến.",
+        "price": "550000000",
+        "location": "Hà Nội",
+        "brand": "BYD",
+        "model": "Yuan Plus",
+        "batteryCapacity": "45",
+        "soh": "92",
+        "chargeCount": "8",
+        "yearOfManufacture": "2025",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "150",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
+        "package": ""
+      }
+    },
+    {
+      "id": "TB25",
+      "name": "Bật chế độ đấu giá với thông tin hợp lệ",
+      "data": {
+        "title": "Xe điện BMW i3 - Đấu giá",
+        "description": "Xe điện BMW i3 động cơ mạnh mẽ, thiết kế hiện đại. Nội thất cao cấp, trang bị công nghệ an toàn tiên tiến.",
+        "price": "600000000",
+        "location": "Hà Nội",
+        "brand": "BMW",
+        "model": "i3",
+        "batteryCapacity": "42",
+        "soh": "98",
+        "chargeCount": "2",
+        "yearOfManufacture": "2024",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "30",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
+        "package": "Gói Luxury",
+        "auctionEnabled": true,
+        "startingBid": "45000000",
+        "buyNowPrice": "50000000"
+      }
+    },
+    {
+      "id": "TB26",
+      "name": "Giá không hợp lệ tại chế độ đấu giá (với bài đã duyệt và bài chờ duyệt)",
+      "data": {
+        "title": "Xe điện Audi e-tron - Đấu giá",
+        "description": "Xe điện Audi e-tron với công nghệ tiên tiến, thiết kế sang trọng. Bảo quản tốt, còn như mới.",
+        "price": "700000000",
+        "location": "Hà Nội",
+        "brand": "Audi",
+        "model": "e-tron",
+        "batteryCapacity": "95",
+        "soh": "95",
+        "chargeCount": "3",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "50",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
+        "package": "Gói Luxury",
+        "auctionEnabled": true,
+        "startingBid": "45000000",
+        "buyNowPrice": "40000000"
+      }
+    },
+    {
+      "id": "TB27",
+      "name": "Thời gian kết thúc đấu giá không hợp lệ",
+      "data": {
+        "title": "Xe điện Tesla Model 3 - Đấu giá",
+        "description": "Xe điện Tesla Model 3 với công nghệ Autopilot, hiệu năng cao. Bảo quản tốt, còn như mới.",
+        "price": "800 000 000",
+        "location": "Hà Nội",
+        "brand": "Tesla",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "soh": "96",
+        "chargeCount": "1",
+        "yearOfManufacture": "2024",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "10",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
+        "package": "Gói Luxury",
+        "auctionEnabled": true,
+        "startingBid": "800 000 000",
+        "buyNowPrice": "900 000 000",
+        "auctionEndTime": "2026-03-03T17:00"
+      }
+    }
+  ]
+}

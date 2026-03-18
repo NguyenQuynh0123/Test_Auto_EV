@@ -1,0 +1,61 @@
+===== TEST CHỈNH SỬA BÀI ĐĂNG =====
+🔐 Đăng nhập...
+
+🔐 Đăng nhập...
+✅ Đã đăng nhập thành công
+
+
+🧪 Chạy test case: SB01 - Chỉnh sửa bài đăng ở trạng thái Nháp
+✅ Đã mở trang chủ
+✅ Đã click vào menu chính
+✅ Đã click vào "Tin đăng của tôi"
+
+📄 Trang 1:
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống để ấn nút "Sau"...
+✅ Đã click "Sau", sang trang 2
+⬆️ Cuộn lên 2500px để bắt đầu tìm...
+
+📄 Trang 2:
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống 500px để tìm...
+⬇️ Cuộn xuống để ấn nút "Sau"...
+✅ Đã click "Sau", sang trang 3
+⬆️ Cuộn lên 2500px để bắt đầu tìm...
+
+📄 Trang 3:
+✅ Tìm thấy bài "Nháp"
+✅ Đã click nút "Sửa" cho bài đăng Nháp
+📍 Địa điểm hiện tại: Hải Phòng
+✅ Đã thay đổi địa điểm thành: Hưng Yên
+✅ Đã nhấn "Tiếp tục" lần 1
+✅ Đã nhấn "Tiếp tục" lần 2
+✅ Đã nhấn "Tiếp tục" lần 3
+✅ Đã chọn gói Luxury
+✅ Đã nhấn "Lưu thay đổi"
+✅ Thông báo: Đã cập nhật bài đăng
+✅ Test case PASSED
+
+🧪 Chạy test case: SB02 - Chỉnh sửa bài đăng ở trạng thái Chờ duyệt
+✅ Đã mở trang chủ
+✅ Đã click vào menu chính
+✅ Đã click vào "Tin đăng của tôi"
+
+📄 Trang 1:
+✅ Tìm thấy bài "Chờ duyệt"
+✅ Đã click nút "Sửa" cho bài đăng Chờ duyệt
+📍 Địa điểm hiện tại: Hà Nội
+✅ Đã thay đổi địa điểm thành: Thái Nguyên
+✅ Đã nhấn "Tiếp tục" lần 1
+✅ Đã nhấn "Tiếp tục" lần 2
+✅ Đã nhấn "Tiếp tục" lần 3
+✅ Đã chọn gói Luxury

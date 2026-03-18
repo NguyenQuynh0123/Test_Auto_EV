@@ -1,0 +1,14 @@
+===== KẾT QUẢ TEST SẮP XẾP =====
+SX01: Sắp xếp theo Độ ưu tiên cao đến thấp: PASS ✅
+SX02: Sắp xếp theo Độ ưu tiên thấp đến cao: PASS ✅
+SX03: Sắp xếp theo giá tăng dần: PASS ✅
+SX04: Sắp xếp theo giá giảm dần: PASS ✅
+SX05: Sắp xếp theo ngày đăng mới nhất: PASS ✅
+SX06: Sắp xếp theo ngày cũ nhất: PASS ✅
+SX07: Xóa sắp xếp tìm kiếm: PASS ✅
+
+===== TỔNG KẾT =====
+Tổng test case: 7
+✅ Passed: 7
+❌ Failed: 0
+Tỷ lệ thành công: 100.0%

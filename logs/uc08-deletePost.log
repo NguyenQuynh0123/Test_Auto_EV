@@ -1,0 +1,63 @@
+===== TEST XÓA BÀI ĐĂNG =====
+🔐 Đăng nhập...
+
+🔐 Đăng nhập...
+✅ Đã đăng nhập thành công
+
+
+----- XB01: Xóa bài đăng ở trạng thái Đã duyệt -----
+✅ Đã click menu profile
+✅ Đã vào trang Tin đăng của tôi
+
+📄 Trang 1:
+✅ Tìm thấy bài "Đã duyệt"
+✅ Đã click nút "Xóa" cho bài đăng Đã duyệt
+✅ Đã confirm xóa
+❌ Không tìm thấy thông báo thành công
+
+----- XB02: Hủy thao tác xóa bài đăng -----
+✅ Đã click menu profile
+✅ Đã vào trang Tin đăng của tôi
+
+📄 Trang 1:
+✅ Tìm thấy bài "Chờ duyệt"
+✅ Đã click nút "Xóa" cho bài đăng Chờ duyệt
+✅ Đã click nút Hủy
+✅ Dialog đã đóng
+
+----- XB03: Xóa bài đăng ở trạng thái Nháp -----
+✅ Đã click menu profile
+✅ Đã vào trang Tin đăng của tôi
+
+📄 Trang 1:
+✅ Tìm thấy bài "Nháp"
+✅ Đã click nút "Xóa" cho bài đăng Nháp
+✅ Đã confirm xóa
+✅ Hiển thị thông báo: Bài đăng đã được xóa
+
+----- XB04: Xóa bài đăng ở trạng thái Chờ duyệt -----
+✅ Đã click menu profile
+✅ Đã vào trang Tin đăng của tôi
+
+📄 Trang 1:
+✅ Tìm thấy bài "Chờ duyệt"
+✅ Đã click nút "Xóa" cho bài đăng Chờ duyệt
+✅ Đã confirm xóa
+✅ Hiển thị thông báo: Bài đăng đã được xóa
+
+----- XB05: Xóa bài đăng ở trạng thái Bị từ chối -----
+✅ Đã click menu profile
+✅ Đã vào trang Tin đăng của tôi
+
+📄 Trang 1:
+✅ Tìm thấy bài "Từ chối"
+✅ Đã click nút "Xóa" cho bài đăng Từ chối
+✅ Đã confirm xóa
+❌ Không tìm thấy thông báo thành công
+
+===== TỔNG KẾT =====
+Tổng test case: 5
+✅ Passed: 3
+❌ Failed: 2
+Tỷ lệ thành công: 60.0%
+🏁 Đã đóng trình duyệt

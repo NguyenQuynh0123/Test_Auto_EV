@@ -1,0 +1,14 @@
+===== KẾT QUẢ TEST =====
+
+TK1: Tìm kiếm bằng từ khóa liên quan đến sản phẩm mong muốn: PASS ✅
+TK2: Tìm kiếm bằng từ khóa + bộ lọc hợp lệ: PASS ✅
+TK3: Tìm kiếm chỉ bằng bộ lọc, không nhập từ khóa: PASS ✅
+TK4: Sắp xếp kết quả tìm kiếm: PASS ✅
+TK5: Tìm kiếm với sản phẩm không tồn tại: PASS ✅
+TK6: Xóa tìm kiếm: PASS ✅
+
+===== TỔNG KẾT =====
+Tổng test case: 6
+✅ Passed: 6
+❌ Failed: 0
+Tỷ lệ thành công: 100.0%

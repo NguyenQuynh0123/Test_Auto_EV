@@ -1,0 +1,9 @@
+[
+    {
+        "id": "TC01",
+        "name": "Đăng nhập đúng số điện thoại và mật khẩu",
+        "phone": "0796074631",
+        "password": "Admin@123",
+        "expected": "success"
+    }
+]

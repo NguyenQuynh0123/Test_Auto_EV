@@ -1,0 +1,549 @@
+const { Builder, By, Key, until } = require('selenium-webdriver');
+const fs = require('fs');
+const path = require('path');
+const { login } = require('./login');
+
+// ===== CẤU HÌNH =====
+const LOG_FILE = './logs/uc01-profile.log';
+const RESULT_FILE = './results/uc01-profile.result.txt';
+const BASE_URL = 'http://localhost:3000'; // Thay đổi URL theo cấu hình của bạn
+const WAIT_TIMEOUT = 10000;
+const TEST_DATA_FILE = './data/uc01-profile-data.json';
+
+// ===== ĐỌC DATA =====
+const TEST_CASES = JSON.parse(fs.readFileSync(TEST_DATA_FILE, 'utf8'));
+
+// ===== HỖ TRỢ =====
+let driver;
+let results = [];
+
+function writeLog(message, skipTimestamp = false) {
+    const logMessage = skipTimestamp 
+        ? `${message}\n`
+        : `[${new Date().toISOString()}] ${message}\n`;
+    fs.appendFileSync(LOG_FILE, logMessage);
+    console.log(message);
+}
+
+function writeResult(testCase, status, message) {
+    results.push({
+        testCase: testCase,
+        status: status,
+        message: message,
+        timestamp: new Date().toISOString()
+    });
+}
+
+async function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// ========== CN01, CN02, CN03, CN04 ==========
+async function navigateToProfile(driver) {
+    try {
+        // Chọn menu dropdown [2]
+        const menuButton = await driver.findElement(By.xpath("//button[starts-with(@id,'radix-') and @aria-haspopup='menu'][2]"));
+        await driver.wait(until.elementIsVisible(menuButton), WAIT_TIMEOUT);
+        await menuButton.click();
+        await delay(500);
+
+        // Chọn Trang cá nhân từ dropdown
+        const profileMenuitem = await driver.findElement(By.xpath("//a[@role='menuitem' and normalize-space()='Trang cá nhân']"));
+        await driver.wait(until.elementIsVisible(profileMenuitem), WAIT_TIMEOUT);
+        await profileMenuitem.click();
+        await delay(1000);
+
+        return true;
+    } catch (error) {
+        writeLog(`❌ Lỗi điều hướng tới Trang cá nhân: ${error.message}`, true);
+        return false;
+    }
+}
+
+// ========== CN01 - CN05 ==========
+async function clickEditButton(driver) {
+    try {
+        const editButton = await driver.findElement(By.xpath("//button[contains(text(),'Chỉnh sửa')]"));
+        await driver.wait(until.elementIsVisible(editButton), WAIT_TIMEOUT);
+        await editButton.click();
+        await delay(1000);
+        return true;
+    } catch (error) {
+        writeLog(`❌ Lỗi click nút Chỉnh sửa: ${error.message}`, true);
+        return false;
+    }
+}
+
+// ========== CN01, CN02, CN03, CN04 ==========
+async function fillProfileForm(driver, testData) {
+    try {
+        // Cập nhật Họ và tên
+        if (testData.fullName !== null) {
+            const fullNameInput = await driver.findElement(By.xpath("//input[@name='fullName']"));
+            // Xóa dữ liệu cũ: Chọn tất cả + Xóa
+            await fullNameInput.sendKeys(Key.chord(Key.CONTROL, 'a'));
+            await fullNameInput.sendKeys(Key.DELETE);
+            await delay(200);
+            // Nhập dữ liệu mới
+            await fullNameInput.sendKeys(testData.fullName);
+            await delay(300);
+        }
+
+        // Cập nhật Địa chỉ
+        if (testData.address !== null) {
+            const addressInput = await driver.findElement(By.xpath("//textarea[@name='address']"));
+            // Xóa dữ liệu cũ: Chọn tất cả + Xóa
+            await addressInput.sendKeys(Key.chord(Key.CONTROL, 'a'));
+            await addressInput.sendKeys(Key.DELETE);
+            await delay(200);
+            // Nhập dữ liệu mới
+            await addressInput.sendKeys(testData.address);
+            await delay(300);
+        }
+
+        // Cập nhật Số CMND/CCCD
+        if (testData.idNumber !== null) {
+            const idNumberInput = await driver.findElement(By.xpath("//input[@name='idNumber']"));
+            // Xóa dữ liệu cũ: Chọn tất cả + Xóa
+            await idNumberInput.sendKeys(Key.chord(Key.CONTROL, 'a'));
+            await idNumberInput.sendKeys(Key.DELETE);
+            await delay(200);
+            // Nhập dữ liệu mới
+            await idNumberInput.sendKeys(testData.idNumber);
+            await delay(300);
+        }
+
+        return true;
+    } catch (error) {
+        writeLog(`❌ Lỗi điền thông tin: ${error.message}`, true);
+        return false;
+    }
+}
+
+// ========== CN01, CN02, CN03, CN04 ==========
+async function saveChanges(driver) {
+    try {
+        const saveButton = await driver.findElement(By.xpath("//button[contains(text(),'Lưu thay đổi')]"));
+        await driver.wait(until.elementIsVisible(saveButton), WAIT_TIMEOUT);
+        await saveButton.click();
+        await delay(2000);
+        writeLog('✅ Đã click Lưu thay đổi', true);
+        return true;
+    } catch (error) {
+        writeLog(`❌ Lỗi lưu thay đổi: ${error.message}`, true);
+        return false;
+    }
+}
+// ========== CN01 - CN05 ==========
+
+async function navigateToViewInfo(driver) {
+    try {
+        const viewButton = await driver.findElement(By.xpath("//button[normalize-space()='Xem thông tin']"));
+        await driver.wait(until.elementIsVisible(viewButton), WAIT_TIMEOUT);
+        await viewButton.click();
+        await delay(3000);
+        return true;
+    } catch (error) {
+        writeLog(`❌ Lỗi điều hướng tới Xem thông tin: ${error.message}`, true);
+        return false;
+    }
+}
+// ========== CN01, CN02, CN03, CN04 ==========
+
+async function verifyProfileInfo(driver, testData) {
+    try {
+        let allMatch = true;
+
+        // Kiểm tra Họ và tên
+        if (testData.fullName !== null) {
+            const fullNameElement = await driver.findElement(By.xpath("//div[contains(@class,'items-center')]//h3[contains(@class,'font-semibold')]"));
+            const displayedName = await fullNameElement.getText();
+            if (displayedName === testData.fullName) {
+                writeLog(`✅ Họ và tên khớp: ${displayedName}`, true);
+            } else {
+                writeLog(`❌ Họ và tên không khớp. Dự kiến: ${testData.fullName}, Thực tế: ${displayedName}`, true);
+                allMatch = false;
+            }
+        }
+
+        // Kiểm tra Địa chỉ
+        if (testData.address !== null) {
+            const addressElement = await driver.findElement(By.xpath("//p[normalize-space()='Địa chỉ']/following-sibling::p"));
+            const displayedAddress = await addressElement.getText();
+            if (displayedAddress === testData.address) {
+                writeLog(`✅ Địa chỉ khớp: ${displayedAddress}`, true);
+            } else {
+                writeLog(`❌ Địa chỉ không khớp. Dự kiến: ${testData.address}, Thực tế: ${displayedAddress}`, true);
+                allMatch = false;
+            }
+        }
+
+        // Kiểm tra Số CMND/CCCD
+        if (testData.idNumber !== null) {
+            const idElement = await driver.findElement(By.xpath("//p[normalize-space()='Số CMND/CCCD']/following-sibling::p"));
+            const displayedId = await idElement.getText();
+            // Lấy 4 số cuối của CCCD để so sánh
+            const last4Digits = testData.idNumber.slice(-4);
+            if (displayedId.includes(last4Digits)) {
+                writeLog(`✅ Số CMND/CCCD khớp: ${displayedId}`, true);
+            } else {
+                writeLog(`❌ Số CMND/CCCD không khớp. Dự kiến (4 số cuối): ${last4Digits}, Thực tế: ${displayedId}`, true);
+                allMatch = false;
+            }
+        }
+
+        return allMatch;
+    } catch (error) {
+        writeLog(`❌ Lỗi kiểm tra thông tin: ${error.message}`, true);
+        return false;
+    }
+}
+
+
+
+async function runTestCase(driver, testCase) {
+    writeLog(`\n----- ${testCase.id}: ${testCase.name} -----`, true);
+
+    try {
+        // CN01-CN04: Cập nhật thông tin cá nhân
+        // Điều hướng tới trang cá nhân
+        if (!await navigateToProfile(driver)) {
+            writeLog('❌ Lỗi: Không thể điều hướng tới trang cá nhân', true);
+            writeResult(testCase.id, 'FAIL', 'Không thể điều hướng tới trang cá nhân');
+            return;
+        }
+
+        // Click nút Chỉnh sửa
+        if (!await clickEditButton(driver)) {
+            writeLog('❌ Lỗi: Không thể click nút Chỉnh sửa', true);
+            writeResult(testCase.id, 'FAIL', 'Không thể click nút Chỉnh sửa');
+            return;
+        }
+
+        // Điền thông tin
+        if (!await fillProfileForm(driver, testCase.data)) {
+            writeLog('❌ Lỗi: Không thể điền thông tin', true);
+            writeResult(testCase.id, 'FAIL', 'Không thể điền thông tin');
+            return;
+        }
+
+        // Lưu thay đổi
+        if (!await saveChanges(driver)) {
+            writeLog('❌ Lỗi: Không thể lưu thay đổi', true);
+            writeResult(testCase.id, 'FAIL', 'Không thể lưu thay đổi');
+            return;
+        }
+
+        // Điều hướng tới Xem thông tin
+        if (!await navigateToViewInfo(driver)) {
+            writeLog('❌ Lỗi: Không thể điều hướng tới Xem thông tin', true);
+            writeResult(testCase.id, 'FAIL', 'Không thể điều hướng tới Xem thông tin');
+            return;
+        }
+
+        // Kiểm tra thông tin
+        const allMatch = await verifyProfileInfo(driver, testCase.data);
+
+        if (allMatch) {
+            writeLog(`✅ PASS: Tất cả thông tin được cập nhật chính xác`, true);
+            writeResult(testCase.id, 'PASS', 'Tất cả thông tin được cập nhật chính xác');
+        } else {
+            writeLog(`❌ FAIL: Một số thông tin không khớp`, true);
+            writeResult(testCase.id, 'FAIL', 'Một số thông tin không khớp');
+        }
+    } catch (error) {
+        writeLog(`❌ Lỗi: ${error.message}`, true);
+        writeResult(testCase.id, 'ERROR', error.message);
+    }
+}
+
+async function runTests() {
+    // Xóa log file cũ
+    if (fs.existsSync(LOG_FILE)) {
+        fs.unlinkSync(LOG_FILE);
+    }
+
+    writeLog('===== TEST QUẢN LÝ HỒ SƠ CÁ NHÂN =====', true);
+
+    try {
+        // Khởi tạo WebDriver
+        driver = await new Builder()
+            .forBrowser('chrome')
+            .build();
+
+        await driver.get(BASE_URL);
+        await delay(2000);
+
+        // Đăng nhập
+        writeLog('🔐 Đăng nhập...', true);
+        const loginSuccess = await login(driver);
+        if (!loginSuccess) {
+            writeLog('❌ Đăng nhập thất bại', true);
+            return;
+        }
+        writeLog('', true);
+        await delay(2000);
+
+        // Chạy từng test case
+        for (const testCase of TEST_CASES) {
+            await runTestCase(driver, testCase);
+            await delay(2000);
+        }
+    } catch (error) {
+        writeLog(`❌ Lỗi chung: ${error.message}`, true);
+    } finally {
+        if (driver) {
+            await driver.quit();
+        }
+
+        // Ghi kết quả vào file
+        writeLog('\n===== TỔNG KẾT =====', true);
+
+        let passCount = 0;
+        let failCount = 0;
+
+        results.forEach(result => {
+            if (result.status === 'PASS') passCount++;
+            else failCount++;
+        });
+
+        const successRate = results.length > 0 ? ((passCount / results.length) * 100).toFixed(1) : 0;
+
+        writeLog(`Tổng test case: ${results.length}`, true);
+        writeLog(`✅ Passed: ${passCount}`, true);
+        writeLog(`❌ Failed: ${failCount}`, true);
+        writeLog(`Tỷ lệ thành công: ${successRate}%`, true);
+        writeLog('\n🏁 Đã đóng trình duyệt', true);
+
+        // Ghi vào result file
+        const resultContent = [
+            `===== KẾT QUẢ TEST QUẢN LÝ HỒ SƠ CÁ NHÂN =====`,
+            ...results.map(r => {
+                const tc = TEST_CASES.find(t => t.id === r.testCase);
+                const name = tc ? tc.name : r.testCase;
+                const statusText = r.status === 'PASS' ? 'PASS ✅' : 'FAIL ❌';
+                return `${r.testCase}: ${name}: ${statusText}`;
+            }),
+            ``,
+            `===== TỔNG KẾT =====`,
+            `Tổng test case: ${results.length}`,
+            `✅ Passed: ${passCount}`,
+            `❌ Failed: ${failCount}`,
+            `Tỷ lệ thành công: ${successRate}%`
+        ].join('\n');
+
+        fs.writeFileSync(RESULT_FILE, resultContent);
+    }
+}
+
+runTests();
+
+
+    {
+        "id": "CN05",
+        "name": "Chỉ upload avatar hợp lệ",
+        "data": {
+            "avatarPath": "./data/anhHopLe.jpg"
+        }
+    },
+    {
+        "id": "CN06",
+        "name": "Xóa avt và upload ảnh mới",
+        "data": {
+            "avatarPath": "./data/anhHopLe2.jpg"
+        }
+    },
+    {
+        "id": "CN07",
+        "name": "Kiểm tra Hủy chỉnh sửa hồ sơ",
+        "data": {
+            "tempFullName": "Lê Giang"
+        }
+    },
+    {
+        "id": "CN08",
+        "name": "Không cập nhật trường nào",
+        "data": {}
+    }
+]
+
+
+
+
+const TEST_LOCATORS = {
+    // ===== MENU & NAVIGATION =====
+    // Nút Đăng tin
+    createPostButton: By.xpath("//a[contains(text(),'Đăng tin')]"),
+
+    // Nút menu chính (radix dropdown)
+    menuButton: By.xpath("//button[starts-with(@id,'radix-') and @aria-haspopup='menu'][2]"),
+
+    // Link "Tin đăng của tôi"
+    myPostsLink: By.xpath("//a[contains(text(),'Tin đăng của tôi')]"),
+
+    // Credit ban đầu
+    creditLink: By.xpath("//a[@href='/member/credits']"),
+    creditAmount: By.xpath("//a[@href='/member/credits']//span[@class='font-medium']"),
+
+    // ===== CHỌN LOẠI SẢN PHẨM =====
+    productTypeElectricCar: By.xpath("//div[@class='p-6 text-center' and .//div[text()='Xe điện']]"),
+    productTypeBattery: By.xpath("//div[@class='p-6 text-center' and .//div[text()='Pin']]"),
+
+    // ===== BƯỚC 1 - THÔNG TIN CƠ BẢN =====
+    titleInput: By.xpath("//input[@id='title']"),
+    descriptionInput: By.xpath("//textarea[@id='description']"),
+    descriptionTextarea: By.xpath("//textarea[@id='description']"),
+    priceInput: By.xpath("//input[@id='price']"),
+    locationInput: By.xpath("//input[@id='location']"),
+    nextButtonStep1: By.xpath("//button[contains(text(),'Tiếp theo')]"),
+    continueButton: By.xpath("//button[contains(text(),'Tiếp tục')]"),
+
+    // ===== BƯỚC 2 - THÔNG SỐ KỸ THUẬT =====
+    brandInput: By.xpath("//input[@id='brand']"),
+    modelInput: By.xpath("//input[@id='model']"),
+    batteryCapacityInput: By.xpath("//input[@id='batteryCapacity']"),
+    sohInput: By.xpath("//input[@id='soh']"),
+    chargeCountInput: By.xpath("//input[@id='chargeCount']"),
+    yearOfManufactureInput: By.xpath("//input[@id='yearOfManufacture']"),
+    conditionDropdown: By.xpath("//button[@role='combobox']"),
+    conditionOption: (value) => By.xpath(`//span[text()='${value}']`),
+    kilometersInput: By.xpath("//input[@id='kilometers']"),
+    nextButtonStep2: By.xpath("//button[contains(text(),'Tiếp theo')]"),
+
+    // ===== BƯỚC 3 - UPLOAD ẢNH =====
+    productImageUpload: By.xpath("(//input[@type='file'])[1]"),
+    sohImageUpload: By.xpath("(//input[@type='file'])[2]"),
+    nextButtonStep3: By.xpath("//button[contains(text(),'Tiếp theo')]"),
+
+    // ===== BƯỚC 4 - CHỌN GÓI TIN =====
+    luxuryPackage: By.xpath("//div[normalize-space()='Gói Luxury']"),
+    submitButton: By.xpath("//button[contains(text(),'Gửi để duyệt')]"),
+
+    // ===== NÚT ĐIỀU HƯỚNG =====
+    nextPageButton: By.xpath("//button[normalize-space()='Sau']"),
+    saveChangesButton: By.xpath("//button[contains(text(),'Lưu thay đổi')]"),
+    saveDraftButton: By.xpath("//button[contains(text(),'Lưu nháp')]"),
+
+    // ===== NÚT CHỈNH SỬA =====
+    editButton: By.xpath("(//div[normalize-space()='Nháp'])[1]/ancestor::div[contains(@class,'rounded-lg')]//button[@title='Sửa bài đăng']"),
+    editPendingButton: By.xpath("(//div[normalize-space()='Chờ duyệt'])[1]/ancestor::div[contains(@class,'rounded-lg')]//button[contains(.,'Sửa')]"),
+    editApprovedButton: By.xpath("(//div[normalize-space()='Đã duyệt'])[1]/ancestor::div[contains(@class,'rounded-lg')]//button[contains(.,'Sửa')]"),
+    editRejectedButton: By.xpath("(//div[normalize-space()='Từ chối'])[1]/ancestor::div[contains(@class,'rounded-lg')]//button[contains(.,'Sửa')]"),
+
+    // ===== THÔNG BÁO THÀNH CÔNG =====
+    successMessage: By.xpath("//div[contains(text(),'Đã cập nhật bài đăng')]"),
+    draftSuccessMessage: By.xpath("//div[text()='Lưu nháp thành công']"),
+
+    // ===== TRẠNG THÁI BÀI ĐĂNG =====
+    pendingStatus: By.xpath("(//div[contains(@class,'rounded-lg')]//div[normalize-space()='Chờ duyệt'])[1]"),
+    approvedBadge: By.xpath("//div[normalize-space()='Đã duyệt']"),
+
+    // ===== THÔNG BÁO LỖI =====
+    // Lỗi loại sản phẩm
+    productTypeError: By.xpath("//div[@class='text-sm font-semibold' and contains(text(),'Thiếu thông tin')]"),
+
+    // Lỗi tiêu đề
+    titleErrorMessage: By.xpath("//div[contains(text(),'Tiêu đề phải có ít nhất')]"),
+    titleError: By.xpath("//div[contains(text(),'Tiêu đề phải có ít nhất')]"),
+
+    // Lỗi mô tả
+    descriptionErrorMessage: By.xpath("//div[contains(text(),'Mô tả phải có ít nhất 50')]"),
+    descriptionError: By.xpath("//div[contains(text(),'Mô tả phải có ít nhất')]"),
+
+    // Lỗi giá
+    priceError: By.xpath("//div[text()='Vui lòng nhập giá hợp lệ (lớn hơn 0)']"),
+
+    // Lỗi địa điểm
+    locationError: By.xpath("//div[contains(text(),'Vui lòng nhập địa điểm')]"),
+
+    // Lỗi thương hiệu
+    brandError: By.xpath("//div[contains(text(),'Vui lòng nhập thương hiệu')]"),
+
+    // Lỗi model
+    modelError: By.xpath("//div[contains(text(),'Vui lòng nhập model')]"),
+
+    // Lỗi dung lượng pin
+    batteryCapacityError: By.xpath("//div[contains(text(),'Vui lòng nhập dung lượng pin hợp lệ')]"),
+
+    // Lỗi năm sản xuất
+    yearOfManufactureError: By.xpath("//div[contains(text(),'Vui lòng nhập năm sản xuất hợp lệ')]"),
+
+    // Lỗi tình trạng
+    conditionError: By.xpath("//div[contains(text(),'Vui lòng chọn tình trạng')]"),
+
+    // Lỗi số KM
+    kilometersError: By.xpath("//div[contains(text(),'phải nhập số KM đã đi')]"),
+
+    // Lỗi hình ảnh sản phẩm
+    imageError: By.xpath("//div[contains(text(),'Vui lòng tải lên ít nhất 1 hình ảnh sản phẩm')]"),
+
+    // Lỗi ảnh SOH/KM
+    sohError: By.xpath("//div[contains(text(),'Vui lòng tải lên ít nhất 1 ảnh bằng chứng SOH/KM')]"),
+
+    // Lỗi gói tin
+    packageError: By.xpath("//div[contains(text(),'Vui lòng chọn gói tin')]"),
+
+    // ===== CHẾ ĐỘ ĐẤU GIÁ =====
+    auctionEnabled: By.xpath("//input[@id='auctionEnabled']"),
+    startingBid: By.xpath("//input[@id='startingBid']"),
+    buyNowPrice: By.xpath("//input[@id='buyNowPrice']"),
+    auctionEndTime: By.xpath("//input[@id='auctionEndTime']"),
+    auctionPriceError: By.xpath("//div[contains(text(),'Giá mua ngay phải lớn hơn giá khởi điểm')]"),
+    auctionTimeError: By.xpath("//div[contains(text(),'Thời gian kết thúc đấu giá phải trong tương lai')]")
+};
+
+
+
+/////////////////
+ // Nút menu chính (radix dropdown)
+    menuButton: By.xpath("//button[starts-with(@id,'radix-') and @aria-haspopup='menu'][2]"),
+
+    // Link "Tin đăng của tôi"
+    myPostsLink: By.xpath("//a[contains(text(),'Tin đăng của tôi')]"),
+
+    // Nút "Sửa" cho bài đăng nháp
+    editButton: By.xpath("(//div[normalize-space()='Nháp'])[1]/ancestor::div[contains(@class,'rounded-lg')]//button[@title='Sửa bài đăng']"),
+
+    // Nút "Sửa" cho bài đăng chờ duyệt
+    editPendingButton: By.xpath("(//div[normalize-space()='Chờ duyệt'])[1]/ancestor::div[contains(@class,'rounded-lg')]//button[contains(.,'Sửa')]"),
+
+    // Nút "Sửa" cho bài đăng đã duyệt
+    editApprovedButton: By.xpath("(//div[normalize-space()='Đã duyệt'])[1]/ancestor::div[contains(@class,'rounded-lg')]//button[contains(.,'Sửa')]"),
+
+    // Nút "Sửa" cho bài đăng Từ chối
+    editRejectedButton: By.xpath("(//div[normalize-space()='Từ chối'])[1]/ancestor::div[contains(@class,'rounded-lg')]//button[contains(.,'Sửa')]"),
+
+    
+    // Input địa điểm
+    locationInput: By.xpath("//input[@id='location']"),
+
+    // Input Tiêu đề
+    titleInput: By.xpath("//input[@id='title']"),
+
+    // Gói Luxury
+    luxuryPackage: By.xpath("//div[normalize-space()='Gói Luxury']"),
+
+    // Nút "Tiếp tục"
+    continueButton: By.xpath("//button[contains(text(),'Tiếp tục')]"),
+
+    // Nút "Lưu thay đổi"
+    saveChangesButton: By.xpath("//button[contains(text(),'Lưu thay đổi')]"),
+
+    // Thông báo thành công
+    successMessage: By.xpath("//div[contains(text(),'Đã cập nhật bài đăng')]"),
+
+    // Thông báo lỗi Tiêu đề
+    titleErrorMessage: By.xpath("//div[contains(text(),'Tiêu đề phải có ít nhất')]"),
+
+    // Textarea Mô tả chi tiết
+    descriptionInput: By.xpath("//textarea[@id='description']"),
+
+    // Thông báo lỗi Mô tả
+    descriptionErrorMessage: By.xpath("//div[contains(text(),'Mô tả phải có ít nhất 50')]"),
+
+    // Nút "Sau" để chuyển trang
+    nextPageButton: By.xpath("//button[normalize-space()='Sau']"),
+
+    // Kiểm tra badge "Đã duyệt"
+    approvedBadge: By.xpath("//div[normalize-space()='Đã duyệt']")
+};

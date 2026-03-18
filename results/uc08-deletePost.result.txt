@@ -1,0 +1,12 @@
+===== KẾT QUẢ TEST XÓA BÀI ĐĂNG =====
+XB01: Xóa bài đăng ở trạng thái Đã duyệt: FAIL ❌
+XB02: Hủy thao tác xóa bài đăng: PASS ✅
+XB03: Xóa bài đăng ở trạng thái Nháp: PASS ✅
+XB04: Xóa bài đăng ở trạng thái Chờ duyệt: PASS ✅
+XB05: Xóa bài đăng ở trạng thái Bị từ chối: FAIL ❌
+
+===== TỔNG KẾT =====
+Tổng test case: 5
+✅ Passed: 3
+❌ Failed: 2
+Tỷ lệ thành công: 60.0%

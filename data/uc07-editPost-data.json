@@ -1,0 +1,241 @@
+{
+  "testCases": [
+    {
+      "id": "SB01",
+      "name": "Chỉnh sửa bài đăng ở trạng thái Nháp",
+      "data": {
+        "newLocation": "Hưng Yên",
+        "expectedSuccessMessage": "Đã cập nhật bài đăng"
+      }
+    },
+    {
+      "id": "SB02",
+      "name": "Chỉnh sửa bài đăng ở trạng thái Chờ duyệt",
+      "data": {
+        "newLocation": "Thái Nguyên"
+      }
+    },
+    {
+      "id": "SB03",
+      "name": "Chỉnh sửa bài đăng ở trạng thái Đã duyệt",
+      "data": {
+        "newLocation": "Hà Nam"
+      }
+    },
+    {
+      "id": "SB04",
+      "name": "Chỉnh sửa bài đăng ở trạng thái Từ chối",
+      "data": {
+        "newLocation": "Nam Định"
+      }
+    },
+    {
+      "id": "SB05",
+      "name": "Để trống Tiêu đề",
+      "data": {
+        "title": "",
+        "location": "Hà Nội",
+        "category": "Xe máy"
+      }
+    },
+    {
+      "id": "SB06",
+      "name": "Để trống Mô tả chi tiết",
+      "data": {
+        "description": "",
+        "location": "Hà Nội",
+        "category": "Xe máy"
+      }
+    },
+    {
+      "id": "SB07",
+      "name": "Mô tả chi tiết không hợp lệ",
+      "data": {
+        "description": "Bao gồm động cơ điện",
+        "location": "Hà Nội",
+        "category": "Xe máy"
+      }
+    },
+    {
+      "id": "SB08",
+      "name": "Để trống giá bán",
+      "data": {
+        "title": "Xe điện VinFast VF8",
+        "description": "Xe điện VinFast VF8 mới 100%, pin lithium-ion, tầm hoạt động 400km, màu trắng, nội thất da, camera 360, cảm biến va chạm, điều khiển bằng giọng nói, sạc nhanh DC 30 phút đầy 80%, bảo hành 10 năm pin.",
+        "price": "",
+        "location": "Hà Nội",
+        "category": "Xe máy"
+      }
+    },
+    {
+      "id": "SB09",
+      "name": "Giá bán không hợp lệ",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "location": "Hà Nội",
+        "category": "Xe máy",
+        "variations": [
+          {
+            "price": "0",
+            "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên."
+          },
+          {
+            "price": "-20000000",
+            "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên."
+          },
+          {
+            "price": "abc",
+            "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên."
+          }
+        ]
+      }
+    },
+    {
+      "id": "SB10",
+      "name": "Để trống Địa điểm",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
+        "location": "",
+        "category": "Xe máy"
+      }
+    },
+    {
+      "id": "SB11",
+      "name": "Để trống Thương hiệu",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
+        "location": "Bắc Ninh",
+        "category": "Xe máy",
+        "brand": "",
+        "model": "Model 3"
+      }
+    },
+    {
+      "id": "SB12",
+      "name": "Để trống Model",
+      "data": {
+        "batteryCapacity": "75",
+        "brand": "Honda",
+        "model": ""
+      }
+    },
+    {
+      "id": "SB13",
+      "name": "Để trống Dung lượng pin",
+      "data": {
+        "brand": "Honda",
+        "batteryCapacity": ""
+      }
+    },
+    {
+      "id": "SB14",
+      "name": "Dung lượng pin không hợp lệ",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
+        "location": "Hà Nội",
+        "brand": "Honda",
+        "model": "Model 1",
+        "variations": [
+          {
+            "batteryCapacity": "Tám mươi"
+          },
+          {
+            "batteryCapacity": "-12"
+          },
+          {
+            "batteryCapacity": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SB15",
+      "name": "Để trống Năm sản xuất",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
+        "location": "Hà Nội",
+        "brand": "Honda",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "yearOfManufacture": ""
+      }
+    },
+    {
+      "id": "SB16",
+      "name": "Năm sản xuất ngoài phạm vi",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
+        "location": "Hà Nội",
+        "brand": "Honda",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "variations": [
+          {
+            "yearOfManufacture": "1999"
+          },
+          {
+            "yearOfManufacture": "2027"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SB17",
+      "name": "Để trống Số KM đã đi đối với xe điện",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
+        "location": "Hà Nội",
+        "brand": "Honda",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "yearOfManufacture": "2020"
+      }
+    },
+    {
+      "id": "SB18",
+      "name": "Số KM đã đi không hợp lệ",
+      "data": {
+        "title": "Xe điện Tesla Model 3",
+        "description": "Xe điện Tesla Model 3 trong tình trạng tốt. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
+        "location": "Hà Nội",
+        "brand": "Honda",
+        "model": "Model 3",
+        "batteryCapacity": "75",
+        "yearOfManufacture": "2020",
+        "variations": [
+          {
+            "kilometers": "Tám"
+          },
+          {
+            "kilometers": "-12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "SB19",
+      "name": "Để trống Ảnh sản phẩm",
+      "data": {
+      }
+    },
+    {
+      "id": "SB20",
+      "name": "Để trống Ảnh bằng chứng SOH/KM",
+      "data": {
+      }
+    }
+  ]
+}

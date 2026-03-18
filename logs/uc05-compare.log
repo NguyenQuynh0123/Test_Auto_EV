@@ -1,0 +1,64 @@
+===== TEST SO SÁNH SẢN PHẨM =====
+
+🔐 Đăng nhập...
+
+----- SS01: So sánh 3 sản phẩm -----
+Chọn 3 sản phẩm để so sánh
+✅ Đã click nút "So sánh" sản phẩm 1/3
+✅ Đã click nút "So sánh" sản phẩm 2/3
+✅ Đã click nút "So sánh" sản phẩm 3/3
+Nhấn button "So sánh 3 sản phẩm"
+✅ Bảng so sánh hiển thị thành công
+Mỗi sản phẩm hiển thị trong một cột
+Các thông tin chính được hiển thị đầy đủ
+
+----- SS02: So sánh ít hơn sản phẩm tối thiểu -----
+✅ Đã click nút "So sánh" sản phẩm 1/1
+✅ Button "So sánh X sản phẩm" không hiển thị (kỳ vọng)
+📌 Hệ thống yêu cầu tối thiểu 2 sản phẩm để so sánh
+
+----- SS03: So sánh nhiều hơn 5 sản phẩm -----
+Chọn 6 sản phẩm để thử thông báo lỗi
+✅ Đã click nút "So sánh" sản phẩm 1/6
+✅ Đã click nút "So sánh" sản phẩm 2/6
+✅ Đã click nút "So sánh" sản phẩm 3/6
+✅ Đã click nút "So sánh" sản phẩm 4/6
+✅ Đã click nút "So sánh" sản phẩm 5/6
+✅ Đã click nút "So sánh" sản phẩm 6/6
+✅ Thông báo lỗi hiển thị: "Chỉ có thể so sánh tối đa 5 sản phẩm."
+
+----- SS04: Thêm sản phẩm khi đang so sánh (3→4) -----
+Bước 1: Chọn 3 sản phẩm
+✅ Đã click nút "So sánh" sản phẩm 1/3
+✅ Đã click nút "So sánh" sản phẩm 2/3
+✅ Đã click nút "So sánh" sản phẩm 3/3
+Bước 2: Nhấn button "So sánh 3 sản phẩm"
+✅ Bước 3: Hiển thị: "So sánh 3 sản phẩm đã chọn"
+Bước 4: Đóng bảng so sánh
+✅ Đã đóng bảng so sánh
+Bước 5: Chọn thêm 1 sản phẩm (sản phẩm 4)
+✅ Đã click nút "So sánh" sản phẩm 1/1
+Bước 6: Nhấn button "So sánh X sản phẩm" lại
+✅ Bước 7: Hiển thị cập nhật: "So sánh 4 sản phẩm đã chọn"
+✅ PASS: Hệ thống cập nhật động từ 3 sang 4 sản phẩm
+
+----- SS05: Thay đổi thứ tự sản phẩm trong bảng so sánh -----
+✅ Đã click nút "So sánh" sản phẩm 1/5
+✅ Đã click nút "So sánh" sản phẩm 2/5
+✅ Đã click nút "So sánh" sản phẩm 3/5
+✅ Đã click nút "So sánh" sản phẩm 4/5
+✅ Đã click nút "So sánh" sản phẩm 5/5
+🔎 Header nguồn trước: "SYM Gel Battery - Pin Mới"
+✅ Thực hiện drag-and-drop bằng WebDriver actions
+🔎 Header hiện tại tại vị trí 5: "Honda Klara 2020 - Như mới"
+❌ FAIL: Header hoặc nội dung cột không khớp sau khi kéo thả
+Trước: header="SYM Gel Battery - Pin Mới", colTextStartLen=225
+Sau: headerAt5="Honda Klara 2020 - Như mới", colTextAfterLen=225
+
+    ===== TỔNG KẾT =====
+    Tổng test case: 5
+    ✅ Passed: 4
+    ❌ Failed: 1
+    Tỷ lệ thành công: 80.0%
+    
+🏁 Đã đóng trình duyệt

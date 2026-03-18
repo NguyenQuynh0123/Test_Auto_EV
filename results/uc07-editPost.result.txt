@@ -1,0 +1,2 @@
+===== KẾT QUẢ TEST CHỈNH SỬA BÀI ĐĂNG =====
+SB01: Chỉnh sửa bài đăng ở trạng thái Nháp: PASS ✅

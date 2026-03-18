@@ -1,0 +1,28 @@
+===== KẾT QUẢ TEST BỘ LỌC =====
+BL1: Chỉ lọc theo danh mục: PASS ✅
+BL2: Chỉ lọc theo Thương hiệu: PASS ✅
+BL3: Chỉ lọc theo Model: PASS ✅
+BL4: Chỉ lọc theo Địa điểm: PASS ✅
+BL5: Chỉ lọc theo Khoảng giá Từ: PASS ✅
+BL6: Chỉ lọc theo khoảng giá Đến: PASS ✅
+BL7: Chỉ lọc theo Năm sản xuất từ: PASS ✅
+BL8: Chỉ lọc theo Năm sản xuất đến: PASS ✅
+BL9: Chỉ lọc theo Dung lượng pin Từ: PASS ✅
+BL10: Chỉ lọc theo Dung lượng pin Đến: PASS ✅
+BL11: Chỉ lọc theo tình trạng: PASS ✅
+BL12: Chỉ lọc theo loại đăng: PASS ✅
+BL13: Lọc theo nhiều tiêu chí kết hợp: PASS ✅
+BL14: Điều chỉnh bộ lọc nhiều lần: PASS ✅
+BL15: Xóa toàn bộ tiêu chí lọc: PASS ✅
+BL16: Lưu bộ lọc: PASS ✅
+BL17: Sử dụng lại bộ lọc đã lưu: PASS ✅
+BL18: Xóa bộ lọc đã lưu: PASS ✅
+BL19: Đổi tên bộ lọc: PASS ✅
+BL20: Giá trị bộ lọc không hợp lệ: FAIL ❌
+BL21: Lưu bộ lọc không thành công: PASS ✅
+
+===== TỔNG KẾT =====
+Tổng test case: 21
+✅ Passed: 20
+❌ Failed: 1
+Tỷ lệ thành công: 95.2%

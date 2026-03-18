@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TK1",
+    "name": "Tìm kiếm bằng từ khóa liên quan đến sản phẩm mong muốn",
+    "keyword": "Yamaha",
+    "expected": "Hiển thị danh sách sản phẩm phù hợp với từ khóa"
+  },
+  {
+    "id": "TK2",
+    "name": "Tìm kiếm bằng từ khóa + bộ lọc hợp lệ",
+    "keyword": "Honda",
+    "category": "Xe điện",
+    "expected": "Hiển thị danh sách sản phẩm phù hợp với từ khóa và bộ lọc"
+  },
+  {
+    "id": "TK3",
+    "name": "Tìm kiếm chỉ bằng bộ lọc, không nhập từ khóa",
+    "keyword": "",
+    "category": "Xe điện",
+    "expected": "Hệ thống hiển thị kết quả dựa trên các bộ lọc này"
+  },
+  {
+    "id": "TK4",
+    "name": "Sắp xếp kết quả tìm kiếm",
+    "keyword": "Honda",
+    "sort": "Giá thấp đến cao",
+    "expected": "Hệ thống hiển thị lại kết quả tìm kiếm sau khi sắp xếp"
+  },
+  {
+    "id": "TK5",
+    "name": "Tìm kiếm với sản phẩm không tồn tại",
+    "keyword": "xyz_khong_ton_tai_123",
+    "expected": "Không tìm thấy sản phẩm nào. Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm"
+  },
+  {
+    "id": "TK6",
+    "name": "Xóa tìm kiếm",
+    "keyword": "Yamaha",
+    "action": "clear",
+    "expected": "Hệ thống hiển thị lại danh sách sản phẩm mặc định"
+  }
+]

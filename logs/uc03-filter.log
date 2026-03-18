@@ -1,0 +1,147 @@
+===== TEST BỘ LỌC =====
+🔐 Đăng nhập...
+
+
+----- BL1: Chỉ lọc theo danh mục -----
+Danh mục: "Xe điện"
+✅ Đã mở dropdown danh mục
+✅ Đã chọn danh mục
+📦 Tìm thấy 7 sản phẩm
+✅ PASS: Hiển thị 7 sản phẩm với danh mục Xe điện
+
+----- BL2: Chỉ lọc theo Thương hiệu -----
+Thương hiệu: "Honda"
+✅ Đã click vào ô thương hiệu
+✅ Đã nhập thương hiệu
+📦 Tìm thấy 2 sản phẩm
+✅ PASS: Hiển thị 2 sản phẩm với thương hiệu Honda
+
+----- BL3: Chỉ lọc theo Model -----
+Model: "Theon"
+✅ Đã click vào ô model
+✅ Đã nhập model
+📦 Tìm thấy 1 sản phẩm
+✅ PASS: Hiển thị 1 sản phẩm với model Theon
+
+----- BL4: Chỉ lọc theo Địa điểm -----
+Địa điểm: "Hà Nội"
+✅ Đã mở rộng bộ lọc
+✅ Đã click vào ô địa điểm
+✅ Đã nhập địa điểm
+📦 Tìm thấy 6 sản phẩm
+✅ PASS: Hiển thị 6 sản phẩm với địa điểm Hà Nội
+
+----- BL5: Chỉ lọc theo Khoảng giá Từ -----
+Giá từ: "32000000"
+✅ Đã mở rộng bộ lọc
+✅ Đã click vào ô giá từ
+✅ Đã nhập giá từ
+📦 Tìm thấy 6 sản phẩm
+✅ PASS: Hiển thị 6 sản phẩm với giá từ 32000000
+
+----- BL6: Chỉ lọc theo khoảng giá Đến -----
+Giá đến: "20000000"
+✅ Đã mở rộng bộ lọc
+✅ Đã click vào ô giá đến
+✅ Đã nhập giá đến
+📦 Tìm thấy 10 sản phẩm
+✅ PASS: Hiển thị 10 sản phẩm với giá đến 20000000
+
+----- BL7: Chỉ lọc theo Năm sản xuất từ -----
+Năm từ: "2023"
+✅ Đã mở rộng bộ lọc
+✅ Đã click vào ô năm từ
+✅ Đã nhập năm từ
+📦 Tìm thấy 9 sản phẩm
+✅ PASS: Hiển thị 9 sản phẩm với năm từ 2023
+
+----- BL8: Chỉ lọc theo Năm sản xuất đến -----
+Năm đến: "2023"
+✅ Đã mở rộng bộ lọc
+✅ Đã click vào ô năm đến
+✅ Đã nhập năm đến
+📦 Tìm thấy 12 sản phẩm
+✅ PASS: Hiển thị 12 sản phẩm với năm đến 2023
+
+----- BL9: Chỉ lọc theo Dung lượng pin Từ -----
+Pin từ: "4"
+✅ Đã mở rộng bộ lọc
+✅ Đã click vào ô pin từ
+✅ Đã nhập pin từ
+📦 Tìm thấy 14 sản phẩm
+✅ PASS: Hiển thị 14 sản phẩm với pin từ 4
+
+----- BL10: Chỉ lọc theo Dung lượng pin Đến -----
+Pin đến: "4"
+✅ Đã mở rộng bộ lọc
+✅ Đã click vào ô pin đến
+✅ Đã nhập pin đến
+📦 Tìm thấy 2 sản phẩm
+✅ PASS: Hiển thị 2 sản phẩm với pin đến 4
+
+----- BL11: Chỉ lọc theo tình trạng -----
+Tình trạng: "Đã sử dụng - Như mới"
+✅ Đã mở rộng bộ lọc
+✅ Đã mở dropdown tình trạng
+✅ Đã chọn tình trạng
+📦 Tìm thấy 6 sản phẩm
+✅ PASS: Hiển thị 6 sản phẩm với tình trạng Đã sử dụng - Như mới
+
+----- BL12: Chỉ lọc theo loại đăng -----
+Loại đăng: "Mua bán thường"
+✅ Đã mở rộng bộ lọc
+✅ Đã mở dropdown loại đăng
+✅ Đã chọn loại đăng
+📦 Tìm thấy 16 sản phẩm
+✅ PASS: Hiển thị 16 sản phẩm với loại đăng Mua bán thường
+
+----- BL13: Lọc theo nhiều tiêu chí kết hợp -----
+Danh mục: "Xe điện", Thương hiệu: "Honda"
+✅ Đã mở rộng bộ lọc
+✅ Đã mở dropdown danh mục
+✅ Đã chọn danh mục
+✅ Đã click vào ô thương hiệu
+✅ Đã nhập thương hiệu
+📦 Tìm thấy 2 sản phẩm
+✅ PASS: Hiển thị 2 sản phẩm với danh mục Xe điện và thương hiệu Honda
+
+----- BL14: Điều chỉnh bộ lọc nhiều lần -----
+📦 Lần 1 - Số sản phẩm: 7
+📦 Lần 2 - Số sản phẩm: 14
+
+----- BL15: Xóa toàn bộ tiêu chí lọc -----
+📦 Số sản phẩm trước khi xóa: 7
+📦 Số sản phẩm sau khi xóa: 16
+
+----- BL16: Lưu bộ lọc -----
+📝 Tên bộ lọc sẽ tạo: Bộ lọc 1
+✅ Đã lưu bộ lọc thành công: Bộ lọc 1
+
+----- BL17: Sử dụng lại bộ lọc đã lưu -----
+✅ Đã click vào bộ lọc đã lưu
+📦 Số sản phẩm hiển thị: 6
+
+----- BL18: Xóa bộ lọc đã lưu -----
+✅ Đã hover vào bộ lọc
+✅ Đã click icon ba chấm
+✅ Đã click xóa bộ lọc
+
+----- BL19: Đổi tên bộ lọc -----
+📝 Tên bộ lọc mới sẽ đổi: Bộ lọc đổi tên 2
+✅ Đã đổi tên bộ lọc thành công
+
+----- BL20: Giá trị bộ lọc không hợp lệ -----
+📦 Số sản phẩm hiển thị: 0
+⚠️ Không tìm thấy thông báo lỗi
+
+----- BL21: Lưu bộ lọc không thành công -----
+📌 Tên bộ lọc đã tồn tại: Bộ lọc đổi tên 2
+✅ Hiển thị lỗi "Tên bộ lọc đã tồn tại"
+✅ Hoàn thành tất cả test cases
+
+===== TỔNG KẾT =====
+Tổng test case: 21
+✅ Passed: 20
+❌ Failed: 1
+Tỷ lệ thành công: 95.2%
+🏁 Đã đóng trình duyệt

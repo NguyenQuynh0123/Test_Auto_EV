@@ -1,0 +1,39 @@
+{
+  "testCases": [
+    {
+      "id": "SX01",
+      "name": "Sắp xếp theo Độ ưu tiên cao đến thấp",
+      "data": {}
+    },
+    {
+      "id": "SX02",
+      "name": "Sắp xếp theo Độ ưu tiên thấp đến cao",
+      "data": {}
+    },
+    {
+      "id": "SX03",
+      "name": "Sắp xếp theo giá tăng dần",
+      "data": {}
+    },
+    {
+      "id": "SX04",
+      "name": "Sắp xếp theo giá giảm dần",
+      "data": {}
+    },
+    {
+      "id": "SX05",
+      "name": "Sắp xếp theo ngày đăng mới nhất",
+      "data": {}
+    },
+    {
+      "id": "SX06",
+      "name": "Sắp xếp theo ngày cũ nhất",
+      "data": {}
+    },
+    {
+      "id": "SX07",
+      "name": "Xóa sắp xếp tìm kiếm",
+      "data": {}
+    }
+  ]
+}

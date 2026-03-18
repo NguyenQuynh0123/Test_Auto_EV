@@ -1,0 +1,79 @@
+===== TEST SẮP XẾP =====
+🔐 Đăng nhập...
+
+
+----- SX01: Sắp xếp theo Độ ưu tiên cao đến thấp -----
+✅ Đã vào trang search
+✅ Đã mở dropdown sắp xếp
+✅ Đã chọn sắp xếp Độ ưu tiên: Cao đến Thấp
+📦 Thứ tự badges độ ưu tiên: Luxury → Luxury → Luxury → Luxury → Luxury → Luxury → Luxury → Luxury → Premium → Premium → Basic → Basic
+✅ Thứ tự sắp xếp đúng: Luxury → Premium → Basic
+📦 Số sản phẩm: 16
+✅ PASS: Thứ tự sắp xếp chính xác (Luxury → Premium → Basic)
+
+----- SX02: Sắp xếp theo Độ ưu tiên thấp đến cao -----
+✅ Đã vào trang search
+✅ Đã mở dropdown sắp xếp
+✅ Đã chọn sắp xếp Độ ưu tiên: Thấp đến Cao
+📦 Thứ tự badges độ ưu tiên: Basic → Basic → Basic → Basic → Basic → Premium → Premium → Premium → Luxury → Luxury → Luxury → Luxury
+✅ Thứ tự sắp xếp đúng: Basic → Premium → Luxury
+📦 Số sản phẩm: 16
+✅ PASS: Thứ tự sắp xếp chính xác (Basic → Premium → Luxury)
+
+----- SX03: Sắp xếp theo giá tăng dần -----
+✅ Đã vào trang search
+✅ Đã mở dropdown sắp xếp
+✅ Đã chọn sắp xếp Giá: Thấp đến Cao
+📦 Danh sách giá: 500000 → 1445555 → 2463913 → 4705242 → 6029859 → 6683433 → 9938948 → 12397223 → 15000000 → 15000000 → 32268049 → 32332549
+✅ Thứ tự sắp xếp đúng: Giá tăng dần
+📦 Số sản phẩm: 16
+✅ PASS: Thứ tự sắp xếp chính xác (Giá tăng dần)
+
+----- SX04: Sắp xếp theo giá giảm dần -----
+✅ Đã vào trang search
+✅ Đã mở dropdown sắp xếp
+✅ Đã chọn sắp xếp Giá: Cao đến Thấp
+📦 Danh sách giá: 500000000 → 128000000 → 42641505 → 37653582 → 32332549 → 32268049 → 15000000 → 15000000 → 12397223 → 9938948 → 6683433 → 6029859
+✅ Thứ tự sắp xếp đúng: Giá giảm dần
+📦 Số sản phẩm: 16
+✅ PASS: Thứ tự sắp xếp chính xác (Giá giảm dần)
+
+----- SX05: Sắp xếp theo ngày đăng mới nhất -----
+✅ Đã vào trang search
+✅ Đã mở dropdown sắp xếp
+✅ Đã chọn sắp xếp Mới nhất
+📦 Danh sách timestamp ngày đăng: 3/11/2026 → 3/11/2026 → 3/11/2026 → 3/11/2026 → 3/11/2026
+✅ Thứ tự sắp xếp đúng: Ngày đăng mới nhất trước
+📦 Số sản phẩm: 16
+✅ PASS: Thứ tự sắp xếp chính xác (Ngày đăng mới nhất trước)
+
+----- SX06: Sắp xếp theo ngày cũ nhất -----
+✅ Đã vào trang search
+✅ Đã mở dropdown sắp xếp
+✅ Đã chọn sắp xếp Cũ nhất
+📦 Danh sách timestamp ngày đăng: 11/6/2025 → 11/7/2025 → 11/10/2025 → 11/11/2025 → 11/11/2025
+✅ Thứ tự sắp xếp đúng: Ngày đăng cũ nhất trước
+📦 Số sản phẩm: 16
+✅ PASS: Thứ tự sắp xếp chính xác (Ngày đăng cũ nhất trước)
+
+----- SX07: Xóa sắp xếp tìm kiếm -----
+✅ Đã vào trang search
+✅ Đã mở dropdown sắp xếp
+✅ Đã chọn sắp xếp Giá: Thấp đến Cao
+📦 Sau sắp xếp: 500000 → 1445555 → 2463913 → 4705242 → 6029859
+✅ Đã sắp xếp theo giá tăng dần
+✅ Đã click Xóa sắp xếp
+📦 Button text sau reset: "Độ ưu tiên: Cao đến Thấp"
+✅ Tiêu chí sắp xếp đã trở về mặc định
+📦 Thứ tự badges sau reset: 9+ → 4 → 👑 Luxury → Đang bán → 👑 Luxury → Đang bán → 👑 Luxury → Đang bán → 👑 Luxury → Đang bán
+✅ Thứ tự mặc định: Luxury → Premium → Basic
+📦 Số sản phẩm: 16
+✅ PASS: Xóa sắp xếp hoạt động đúng, danh sách về thứ tự mặc định
+✅ Hoàn thành tất cả test cases
+
+===== TỔNG KẾT =====
+Tổng test case: 7
+✅ Passed: 7
+❌ Failed: 0
+Tỷ lệ thành công: 100.0%
+🏁 Đã đóng trình duyệt

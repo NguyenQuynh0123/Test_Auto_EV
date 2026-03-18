@@ -1,0 +1,17 @@
+===== KẾT QUẢ TEST TẠO BÀI ĐĂNG =====
+TB01: Tạo bài đăng Xe điện hợp lệ: PASS ✅
+TB02: Tạo bài đăng Pin hợp lệ: PASS ✅
+TB03: Tạo bài khi nhập các trường bắt buộc: PASS ✅
+TB04: Không chọn Loại sản phẩm: PASS ✅
+TB05: Để trống Tiêu đề: PASS ✅
+TB06: Để trống Mô tả chi tiết: PASS ✅
+TB07: Mô tả chi tiết không hợp lệ: PASS ✅
+TB08: Để trống Giá bán: PASS ✅
+TB09: Giá bán không hợp lệ: PASS ✅
+TB10: Để trống Địa điểm: PASS ✅
+TB11: Để trống Thương hiệu: PASS ✅
+TB12: Để trống Model: PASS ✅
+TB13: Để trống Dung lượng pin: PASS ✅
+TB14: Dung lượng pin không hợp lệ: PASS ✅
+TB15: Để trống Năm sản xuất: PASS ✅
+TB16: Năm sản xuất ngoài phạm vi: FAIL ❌
