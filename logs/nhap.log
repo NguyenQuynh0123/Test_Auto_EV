@@ -1,0 +1,13 @@
+===== TEST QUẢN LÝ HỒ SƠ CÁ NHÂN =====
+🔐 Đăng nhập...
+
+🔐 Đăng nhập...
+
+===== TC: CN01 - Cập nhật nhiều trường thông tin hợp lệ =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi

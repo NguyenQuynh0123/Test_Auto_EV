@@ -1,0 +1,239 @@
+===== TEST QUẢN LÝ HỒ SƠ CÁ NHÂN =====
+🔐 Đăng nhập...
+
+🔐 Đăng nhập...
+🔄 Refresh trang
+
+===== TC: CN01 - Cập nhật nhiều trường thông tin hợp lệ =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi
+❌ Lỗi: Waiting for element to be located By(xpath, //div[@data-title])
+Wait timed out after 5080ms
+🔄 Refresh trang
+
+===== TC: CN02 - Chỉ cập nhật Họ và tên hợp lệ =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+Bước 4: Lưu thay đổi
+👉 Click: nút lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN03 - Chỉ cập nhật Địa chỉ hợp lệ =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+👉 Click: nút Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN04 - Chỉ cập nhật Số CMND/CCCD hợp lệ =====
+--- Variation 1: idNumber = 903455569 ---
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi
+✅ Variation 1 pass
+--- Variation 2: idNumber = 123456789 ---
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi
+✅ Variation 2 pass
+🔄 Refresh trang
+
+----- CN05: Chỉ upload avatar hợp lệ -----
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Upload avatar
+✅ Upload avatar: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhHopLe.jpg
+🔄 Refresh trang
+
+----- CN06: Xóa avt và upload ảnh mới -----
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Xóa avatar hiện tại
+👉 Click: nút Xóa avt
+Bước 4: Upload avatar
+✅ Upload avatar: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhHopLe2.jpg
+🔄 Refresh trang
+
+===== TC: CN07 - Kiểm tra Hủy chỉnh sửa hồ sơ =====
+👉 Click: menu profile
+👉 Click: Trang cá nhân
+👉 Click: Xem thông tin
+📌 Địa chỉ ban đầu: 
+👉 Click: Chỉnh sửa
+✍️ Nhập địa chỉ mới: Phường Đức Thắng Quận Bắc Từ Liêm
+❌ Lỗi: Waiting for element to be located By(xpath, //button[normalize-space()='Hủy thay đổi'])
+Wait timed out after 5049ms
+🔄 Refresh trang
+
+===== TC: CN08 - Không cập nhật trường nào =====
+👉 Click: menu profile
+👉 Click: Trang cá nhân
+👉 Click: Chỉnh sửa
+⚠️ Không nhập gì
+👉 Click: Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN09 - Xóa và để trống tất cả các trường thông tin =====
+👉 Click: menu profile
+👉 Click: Trang cá nhân
+👉 Click: Chỉnh sửa
+⚠️ Đã xóa tất cả trường thông tin
+👉 Click: Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN10 - Họ tên vượt quá 100 ký tự =====
+👉 Click: menu profile
+👉 Click: Trang cá nhân
+👉 Click: Chỉnh sửa
+👉 Click: Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN11 - Địa chỉ vượt quá 500 ký tự =====
+👉 Click: menu profile
+👉 Click: Trang cá nhân
+👉 Click: Chỉnh sửa
+✍️ Nhập địa chỉ >500 ký tự, các trường khác hợp lệ
+👉 Click: Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN12 - CMND/CCCD không hợp lệ (chứa ký tự đặc biệt/ không đủ 9 chữ số hoặc vượt quá 12 chữ số) =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi
+🔄 Refresh trang
+
+----- CN13: Upload ảnh sai định dạng (khác JPG, JPEG, PNG) -----
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Upload avatar
+✅ Upload avatar: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhSaiDinhDang.txt
+🔄 Refresh trang
+
+----- CN14: Upload ảnh quá dung lượng (>5MB) -----
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Upload avatar
+✅ Upload avatar: C:\Users\quynh\OneDrive - Hanoi University of Mining and Geology\Đồ án\ảnh\anhTren5MB.jpg
+🔄 Refresh trang
+
+===== TC: CN15 - Xóa avatar nhưng không upload ảnh mới =====
+👉 Click: menu profile
+👉 Click: Trang cá nhân
+📌 Avatar cũ: http://localhost:9190/uploads/images/dda00b48-8583-464d-a724-ccba0374beb1.jpg
+👉 Click: Chỉnh sửa
+👉 Click: Xóa avatar
+👉 Click: Xem thông tin
+📌 Avatar sau khi xóa: http://localhost:9190/uploads/images/dda00b48-8583-464d-a724-ccba0374beb1.jpg
+🔄 Refresh trang
+
+===== TC: CN16 - Cập nhật Họ và tên khi để trống =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin - để trống Họ và tên
+👉 Click: nút Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN17 - Cập nhật Địa chỉ khi để trống =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin - để trống Địa chỉ
+👉 Click: nút Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN18 - Cập nhật CCCD/CMND khi để trống =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin - để trống Số CMND/CCCD
+👉 Click: nút Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN19 - CMND/CCCD chứa chữ =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN20 - CMND/CCCD < 9 chữ số =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN21 - CMND/CCCD > 12 chữ số =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi
+🔄 Refresh trang
+
+===== TC: CN22 - CCCD hợp lệ có khoảng trắng =====
+Bước 1: Mở menu profile
+👉 Click: nút menu profile
+👉 Click: menu Trang cá nhân
+Bước 2: Nhấn chỉnh sửa
+👉 Click: nút chỉnh sửa
+Bước 3: Cập nhật thông tin
+👉 Click: nút Lưu thay đổi
+✅ Hoàn thành các test đã triển khai
+
+===== TỔNG KẾT =====
+Tổng test case: 22
+✅ Passed: 20
+❌ Failed: 2
+Tỷ lệ thành công: 90.9%
+🏁 Đã đóng trình duyệt

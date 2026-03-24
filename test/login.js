@@ -31,19 +31,19 @@ async function login(driver) {
     await driver.sleep(2000);
     
     // Nhập số điện thoại
-    let phoneField = await driver.findElement(LOCATORS.phoneInput);
+    let phoneField = await driver.wait(until.elementLocated(LOCATORS.phoneInput), 10000);
     await phoneField.clear();
     await phoneField.sendKeys(PHONE);
     console.log('✅ Đã nhập số điện thoại');
     
     // Nhập mật khẩu
-    let passwordField = await driver.findElement(LOCATORS.passwordInput);
+    let passwordField = await driver.wait(until.elementLocated(LOCATORS.passwordInput), 10000);
     await passwordField.clear();
     await passwordField.sendKeys(PASSWORD);
     console.log('✅ Đã nhập mật khẩu');
     
     // Click đăng nhập
-    let submitBtn = await driver.findElement(LOCATORS.submitButton);
+    let submitBtn = await driver.wait(until.elementLocated(LOCATORS.submitButton), 10000);
     await submitBtn.click();
     console.log('✅ Đã click Đăng nhập');
     

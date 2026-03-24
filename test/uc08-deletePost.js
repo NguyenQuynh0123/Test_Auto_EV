@@ -113,7 +113,7 @@ async function findAndClickEditPost(driver, statusLocator, statusName) {
             writeLog(`⬇️ Cuộn xuống 500px để tìm...`);
             await driver.executeScript('window.scrollBy(0, 500);');
             scrollSearchDistance += 500;
-            await driver.sleep(500);
+            await driver.sleep(3000);
 
             // Kiểm tra
             foundPost = await findPostByStatus(driver, statusLocator, statusName);
@@ -132,7 +132,7 @@ async function findAndClickEditPost(driver, statusLocator, statusName) {
         // Nếu không tìm được, cuộn xuống để ấn "Sau"
         writeLog(`⬇️ Cuộn xuống để ấn nút "Sau"...`);
         await driver.executeScript('window.scrollBy(0, 2000);');
-        await driver.sleep(500);
+        await driver.sleep(3000);
 
         // Click nút "Sau" để sang trang
         try {
@@ -140,7 +140,7 @@ async function findAndClickEditPost(driver, statusLocator, statusName) {
             await nextBtn.click();
             writeLog(`✅ Đã click "Sau", sang trang ${pageNumber + 1}`);
             pageNumber++;
-            await driver.sleep(2000);
+            await driver.sleep(3000);
         } catch (error) {
             writeLog('❌ Không tìm thấy nút "Sau" - đã hết trang');
             break;
@@ -149,7 +149,7 @@ async function findAndClickEditPost(driver, statusLocator, statusName) {
         // Sau khi sang trang mới, cuộn lên 2500px để bắt đầu tìm
         writeLog(`⬆️ Cuộn lên 2500px để bắt đầu tìm...`);
         await driver.executeScript('window.scrollBy(0, -2500);');
-        await driver.sleep(500);
+        await driver.sleep(3000);
     }
 
     if (!foundPost) {
@@ -175,12 +175,12 @@ async function testDeletePostApproved(driver, tc) {
         // Bước 1: Click vào Tin đăng của tôi
         const profileMenuButton = await driver.findElement(TEST_LOCATORS.profileMenuButton);
         await profileMenuButton.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã click menu profile');
         
         const myPostsLink = await driver.findElement(TEST_LOCATORS.myPostsLink);
         await myPostsLink.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã vào trang Tin đăng của tôi');
         
         // Bước 2: Tìm và click nút Xóa cho bài "Đã duyệt"
@@ -190,24 +190,35 @@ async function testDeletePostApproved(driver, tc) {
             writeResult(tc.id, tc.name, 'FAILED', 'Không tìm thấy bài đăng');
             return 'FAIL';
         }
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // Bước 3: Confirm xóa trong popup
         const confirmButton = await driver.findElement(TEST_LOCATORS.confirmDeleteButton);
         await confirmButton.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã confirm xóa');
         
         // Bước 4: Kiểm tra thông báo thành công
         try {
-            const successMsg = await driver.findElement(TEST_LOCATORS.successMessage);
-            const msgText = await successMsg.getText();
-            writeLog(`✅ Hiển thị thông báo: ${msgText}`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Bài đăng đã được xóa');
-            return 'PASS';
+            const toastElement = await driver.findElement(By.xpath("//li[@data-state='open']//div[contains(@class,'opacity-90')]"));
+            const actual = await toastElement.getText();
+            const expected = "Bài đăng đã được xóa";
+            
+            writeLog(`Expected: "${expected}"`);
+            writeLog(`Actual:   "${actual}"`);
+            
+            if (actual.trim().includes(expected)) {
+                writeLog(`✅ Thông báo đúng`);
+                writeResult(tc.id, tc.name, 'PASSED', `Expected: "${expected}" | Actual: "${actual}"`);
+                return 'PASS';
+            } else {
+                writeLog(`❌ Thông báo không đúng`);
+                writeResult(tc.id, tc.name, 'FAILED', `Expected: "${expected}" | Actual: "${actual}"`);
+                return 'FAIL';
+            }
         } catch (e) {
-            writeLog('❌ Không tìm thấy thông báo thành công');
-            writeResult(tc.id, tc.name, 'FAILED', 'Không hiển thị thông báo');
+            writeLog(`❌ Không tìm thấy thông báo toast: ${e.message}`);
+            writeResult(tc.id, tc.name, 'FAILED', `Không tìm thấy toast: ${e.message}`);
             return 'FAIL';
         }
     } catch (e) {
@@ -225,12 +236,12 @@ async function testDeletePostCancel(driver, tc) {
         // Bước 1: Click vào Tin đăng của tôi
         const profileMenuButton = await driver.findElement(TEST_LOCATORS.profileMenuButton);
         await profileMenuButton.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã click menu profile');
         
         const myPostsLink = await driver.findElement(TEST_LOCATORS.myPostsLink);
         await myPostsLink.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã vào trang Tin đăng của tôi');
         
         // Bước 2: Tìm và click nút Xóa cho bài "Chờ duyệt"
@@ -240,12 +251,12 @@ async function testDeletePostCancel(driver, tc) {
             writeResult(tc.id, tc.name, 'FAILED', 'Không tìm thấy bài đăng');
             return 'FAIL';
         }
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // Bước 3: Click nút Hủy trong popup
         const cancelButton = await driver.findElement(TEST_LOCATORS.cancelDeleteButton);
         await cancelButton.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã click nút Hủy');
         
         // Bước 4: Kiểm tra dialog đã đóng
@@ -282,12 +293,12 @@ async function testDeletePostDraft(driver, tc) {
         // Bước 1: Click vào Tin đăng của tôi
         const profileMenuButton = await driver.findElement(TEST_LOCATORS.profileMenuButton);
         await profileMenuButton.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã click menu profile');
         
         const myPostsLink = await driver.findElement(TEST_LOCATORS.myPostsLink);
         await myPostsLink.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã vào trang Tin đăng của tôi');
         
         // Bước 2: Tìm và click nút Xóa cho bài "Nháp"
@@ -297,24 +308,35 @@ async function testDeletePostDraft(driver, tc) {
             writeResult(tc.id, tc.name, 'FAILED', 'Không tìm thấy bài đăng');
             return 'FAIL';
         }
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // Bước 3: Confirm xóa trong popup
         const confirmButton = await driver.findElement(TEST_LOCATORS.confirmDeleteButton);
         await confirmButton.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã confirm xóa');
         
         // Bước 4: Kiểm tra thông báo thành công
         try {
-            const successMsg = await driver.findElement(TEST_LOCATORS.successMessage);
-            const msgText = await successMsg.getText();
-            writeLog(`✅ Hiển thị thông báo: ${msgText}`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Bài đăng đã được xóa');
-            return 'PASS';
+            const toastElement = await driver.findElement(By.xpath("//li[@data-state='open']//div[contains(@class,'opacity-90')]"));
+            const actual = await toastElement.getText();
+            const expected = "Bài đăng đã được xóa";
+            
+            writeLog(`Expected: "${expected}"`);
+            writeLog(`Actual:   "${actual}"`);
+            
+            if (actual.trim().includes(expected)) {
+                writeLog(`✅ Thông báo đúng`);
+                writeResult(tc.id, tc.name, 'PASSED', `Expected: "${expected}" | Actual: "${actual}"`);
+                return 'PASS';
+            } else {
+                writeLog(`❌ Thông báo không đúng`);
+                writeResult(tc.id, tc.name, 'FAILED', `Expected: "${expected}" | Actual: "${actual}"`);
+                return 'FAIL';
+            }
         } catch (e) {
-            writeLog('❌ Không tìm thấy thông báo thành công');
-            writeResult(tc.id, tc.name, 'FAILED', 'Không hiển thị thông báo');
+            writeLog(`❌ Không tìm thấy thông báo toast: ${e.message}`);
+            writeResult(tc.id, tc.name, 'FAILED', `Không tìm thấy toast: ${e.message}`);
             return 'FAIL';
         }
     } catch (e) {
@@ -332,12 +354,12 @@ async function testDeletePostPending(driver, tc) {
         // Bước 1: Click vào Tin đăng của tôi
         const profileMenuButton = await driver.findElement(TEST_LOCATORS.profileMenuButton);
         await profileMenuButton.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã click menu profile');
         
         const myPostsLink = await driver.findElement(TEST_LOCATORS.myPostsLink);
         await myPostsLink.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã vào trang Tin đăng của tôi');
         
         // Bước 2: Tìm và click nút Xóa cho bài "Chờ duyệt"
@@ -347,24 +369,35 @@ async function testDeletePostPending(driver, tc) {
             writeResult(tc.id, tc.name, 'FAILED', 'Không tìm thấy bài đăng');
             return 'FAIL';
         }
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // Bước 3: Confirm xóa trong popup
         const confirmButton = await driver.findElement(TEST_LOCATORS.confirmDeleteButton);
         await confirmButton.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã confirm xóa');
         
         // Bước 4: Kiểm tra thông báo thành công
         try {
-            const successMsg = await driver.findElement(TEST_LOCATORS.successMessage);
-            const msgText = await successMsg.getText();
-            writeLog(`✅ Hiển thị thông báo: ${msgText}`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Bài đăng đã được xóa');
-            return 'PASS';
+            const toastElement = await driver.findElement(By.xpath("//li[@data-state='open']//div[contains(@class,'opacity-90')]"));
+            const actual = await toastElement.getText();
+            const expected = "Bài đăng đã được xóa";
+            
+            writeLog(`Expected: "${expected}"`);
+            writeLog(`Actual:   "${actual}"`);
+            
+            if (actual.trim().includes(expected)) {
+                writeLog(`✅ Thông báo đúng`);
+                writeResult(tc.id, tc.name, 'PASSED', `Expected: "${expected}" | Actual: "${actual}"`);
+                return 'PASS';
+            } else {
+                writeLog(`❌ Thông báo không đúng`);
+                writeResult(tc.id, tc.name, 'FAILED', `Expected: "${expected}" | Actual: "${actual}"`);
+                return 'FAIL';
+            }
         } catch (e) {
-            writeLog('❌ Không tìm thấy thông báo thành công');
-            writeResult(tc.id, tc.name, 'FAILED', 'Không hiển thị thông báo');
+            writeLog(`❌ Không tìm thấy thông báo toast: ${e.message}`);
+            writeResult(tc.id, tc.name, 'FAILED', `Không tìm thấy toast: ${e.message}`);
             return 'FAIL';
         }
     } catch (e) {
@@ -382,12 +415,12 @@ async function testDeletePostRejected(driver, tc) {
         // Bước 1: Click vào Tin đăng của tôi
         const profileMenuButton = await driver.findElement(TEST_LOCATORS.profileMenuButton);
         await profileMenuButton.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã click menu profile');
         
         const myPostsLink = await driver.findElement(TEST_LOCATORS.myPostsLink);
         await myPostsLink.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã vào trang Tin đăng của tôi');
         
         // Bước 2: Tìm và click nút Xóa cho bài "Bị từ chối"
@@ -407,14 +440,25 @@ async function testDeletePostRejected(driver, tc) {
         
         // Bước 4: Kiểm tra thông báo thành công
         try {
-            const successMsg = await driver.findElement(TEST_LOCATORS.successMessage);
-            const msgText = await successMsg.getText();
-            writeLog(`✅ Hiển thị thông báo: ${msgText}`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Bài đăng đã được xóa');
-            return 'PASS';
+            const toastElement = await driver.findElement(By.xpath("//li[@data-state='open']//div[contains(@class,'opacity-90')]"));
+            const actual = await toastElement.getText();
+            const expected = "Bài đăng đã được xóa";
+            
+            writeLog(`Expected: "${expected}"`);
+            writeLog(`Actual:   "${actual}"`);
+            
+            if (actual.trim().includes(expected)) {
+                writeLog(`✅ Thông báo đúng`);
+                writeResult(tc.id, tc.name, 'PASSED', `Expected: "${expected}" | Actual: "${actual}"`);
+                return 'PASS';
+            } else {
+                writeLog(`❌ Thông báo không đúng`);
+                writeResult(tc.id, tc.name, 'FAILED', `Expected: "${expected}" | Actual: "${actual}"`);
+                return 'FAIL';
+            }
         } catch (e) {
-            writeLog('❌ Không tìm thấy thông báo thành công');
-            writeResult(tc.id, tc.name, 'FAILED', 'Không hiển thị thông báo');
+            writeLog(`❌ Không tìm thấy thông báo toast: ${e.message}`);
+            writeResult(tc.id, tc.name, 'FAILED', `Không tìm thấy toast: ${e.message}`);
             return 'FAIL';
         }
     } catch (e) {

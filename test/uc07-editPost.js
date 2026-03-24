@@ -151,7 +151,7 @@ async function findAndClickEditPost(driver, statusLocator, statusName) {
             writeLog(`⬇️ Cuộn xuống 500px để tìm...`);
             await driver.executeScript('window.scrollBy(0, 500);');
             scrollSearchDistance += 500;
-            await driver.sleep(500);
+            await driver.sleep(3000);
 
             // Kiểm tra
             foundPost = await findPostByStatus(driver, statusLocator, statusName);
@@ -170,7 +170,7 @@ async function findAndClickEditPost(driver, statusLocator, statusName) {
         // Nếu không tìm được, cuộn xuống để ấn "Sau"
         writeLog(`⬇️ Cuộn xuống để ấn nút "Sau"...`);
         await driver.executeScript('window.scrollBy(0, 2000);');
-        await driver.sleep(500);
+        await driver.sleep(3000);
 
         // Click nút "Sau" để sang trang
         try {
@@ -178,7 +178,7 @@ async function findAndClickEditPost(driver, statusLocator, statusName) {
             await nextBtn.click();
             writeLog(`✅ Đã click "Sau", sang trang ${pageNumber + 1}`);
             pageNumber++;
-            await driver.sleep(2000);
+            await driver.sleep(3000);
         } catch (error) {
             writeLog('❌ Không tìm thấy nút "Sau" - đã hết trang');
             break;
@@ -187,7 +187,7 @@ async function findAndClickEditPost(driver, statusLocator, statusName) {
         // Sau khi sang trang mới, cuộn lên 2500px để bắt đầu tìm
         writeLog(`⬆️ Cuộn lên 2500px để bắt đầu tìm...`);
         await driver.executeScript('window.scrollBy(0, -2500);');
-        await driver.sleep(500);
+        await driver.sleep(3000);
     }
 
     if (!foundPost) {
@@ -223,7 +223,7 @@ async function testEditDraftPost(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -232,7 +232,7 @@ async function testEditDraftPost(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Nháp"
         const foundDraft = await findAndClickEditPost(driver, TEST_LOCATORS.editButton, 'Nháp');
@@ -268,28 +268,28 @@ async function testEditDraftPost(driver, tc) {
         let continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 1');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 8: Click "Tiếp tục" lần 2
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 2');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 9: Click "Tiếp tục" lần 3
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 3');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 10: Chọn gói tin (Gói Luxury)
         await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
         const luxuryPackageBtn = await driver.findElement(TEST_LOCATORS.luxuryPackage);
         await luxuryPackageBtn.click();
         writeLog('✅ Đã chọn gói Luxury');
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 11: Click "Lưu thay đổi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.saveChangesButton), 10000);
@@ -341,7 +341,7 @@ async function testEditPendingPost(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -350,7 +350,7 @@ async function testEditPendingPost(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt"
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -386,28 +386,28 @@ async function testEditPendingPost(driver, tc) {
         let continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 1');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Click "Tiếp tục" lần 2
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 2');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 8: Click "Tiếp tục" lần 3
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 3');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 9: Chọn gói tin (Gói Luxury)
         await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
         const luxuryPackageBtn = await driver.findElement(TEST_LOCATORS.luxuryPackage);
         await luxuryPackageBtn.click();
         writeLog('✅ Đã chọn gói Luxury');
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 10: Click "Lưu thay đổi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.saveChangesButton), 10000);
@@ -459,7 +459,7 @@ async function testEditApprovedPost(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -468,7 +468,7 @@ async function testEditApprovedPost(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Đã duyệt"
         const foundApproved = await findAndClickEditPost(driver, TEST_LOCATORS.editApprovedButton, 'Đã duyệt');
@@ -504,28 +504,28 @@ async function testEditApprovedPost(driver, tc) {
         let continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 1');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Click "Tiếp tục" lần 2
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 2');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 8: Click "Tiếp tục" lần 3
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 3');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 9: Chọn gói tin (Gói Luxury)
         await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
         const luxuryPackageBtn = await driver.findElement(TEST_LOCATORS.luxuryPackage);
         await luxuryPackageBtn.click();
         writeLog('✅ Đã chọn gói Luxury');
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 10: Click "Lưu thay đổi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.saveChangesButton), 10000);
@@ -577,7 +577,7 @@ async function testEditRejectedPost(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -586,7 +586,7 @@ async function testEditRejectedPost(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Từ chối"
         const foundRejected = await findAndClickEditPost(driver, TEST_LOCATORS.editRejectedButton, 'Từ chối');
@@ -622,28 +622,28 @@ async function testEditRejectedPost(driver, tc) {
         let continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 1');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 8: Click "Tiếp tục" lần 2
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 2');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 9: Click "Tiếp tục" lần 3
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã nhấn "Tiếp tục" lần 3');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 10: Chọn gói tin (Gói Luxury)
         await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
         const luxuryPackageBtn = await driver.findElement(TEST_LOCATORS.luxuryPackage);
         await luxuryPackageBtn.click();
         writeLog('✅ Đã chọn gói Luxury');
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 11: Click "Lưu thay đổi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.saveChangesButton), 10000);
@@ -695,7 +695,7 @@ async function testTitleEmptyValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -704,7 +704,7 @@ async function testTitleEmptyValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -733,7 +733,7 @@ async function testTitleEmptyValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Kiểm tra hiển thị lỗi
         try {
@@ -774,7 +774,7 @@ async function testDescriptionEmptyValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -783,7 +783,7 @@ async function testDescriptionEmptyValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -813,7 +813,7 @@ async function testDescriptionEmptyValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 7: Kiểm tra hiển thị lỗi
         try {
@@ -854,7 +854,7 @@ async function testDescriptionInvalidValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -863,7 +863,7 @@ async function testDescriptionInvalidValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -897,7 +897,7 @@ async function testDescriptionInvalidValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp tục"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 7: Kiểm tra hiển thị lỗi
         try {
@@ -938,7 +938,7 @@ async function testEmptyPriceValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -947,7 +947,7 @@ async function testEmptyPriceValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1002,7 +1002,7 @@ async function testEmptyPriceValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 8: Kiểm tra hiển thị lỗi
         try {
@@ -1056,7 +1056,7 @@ async function testInvalidPriceValidation(driver, tc) {
                 writeLog('✅ Đã click vào menu chính');
 
                 // Chờ dropdown xuất hiện
-                await driver.sleep(1000);
+                await driver.sleep(3000);
 
                 // Bước 3: Click "Tin đăng của tôi"
                 await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -1065,7 +1065,7 @@ async function testInvalidPriceValidation(driver, tc) {
                 writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
                 // Chờ trang tải
-                await driver.sleep(2000);
+                await driver.sleep(3000);
 
                 // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
                 const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1117,7 +1117,7 @@ async function testInvalidPriceValidation(driver, tc) {
                 writeLog('✅ Đã click "Tiếp theo"');
 
                 // Chờ hiển thị error message
-                await driver.sleep(1500);
+                await driver.sleep(3000);
 
                 // Bước 8: Kiểm tra hiển thị lỗi
                 try {
@@ -1169,7 +1169,7 @@ async function testEmptyLocationValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -1178,7 +1178,7 @@ async function testEmptyLocationValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1233,7 +1233,7 @@ async function testEmptyLocationValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 8: Kiểm tra hiển thị lỗi
         try {
@@ -1273,7 +1273,7 @@ async function testEmptyBrandValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -1282,7 +1282,7 @@ async function testEmptyBrandValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1334,7 +1334,7 @@ async function testEmptyBrandValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
 
         // Chờ Bước 2 tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Để trống trường Thương hiệu
         await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 15000);
@@ -1364,7 +1364,7 @@ async function testEmptyBrandValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 10: Kiểm tra hiển thị lỗi
         try {
@@ -1404,7 +1404,7 @@ async function testEmptyModelValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -1413,7 +1413,7 @@ async function testEmptyModelValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1432,7 +1432,7 @@ async function testEmptyModelValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
 
         // Chờ Bước 2 tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Nhập thương hiệu
         await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
@@ -1470,7 +1470,7 @@ async function testEmptyModelValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 11: Kiểm tra hiển thị lỗi
         try {
@@ -1511,7 +1511,7 @@ async function testEmptyBatteryCapacityValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -1520,7 +1520,7 @@ async function testEmptyBatteryCapacityValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1541,7 +1541,7 @@ async function testEmptyBatteryCapacityValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
 
         // Chờ Bước 2 tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Nhập thương hiệu
         await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
@@ -1570,7 +1570,7 @@ async function testEmptyBatteryCapacityValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 11: Kiểm tra hiển thị lỗi
         try {
@@ -1624,7 +1624,7 @@ async function testInvalidBatteryCapacityValidation(driver, tc) {
                 writeLog('✅ Đã click vào menu chính');
 
                 // Chờ dropdown xuất hiện
-                await driver.sleep(1000);
+                await driver.sleep(3000);
 
                 // Bước 3: Click "Tin đăng của tôi"
                 await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -1633,7 +1633,7 @@ async function testInvalidBatteryCapacityValidation(driver, tc) {
                 writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
                 // Chờ trang tải
-                await driver.sleep(2000);
+                await driver.sleep(3000);
 
                 // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
                 const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1686,7 +1686,7 @@ async function testInvalidBatteryCapacityValidation(driver, tc) {
                 writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
 
                 // Chờ Bước 2 tải
-                await driver.sleep(2000);
+                await driver.sleep(3000);
 
                 // Bước 7: Nhập thương hiệu
                 await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
@@ -1720,7 +1720,7 @@ async function testInvalidBatteryCapacityValidation(driver, tc) {
                 writeLog('✅ Đã click "Tiếp theo"');
 
                 // Chờ hiển thị error message
-                await driver.sleep(1500);
+                await driver.sleep(3000);
 
                 // Bước 11: Kiểm tra hiển thị lỗi
                 try {
@@ -1772,7 +1772,7 @@ async function testEmptyYearOfManufactureValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -1781,7 +1781,7 @@ async function testEmptyYearOfManufactureValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1833,7 +1833,7 @@ async function testEmptyYearOfManufactureValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
 
         // Chờ Bước 2 tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Nhập thương hiệu
         await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
@@ -1878,7 +1878,7 @@ async function testEmptyYearOfManufactureValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 12: Kiểm tra hiển thị lỗi
         try {
@@ -1932,7 +1932,7 @@ async function testInvalidYearOfManufactureValidation(driver, tc) {
                 writeLog('✅ Đã click vào menu chính');
 
                 // Chờ dropdown xuất hiện
-                await driver.sleep(1000);
+                await driver.sleep(3000);
 
                 // Bước 3: Click "Tin đăng của tôi"
                 await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -1941,7 +1941,7 @@ async function testInvalidYearOfManufactureValidation(driver, tc) {
                 writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
                 // Chờ trang tải
-                await driver.sleep(2000);
+                await driver.sleep(3000);
 
                 // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
                 const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -1994,7 +1994,7 @@ async function testInvalidYearOfManufactureValidation(driver, tc) {
                 writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
 
                 // Chờ Bước 2 tải
-                await driver.sleep(2000);
+                await driver.sleep(3000);
 
                 // Bước 7: Nhập thương hiệu
                 await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
@@ -2036,7 +2036,7 @@ async function testInvalidYearOfManufactureValidation(driver, tc) {
                 writeLog('✅ Đã click "Tiếp theo"');
 
                 // Chờ hiển thị error message
-                await driver.sleep(1500);
+                await driver.sleep(3000);
 
                 // Bước 12: Kiểm tra hiển thị lỗi
                 try {
@@ -2088,7 +2088,7 @@ async function testEmptyKilometersValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -2097,7 +2097,7 @@ async function testEmptyKilometersValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -2149,7 +2149,7 @@ async function testEmptyKilometersValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
 
         // Chờ Bước 2 tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Nhập thương hiệu
         await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
@@ -2202,7 +2202,7 @@ async function testEmptyKilometersValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 13: Kiểm tra hiển thị lỗi
         try {
@@ -2256,7 +2256,7 @@ async function testInvalidKilometersValidation(driver, tc) {
                 writeLog('✅ Đã click vào menu chính');
 
                 // Chờ dropdown xuất hiện
-                await driver.sleep(1000);
+                await driver.sleep(3000);
 
                 // Bước 3: Click "Tin đăng của tôi"
                 await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -2265,7 +2265,7 @@ async function testInvalidKilometersValidation(driver, tc) {
                 writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
                 // Chờ trang tải
-                await driver.sleep(2000);
+                await driver.sleep(3000);
 
                 // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
                 const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -2318,7 +2318,7 @@ async function testInvalidKilometersValidation(driver, tc) {
                 writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
 
                 // Chờ Bước 2 tải
-                await driver.sleep(2000);
+                await driver.sleep(3000);
 
                 // Bước 7: Nhập thương hiệu
                 await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
@@ -2368,7 +2368,7 @@ async function testInvalidKilometersValidation(driver, tc) {
                 writeLog('✅ Đã click "Tiếp theo"');
 
                 // Chờ hiển thị error message
-                await driver.sleep(1500);
+                await driver.sleep(3000);
 
                 // Bước 13: Kiểm tra hiển thị lỗi
                 try {
@@ -2420,7 +2420,7 @@ async function testEmptyImagesValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -2429,7 +2429,7 @@ async function testEmptyImagesValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -2446,14 +2446,14 @@ async function testEmptyImagesValidation(driver, tc) {
         let continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã click "Tiếp theo" để sang Bước 2');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 6: Click "Tiếp theo" lần 2 để đi sang Bước 3 (Hình ảnh)
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã click "Tiếp theo" để sang Bước 3 (Hình ảnh)');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Xóa hình ảnh hiện tại
         try {
@@ -2461,7 +2461,7 @@ async function testEmptyImagesValidation(driver, tc) {
             const deleteBtn = await driver.findElement(TEST_LOCATORS.deleteImageButton);
             await deleteBtn.click();
             writeLog('✅ Đã xóa hình ảnh sản phẩm');
-            await driver.sleep(1000);
+            await driver.sleep(3000);
         } catch (error) {
             writeLog('⚠️ Không tìm thấy nút xóa ảnh - có thể không có ảnh để xóa');
         }
@@ -2473,7 +2473,7 @@ async function testEmptyImagesValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp theo"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 9: Kiểm tra hiển thị lỗi
         try {
@@ -2514,7 +2514,7 @@ async function testEmptySOHKMProofImagesValidation(driver, tc) {
         writeLog('✅ Đã click vào menu chính');
 
         // Chờ dropdown xuất hiện
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 3: Click "Tin đăng của tôi"
         await driver.wait(until.elementLocated(TEST_LOCATORS.myPostsLink), 10000);
@@ -2523,7 +2523,7 @@ async function testEmptySOHKMProofImagesValidation(driver, tc) {
         writeLog('✅ Đã click vào "Tin đăng của tôi"');
 
         // Chờ trang tải
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 4: Tìm và click vào bài "Chờ duyệt" để chỉnh sửa
         const foundPending = await findAndClickEditPost(driver, TEST_LOCATORS.editPendingButton, 'Chờ duyệt');
@@ -2540,19 +2540,19 @@ async function testEmptySOHKMProofImagesValidation(driver, tc) {
         let continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã click "Tiếp theo" lần 1');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 6: Click "Tiếp theo" lần 2 để đi sang trang Ảnh bằng chứng SOH/KM
         await driver.wait(until.elementLocated(TEST_LOCATORS.continueButton), 10000);
         continueBtn = await driver.findElement(TEST_LOCATORS.continueButton);
         await continueBtn.click();
         writeLog('✅ Đã click "Tiếp theo" lần 2 - Đến trang ảnh bằng chứng SOH/KM');
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Bước 7: Cuộn xuống 600px để xem ảnh bằng chứng
         await driver.executeScript('window.scrollBy(0, 600);');
         writeLog('✅ Đã cuộn xuống 600px');
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         // Bước 8: Xóa ảnh bằng chứng SOH/KM hiện tại
         try {
@@ -2560,7 +2560,7 @@ async function testEmptySOHKMProofImagesValidation(driver, tc) {
             const deleteBtn = await driver.findElement(TEST_LOCATORS.deleteSohKmProofButton);
             await deleteBtn.click();
             writeLog('✅ Đã xóa ảnh bằng chứng SOH/KM');
-            await driver.sleep(1000);
+            await driver.sleep(3000);
         } catch (error) {
             writeLog('⚠️ Không tìm thấy nút xóa ảnh bằng chứng - có thể không có ảnh để xóa');
         }
@@ -2572,7 +2572,7 @@ async function testEmptySOHKMProofImagesValidation(driver, tc) {
         writeLog('✅ Đã click "Tiếp tục"');
 
         // Chờ hiển thị error message
-        await driver.sleep(1500);
+        await driver.sleep(3000);
 
         // Bước 10: Kiểm tra hiển thị lỗi
         try {
@@ -2696,7 +2696,7 @@ async function runTests() {
             if (result === true) passedCount++;
             else if (result === false) failedCount++;
 
-            await driver.sleep(2000);
+            await driver.sleep(3000);
         }
 
         writeLog('✅ Hoàn thành các test đã triển khai');
@@ -2722,3 +2722,4 @@ async function runTests() {
 
 // Chạy test
 runTests().catch(console.error);
+

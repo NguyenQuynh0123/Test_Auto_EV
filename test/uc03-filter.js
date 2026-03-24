@@ -134,18 +134,18 @@ async function testFilterByCategory(driver, tc) {
     writeLog(`Danh mục: "${tc.data.category}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 1. Mở dropdown danh mục
         const categoryDropdown = await driver.findElement(TEST_LOCATORS.categoryDropdown);
         await categoryDropdown.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở dropdown danh mục');
         
         // 2. Chọn danh mục
         const categoryOption = await driver.findElement(TEST_LOCATORS.categoryOption(tc.data.category));
         await categoryOption.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã chọn danh mục');
         
         // 3. Lấy số sản phẩm
@@ -173,7 +173,7 @@ async function testFilterByBrand(driver, tc) {
     writeLog(`Thương hiệu: "${tc.data.brand}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 1. Click vào ô input thương hiệu
         const brandInput = await driver.findElement(TEST_LOCATORS.brandInput);
@@ -184,9 +184,9 @@ async function testFilterByBrand(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.brand) {
             await brandInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -223,7 +223,7 @@ async function testFilterByModel(driver, tc) {
     writeLog(`Model: "${tc.data.model}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 1. Click vào ô input model
         const modelInput = await driver.findElement(TEST_LOCATORS.modelInput);
@@ -234,9 +234,9 @@ async function testFilterByModel(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.model) {
             await modelInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -273,12 +273,12 @@ async function testFilterByLocation(driver, tc) {
     writeLog(`Địa điểm: "${tc.data.location}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Click vào ô input địa điểm
@@ -290,9 +290,9 @@ async function testFilterByLocation(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.location) {
             await locationInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -329,12 +329,12 @@ async function testFilterByPriceFrom(driver, tc) {
     writeLog(`Giá từ: "${tc.data.priceMin}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Click vào ô input giá từ
@@ -346,9 +346,9 @@ async function testFilterByPriceFrom(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.priceMin) {
             await priceFromInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -385,12 +385,12 @@ async function testFilterByPriceTo(driver, tc) {
     writeLog(`Giá đến: "${tc.data.priceMax}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Click vào ô input giá đến
@@ -402,9 +402,9 @@ async function testFilterByPriceTo(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.priceMax) {
             await priceToInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -441,12 +441,12 @@ async function testFilterByYearFrom(driver, tc) {
     writeLog(`Năm từ: "${tc.data.yearFrom}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Click vào ô input năm từ
@@ -458,9 +458,9 @@ async function testFilterByYearFrom(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.yearFrom) {
             await yearFromInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -497,12 +497,12 @@ async function testFilterByYearTo(driver, tc) {
     writeLog(`Năm đến: "${tc.data.yearTo}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Click vào ô input năm đến
@@ -514,9 +514,9 @@ async function testFilterByYearTo(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.yearTo) {
             await yearToInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -553,12 +553,12 @@ async function testFilterByBatteryFrom(driver, tc) {
     writeLog(`Pin từ: "${tc.data.batteryFrom}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Click vào ô input pin từ
@@ -570,9 +570,9 @@ async function testFilterByBatteryFrom(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.batteryFrom) {
             await batteryFromInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -609,12 +609,12 @@ async function testFilterByBatteryTo(driver, tc) {
     writeLog(`Pin đến: "${tc.data.batteryTo}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Click vào ô input pin đến
@@ -626,9 +626,9 @@ async function testFilterByBatteryTo(driver, tc) {
         // 2. Nhập giá trị từng ký tự
         for (const char of tc.data.batteryTo) {
             await batteryToInput.sendKeys(char);
-            await driver.sleep(10); // Chờ giữa các ký tự
+            await driver.sleep(3000); // Chờ giữa các ký tự
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // Trigger events
         await driver.executeScript(`
@@ -665,24 +665,24 @@ async function testFilterByStatus(driver, tc) {
     writeLog(`Tình trạng: "${tc.data.status}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Mở dropdown tình trạng
         const statusDropdown = await driver.findElement(TEST_LOCATORS.statusDropdown);
         await statusDropdown.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở dropdown tình trạng');
         
         // 2. Chọn tình trạng
         const statusOption = await driver.findElement(TEST_LOCATORS.statusOption(tc.data.status));
         await statusOption.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã chọn tình trạng');
         
         // 3. Lấy số sản phẩm
@@ -710,24 +710,24 @@ async function testFilterByPostType(driver, tc) {
     writeLog(`Loại đăng: "${tc.data.postType}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Mở dropdown loại đăng
         const postTypeDropdown = await driver.findElement(TEST_LOCATORS.postTypeDropdown);
         await postTypeDropdown.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở dropdown loại đăng');
         
         // 2. Chọn loại đăng
         const postTypeOption = await driver.findElement(TEST_LOCATORS.postTypeOption(tc.data.postType));
         await postTypeOption.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã chọn loại đăng');
         
         // 3. Lấy số sản phẩm
@@ -755,24 +755,24 @@ async function testFilterByMultipleCriteria(driver, tc) {
     writeLog(`Danh mục: "${tc.data.category}", Thương hiệu: "${tc.data.brand}"`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở rộng bộ lọc');
         
         // 1. Mở dropdown danh mục
         const categoryDropdown = await driver.findElement(TEST_LOCATORS.categoryDropdown);
         await categoryDropdown.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã mở dropdown danh mục');
         
         // 2. Chọn danh mục
         const categoryOption = await driver.findElement(TEST_LOCATORS.categoryOption(tc.data.category));
         await categoryOption.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog('✅ Đã chọn danh mục');
         
         // 3. Nhập thương hiệu
@@ -783,9 +783,9 @@ async function testFilterByMultipleCriteria(driver, tc) {
         
         for (const char of tc.data.brand) {
             await brandInput.sendKeys(char);
-            await driver.sleep(10);
+            await driver.sleep(3000);
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         await driver.executeScript(`
             const input = arguments[0];
@@ -820,12 +820,12 @@ async function testAdjustFilterMultipleTimes(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 1. Nhập giá trị lần 1
         const priceToInput = await driver.findElement(TEST_LOCATORS.priceToInput);
@@ -834,9 +834,9 @@ async function testAdjustFilterMultipleTimes(driver, tc) {
         
         for (const char of tc.data.priceFrom1) {
             await priceToInput.sendKeys(char);
-            await driver.sleep(10);
+            await driver.sleep(3000);
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         await driver.executeScript(`
             const input = arguments[0];
@@ -856,9 +856,9 @@ async function testAdjustFilterMultipleTimes(driver, tc) {
         
         for (const char of tc.data.priceFrom2) {
             await priceToInput.sendKeys(char);
-            await driver.sleep(10);
+            await driver.sleep(3000);
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         await driver.executeScript(`
             const input = arguments[0];
@@ -890,16 +890,16 @@ async function testClearAllFilters(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 1. Chọn danh mục
         const categoryDropdown = await driver.findElement(TEST_LOCATORS.categoryDropdown);
         await categoryDropdown.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         
         const categoryOption = await driver.findElement(TEST_LOCATORS.categoryOption(tc.data.category));
         await categoryOption.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         const productCountBefore = await getProductCount(driver);
         writeLog(`📦 Số sản phẩm trước khi xóa: ${productCountBefore}`);
@@ -907,7 +907,7 @@ async function testClearAllFilters(driver, tc) {
         // 2. Click nút xóa
         const clearBtn = await driver.findElement(TEST_LOCATORS.clearButton);
         await clearBtn.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 3. Quan sát kết quả
         const productCountAfter = await getProductCount(driver);
@@ -931,26 +931,26 @@ async function testSaveFilter(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 1. Chọn tình trạng
         const statusDropdown = await driver.findElement(TEST_LOCATORS.statusDropdown);
         await statusDropdown.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         
         const statusOption = await driver.findElement(TEST_LOCATORS.statusOption('Đã sử dụng - Như mới'));
         await statusOption.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 2. Click nút "Lưu bộ lọc"
         const saveFilterBtn = await driver.findElement(TEST_LOCATORS.saveFilterButton);
         await saveFilterBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 3. Tạo tên bộ lọc không trùng với danh sách hiện có
         // Lấy danh sách tên bộ lọc hiện có
@@ -984,12 +984,12 @@ async function testSaveFilter(driver, tc) {
         await filterNameInput.click();
         await filterNameInput.clear();
         await filterNameInput.sendKeys(filterName);
-        await driver.sleep(500);
+        await driver.sleep(3000);
         
         // 4. Click nút Lưu
         const saveBtn = await driver.findElement(TEST_LOCATORS.saveButton);
         await saveBtn.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // Kiểm tra thông báo thành công
         try {
@@ -1014,7 +1014,7 @@ async function testUseSavedFilter(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 1. Click vào bộ lọc đã lưu
         const savedFilters = await driver.findElements(TEST_LOCATORS.savedFilterItem);
@@ -1026,7 +1026,7 @@ async function testUseSavedFilter(driver, tc) {
         
         writeLog('✅ Đã click vào bộ lọc đã lưu');
         await savedFilters[0].click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 2. Quan sát danh sách sản phẩm
         const productCount = await getProductCount(driver);
@@ -1050,25 +1050,25 @@ async function testDeleteSavedFilter(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // Hover vào bộ lọc để hiện icon
         const savedFilter = await driver.findElement(TEST_LOCATORS.savedFilterItem);
         const actions = driver.actions({async: true});
         await actions.move({origin: savedFilter}).perform();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã hover vào bộ lọc');
         
         // Click icon more options
         const moreOptionsIcon = await driver.findElement(TEST_LOCATORS.moreOptionsIcon);
         await moreOptionsIcon.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         writeLog('✅ Đã click icon ba chấm');
         
         // Click xóa
         const deleteOption = await driver.findElement(TEST_LOCATORS.deleteFilterOption);
         await deleteOption.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         writeLog('✅ Đã click xóa bộ lọc');
         
         writeResult(tc.id, tc.name, 'PASSED', 'Đã xóa bộ lọc');
@@ -1085,7 +1085,7 @@ async function testRenameFilter(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 1. Kiểm tra có bộ lọc không
         const savedFilters = await driver.findElements(TEST_LOCATORS.savedFilterItem);
@@ -1098,17 +1098,17 @@ async function testRenameFilter(driver, tc) {
         // 2. Di chuột đến bộ lọc
         const actions = driver.actions({ async: true });
         await actions.move({ origin: savedFilters[0] }).perform();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 3. Click icon ba chấm
         const moreOptionsIcon = await driver.findElement(TEST_LOCATORS.moreOptionsIcon);
         await moreOptionsIcon.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         
         // 4. Click Đổi tên
         const renameOption = await driver.findElement(TEST_LOCATORS.renameFilterOption);
         await renameOption.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 5. Tạo tên mới không trùng với danh sách hiện có
         // Lấy danh sách tên bộ lọc hiện có
@@ -1142,12 +1142,12 @@ async function testRenameFilter(driver, tc) {
         await editNameInput.click();
         await editNameInput.clear();
         await editNameInput.sendKeys(newFilterName);
-        await driver.sleep(500);
+        await driver.sleep(3000);
         
         // 6. Click Lưu
         const saveBtn = await driver.findElement(TEST_LOCATORS.saveButton);
         await saveBtn.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // Kiểm tra thông báo thành công
         try {
@@ -1172,12 +1172,12 @@ async function testInvalidFilterValue(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 1. Nhập giá Từ (giá lớn)
         const priceFromInput = await driver.findElement(TEST_LOCATORS.priceFromInput);
@@ -1186,9 +1186,9 @@ async function testInvalidFilterValue(driver, tc) {
         
         for (const char of tc.data.priceFrom) {
             await priceFromInput.sendKeys(char);
-            await driver.sleep(10);
+            await driver.sleep(3000);
         }
-        await driver.sleep(500);
+        await driver.sleep(3000);
         
         // 2. Nhập giá Đến (giá nhỏ)
         const priceToInput = await driver.findElement(TEST_LOCATORS.priceToInput);
@@ -1197,9 +1197,9 @@ async function testInvalidFilterValue(driver, tc) {
         
         for (const char of tc.data.priceTo) {
             await priceToInput.sendKeys(char);
-            await driver.sleep(10);
+            await driver.sleep(3000);
         }
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         await driver.executeScript(`
             const input = arguments[0];
@@ -1209,7 +1209,7 @@ async function testInvalidFilterValue(driver, tc) {
         `, priceToInput);
         
         // 3. Quan sát kết quả
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         const productCount = await getProductCount(driver);
         writeLog(`📦 Số sản phẩm hiển thị: ${productCount}`);
         
@@ -1236,7 +1236,7 @@ async function testSaveFilterFailed(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
         await driver.get(FILTER_URL);
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // Lấy tên bộ lọc đã tồn tại
         const savedFilters = await driver.findElements(TEST_LOCATORS.savedFilterItem);
@@ -1252,33 +1252,33 @@ async function testSaveFilterFailed(driver, tc) {
         // 0. Click button mở rộng
         const expandBtn = await driver.findElement(TEST_LOCATORS.expandButton);
         await expandBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 1. Chọn tình trạng
         const statusDropdown = await driver.findElement(TEST_LOCATORS.statusDropdown);
         await statusDropdown.click();
-        await driver.sleep(500);
+        await driver.sleep(3000);
         
         const statusOption = await driver.findElement(TEST_LOCATORS.statusOption('Đã sử dụng - Như mới'));
         await statusOption.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 2. Click nút "Lưu bộ lọc"
         const saveFilterBtn = await driver.findElement(TEST_LOCATORS.saveFilterButton);
         await saveFilterBtn.click();
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // 3. Nhập tên bộ lọc đã tồn tại
         const filterNameInput = await driver.findElement(TEST_LOCATORS.filterNameInput);
         await filterNameInput.click();
         await filterNameInput.clear();
         await filterNameInput.sendKeys(tc.data.existingFilterName || existingFilterName);
-        await driver.sleep(500);
+        await driver.sleep(3000);
         
         // 4. Click nút Lưu
         const saveBtn = await driver.findElement(TEST_LOCATORS.saveButton);
         await saveBtn.click();
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // 5. Kiểm tra thông báo lỗi
         try {
@@ -1399,3 +1399,4 @@ async function runTests() {
 
 // Chạy test
 runTests().catch(console.error);
+

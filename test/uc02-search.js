@@ -46,7 +46,7 @@ async function runTestCase(driver, tc) {
     try {
         // Điều hướng đến trang search
         await driver.get('http://localhost:3000/search');
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
         // === XỬ LÝ THEO LOẠI TEST CASE ===
         if (tc.keyword !== undefined) {
@@ -65,13 +65,13 @@ async function runTestCase(driver, tc) {
                 writeLog(`Danh mục: ${tc.category}`);
                 const categorySelect = await driver.findElement(SEARCH_LOCATORS.categorySelect);
                 await categorySelect.click();
-                await driver.sleep(1500);
+                await driver.sleep(3000);
                 
                 const categoryOption = await driver.findElement(
                     By.xpath(`//*[@role='option'][normalize-space()='${tc.category}']`)
                 );
                 await categoryOption.click();
-                await driver.sleep(500);
+                await driver.sleep(3000);
                 writeLog('✅ Đã chọn danh mục');
             }
             
@@ -85,7 +85,7 @@ async function runTestCase(driver, tc) {
             writeLog(`Sắp xếp: ${tc.sort}`);
             const sortSelect = await driver.findElement(SEARCH_LOCATORS.sortSelect);
             await sortSelect.click();
-            await driver.sleep(1000);
+            await driver.sleep(3000);
             
             const sortOption = await driver.findElement(
                 By.xpath(`//div[@role='option'][contains(text(),'${tc.sort}')]`)
@@ -101,23 +101,26 @@ async function runTestCase(driver, tc) {
         }
         
         // Chờ kết quả load
-        await driver.sleep(2000);
+        await driver.sleep(3000);
         
         // === KIỂM TRA KẾT QUẢ ===
         let testPassed = false;
-        const expected = tc.expected.toLowerCase();
+        let actual = '';
+        const expected = tc.expected.toLowerCase().trim();
         
         if (expected.includes('hiển thị danh sách') || expected.includes('hệ thống hiển thị')) {
             // Kiểm tra có sản phẩm không qua productCount
             try {
                 const countElement = await driver.findElement(SEARCH_LOCATORS.productCount);
                 const countText = await countElement.getText();
-                writeLog(`📦 Tìm thấy ${countText} sản phẩm`);
-                if (parseInt(countText) >= 0) {
-                    testPassed = true;
-                }
+                const productNum = parseInt(countText);
+                actual = `Hiển thị danh sách ${productNum} sản phẩm`;
+                writeLog(`📦 ${actual}`);
+                
+                testPassed = productNum > 0;
             } catch (e) {
-                writeLog('❌ Không tìm thấy element số sản phẩm');
+                actual = 'Không tìm thấy element số sản phẩm';
+                writeLog(`❌ ${actual}`);
                 testPassed = false;
             }
         } else if (expected.includes('không tìm thấy')) {
@@ -125,26 +128,28 @@ async function runTestCase(driver, tc) {
             try {
                 const noResultsElement = await driver.findElement(SEARCH_LOCATORS.noResults);
                 const message = await noResultsElement.getText();
-                if (message.includes('Không tìm thấy')) {
-                    testPassed = true;
-                    writeLog('✅ Thông báo không tìm thấy đúng');
-                } else {
-                    testPassed = false;
-                }
+                actual = message.trim();
+                writeLog(`📝 Actual: "${actual}"`);
+                
+                testPassed = actual.toLowerCase().includes('không tìm thấy');
             } catch (e) {
-                writeLog('❌ Không tìm thấy thông báo không tìm thấy');
+                actual = 'Không tìm thấy thông báo không tìm thấy';
+                writeLog(`❌ ${actual}`);
                 testPassed = false;
             }
         }
         
-        // Ghi kết quả
+        // Ghi kết quả với so sánh chi tiết
+        writeLog(`Expected: "${tc.expected}"`);
+        writeLog(`Actual:   "${actual}"`);
+        
         if (testPassed) {
-            writeLog(`✅ PASS: ${tc.expected}`);
+            writeLog(`✅ PASS`);
             writeResult(`${tc.id}: ${tc.name}`, 'PASS ✅');
             return 'PASS';
         } else {
-            writeLog(`❌ FAIL: Không đạt ${tc.expected}`);
-            writeResult(`${tc.id}: ${tc.name}`, 'FAIL ❌');
+            writeLog(`❌ FAIL - Actual không khớp Expected`);
+            writeResult(`${tc.id}: ${tc.name}`, `FAIL ❌ | Expected: "${tc.expected}" | Actual: "${actual}"`);
             return 'FAIL';
         }
         
@@ -181,7 +186,7 @@ async function runAllTests() {
             if (result === 'PASS') passed++;
             else failed++;
             
-            await driver.sleep(2000); // Tăng thời gian nghỉ giữa các test
+            await driver.sleep(3000); // Tăng thời gian nghỉ giữa các test
         }
         
         // Tổng kết

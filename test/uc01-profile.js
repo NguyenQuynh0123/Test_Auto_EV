@@ -1,12 +1,12 @@
-﻿const { Builder, By, until } = require('selenium-webdriver');
+const { Builder, By, until, Key } = require('selenium-webdriver');
 const fs = require('fs');
 const path = require('path');
 const { login } = require('./login');
 
 // ===== CẤU HÌNH =====
-const TEST_DATA_FILE = './data/uc01-profile-data.json';
-const LOG_FILE = './logs/uc01-profile.log';
-const RESULT_FILE = './results/uc01-profile.result.txt';
+const TEST_DATA_FILE = './data/uc01profile-data.json';
+const LOG_FILE = './logs/uc01profile.log';
+const RESULT_FILE = './results/uc01profile.result.txt';
 
 // ===== ĐỌC DATA =====
 const TEST_CASES = JSON.parse(fs.readFileSync(TEST_DATA_FILE, 'utf8'));
@@ -19,14 +19,26 @@ const TEST_LOCATORS = {
 
     // Nút chỉnh sửa
     editButton: By.xpath("//button[contains(text(),'Chỉnh sửa')]"),
+    // Nút xem thông tin
+    viewInfoButton: By.xpath("//button[normalize-space()='Xem thông tin']"),
+    //Địa chỉ ở xem thông tin
+    displayedAddress: By.xpath("//p[normalize-space()='Địa chỉ']/following-sibling::p"),
+    //Ảnh trang xem thông tin
+    avatarImage: By.xpath("//img[@alt='Avatar']"),
 
     // Các trường nhập liệu
     fullNameInput: By.xpath("//input[@name='fullName']"),
     addressTextarea: By.xpath("//textarea[@name='address']"),
     idNumberInput: By.xpath("//input[@name='idNumber']"),
+    //locator input file
+    avatarFileInput: By.css("input[type='file']"),
+    //Xóa ảnh
+    deleteAvatarButton: By.xpath("//button[normalize-space()='Xóa']"),
 
     // Nút lưu thay đổi
     saveButton: By.xpath("//button[contains(text(),'Lưu thay đổi')]"),
+    // Nút hủy thay đổi
+    cancelButton: By.xpath("//button[normalize-space()='Hủy thay đổi']"),
 
     // Nút xem thông tin
     viewInfoButton: By.xpath("//button[normalize-space()='Xem thông tin']"),
@@ -36,39 +48,7 @@ const TEST_LOCATORS = {
     displayedAddress: By.xpath("//p[normalize-space()='Địa chỉ']/following-sibling::p"),
     displayedIdNumber: By.xpath("//p[normalize-space()='Số CMND/CCCD']/following-sibling::p"),
 
-    // Thông báo thành công
-    successMessage: By.xpath("//div[contains(text(),'Cập nhật thông tin thành công!')]"),
-
-    // Upload avatar
-    successUploadMessage: By.xpath("//div[contains(text(),'Upload avatar thành công')]"),
-    avatarPreviewEdit: By.xpath("//img[@alt='Avatar preview']"),
-    avatarPreviewView: By.xpath("//img[@alt='Avatar']"),
-
-    // Nút xóa và chọn ảnh cho CN06
-    deleteAvatarButton: By.xpath("//button[normalize-space()='Xóa']"),
-    chooseImageButton: By.xpath("//button[contains(text(),'Chọn ảnh')]"),
-
-    // Nút hủy thay đổi cho CN07
-    cancelButton: By.xpath("//button[normalize-space()='Hủy thay đổi']"),
-
-    // Thông báo validation cho CN08, CN15
-    validationMessage: By.xpath("//div[contains(text(),'Vui lòng thay đổi ít nhất một trường thông tin')]"),
-
-    // Thông báo validation cho CN10
-    fullNameExceedMessage: By.xpath("//div[contains(text(),'Họ tên không được vượt quá 100 ký tự')]"),
-
-    // Thông báo validation cho CN11
-    addressExceedMessage: By.xpath("//div[contains(text(),'Địa chỉ không được vượt quá 500 ký tự')]"),
-
-    // Thông báo validation cho CN12
-    idNumberInvalidMessage: By.xpath("//div[contains(text(),'Số CMND/CCCD phải có 9-12 chữ số')]"),
-
-    // Thông báo validation cho CN13
-    invalidImageFormatMessage: By.xpath("//div[contains(text(),'Vui lòng chọn file ảnh')]"),
-
-    // Thông báo validation cho CN14
-    imageSizeExceedMessage: By.xpath("//div[contains(text(),'Kích thước ảnh không được vượt quá 5MB')]")
-};
+}
 
 // ===== HÀM HỖ TRỢ =====
 
@@ -93,767 +73,709 @@ function initLogFiles() {
     fs.writeFileSync(LOG_FILE, `===== TEST QUẢN LÝ HỒ SƠ CÁ NHÂN =====\n🔐 Đăng nhập...\n\n`);
     fs.writeFileSync(RESULT_FILE, `===== KẾT QUẢ TEST QUẢN LÝ HỒ SƠ CÁ NHÂN =====\n`);
 }
-
-// Chờ phần tử xuất hiện
-async function waitForElement(driver, locator, timeout = 10000) {
-    return await driver.wait(until.elementLocated(locator), timeout);
+async function clickElement(driver, locator, name = "") {
+    let el = await driver.wait(until.elementLocated(locator), 5000);
+    await el.click();
+    writeLog(`👉 Click: ${name}`);
 }
 
-// Click vào phần tử với log
-async function clickElement(driver, locator, description) {
-    try {
-        const element = await waitForElement(driver, locator);
-        await element.click();
-        writeLog(`✅ Đã click: ${description}`);
-        await driver.sleep(1000);
-    } catch (error) {
-        writeLog(`❌ Không thể click ${description}: ${error.message}`);
-        throw error;
-    }
-}
-
-// Nhập text vào phần tử với log
-async function setText(driver, locator, text, description) {
-    try {
-        const element = await waitForElement(driver, locator);
-        await element.clear();
-        await element.sendKeys(text);
-        writeLog(`✅ Đã nhập ${description}: ${text}`);
-    } catch (error) {
-        writeLog(`❌ Không thể nhập ${description}: ${error.message}`);
-        throw error;
-    }
-}
-
-// Lấy text từ phần tử với log
-async function getText(driver, locator, description) {
-    try {
-        const element = await waitForElement(driver, locator);
-        const text = await element.getText();
-        writeLog(`✅ Đã lấy ${description}: ${text}`);
-        return text;
-    } catch (error) {
-        writeLog(`❌ Không thể lấy ${description}: ${error.message}`);
-        throw error;
-    }
-}
-
-// Xóa nội dung input
 async function clearInput(driver, locator) {
-    const input = await driver.findElement(locator);
+    const input = await driver.wait(until.elementLocated(locator), 5000);
     await input.click();
+    // select all + delete (cách chính)
+    await input.sendKeys(Key.chord(Key.CONTROL, 'a'));
+    await input.sendKeys(Key.BACK_SPACE);
+    // clear thêm (phòng trường hợp đặc biệt)
     await input.clear();
-    // Xóa bằng Ctrl+A và Delete để đảm bảo
-    await input.sendKeys('\uE009a'); // Ctrl+A
-    await input.sendKeys('\uE017'); // Delete
 }
 
-// Lấy 4 chữ số cuối từ một chuỗi (tìm các chữ số rồi nối lại)
-function last4DigitsFromString(s) {
-    if (!s) return '';
-    const parts = s.match(/\d+/g);
-    if (!parts) return '';
-    const allDigits = parts.join('');
-    return allDigits.slice(-4);
+async function refreshPage(driver) {
+    writeLog("🔄 Refresh trang");
+
+    await driver.navigate().refresh();
+
+    await driver.wait(
+        until.elementLocated(TEST_LOCATORS.profileMenuButton),
+        5000
+    );
 }
 
-// ===== HÀM TEST CASE =====
-
-// CN01 - Cập nhật nhiều trường thông tin hợp lệ
+//CN01 Cập nhật nhiều trường thông tin hợp lệ
 async function testUpdateMultipleFields(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-    writeLog(`Dữ liệu: Họ tên="${tc.data.fullName}", Địa chỉ="${tc.data.address}", CMND="${tc.data.idNumber}"`);
-
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Điều hướng đến trang profile
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
         await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
+        await driver.sleep(3000); // Chờ dropdown
+
         await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
-
-        // Cập nhật tất cả các trường (xóa giá trị cũ trước khi nhập)
-        await clearInput(driver, TEST_LOCATORS.fullNameInput);
-        await setText(driver, TEST_LOCATORS.fullNameInput, tc.data.fullName, "họ tên");
-
-        await clearInput(driver, TEST_LOCATORS.addressTextarea);
-        await setText(driver, TEST_LOCATORS.addressTextarea, tc.data.address, "địa chỉ");
-
-        await clearInput(driver, TEST_LOCATORS.idNumberInput);
-        await setText(driver, TEST_LOCATORS.idNumberInput, tc.data.idNumber, "số CMND");
-
-        // Lưu thay đổi
-        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
-
-        // Chờ lưu hoàn thành
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
         await driver.sleep(3000);
 
-        // Kiểm tra thông báo thành công
-        try {
-            await waitForElement(driver, TEST_LOCATORS.successMessage, 5000);
-            writeLog('✅ Hiển thị thông báo thành công');
-        } catch (e) {
-            writeLog('⚠️ Không tìm thấy thông báo thành công, tiếp tục...');
+        writeLog("Bước 3: Cập nhật thông tin");
+        await clearInput(driver, TEST_LOCATORS.fullNameInput);
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        await driver.sleep(3000);
+
+        await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
+
+        await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            6000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(5000);
+        let expected = "Cập nhật thông tin profile thành công";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
         }
-
-        // Chuyển đến trang xem thông tin
-        await clickElement(driver, TEST_LOCATORS.viewInfoButton, "nút Xem thông tin");
-
-        // Xác minh thay đổi
-        let verificationPassed = true;
-
-        const displayedName = await getText(driver, TEST_LOCATORS.displayedFullName, "họ tên hiển thị");
-        if (displayedName !== tc.data.fullName) {
-            writeLog(`❌ Họ tên không khớp: mong đợi '${tc.data.fullName}', nhận '${displayedName}'`);
-            verificationPassed = false;
-        } else {
-            writeLog(`✅ Họ tên đã xác minh: ${displayedName}`);
-        }
-
-        const displayedAddress = await getText(driver, TEST_LOCATORS.displayedAddress, "địa chỉ hiển thị");
-        if (displayedAddress !== tc.data.address) {
-            writeLog(`❌ Địa chỉ không khớp: mong đợi '${tc.data.address}', nhận '${displayedAddress}'`);
-            verificationPassed = false;
-        } else {
-            writeLog(`✅ Địa chỉ đã xác minh: ${displayedAddress}`);
-        }
-
-        const displayedId = await getText(driver, TEST_LOCATORS.displayedIdNumber, "CMND hiển thị");
-        const expectedLast4 = last4DigitsFromString(tc.data.idNumber);
-        const displayedLast4 = last4DigitsFromString(displayedId);
-        if (expectedLast4 === '' || displayedLast4 === '') {
-            writeLog(`⚠️ Không thể lấy 4 chữ số cuối để so sánh. Expected: '${tc.data.idNumber}', Displayed: '${displayedId}'`);
-            verificationPassed = false;
-        } else if (displayedLast4 !== expectedLast4) {
-            writeLog(`❌ CMND không khớp (4 số cuối): mong đợi '${expectedLast4}', nhận '${displayedLast4}'`);
-            verificationPassed = false;
-        } else {
-            writeLog(`✅ CMND đã xác minh (4 số cuối): ${displayedLast4}`);
-        }
-
-        if (verificationPassed) {
-            writeLog(`✅ PASS: ${tc.name}`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Cập nhật và xác minh thành công');
-            return true;
-        } else {
-            writeLog(`❌ FAIL: ${tc.name} - Xác minh thất bại`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Xác minh dữ liệu thất bại');
-            return false;
-        }
-
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
         return false;
     }
 }
 
-// CN02 - Chỉ cập nhật Họ và tên hợp lệ
+//Cn02 Chỉ cập nhật Họ và tên hợp lệ
 async function testUpdateFullNameOnly(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-    writeLog(`Dữ liệu: Họ tên="${tc.data.fullName}"`);
-
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Điều hướng đến trang profile
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
         await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
+        await driver.sleep(3000); // Chờ dropdown
+
         await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
 
-        // Chỉ cập nhật họ tên (xóa giá trị cũ trước khi nhập)
+        writeLog("Bước 3: Cập nhật thông tin");
+        //Cập nhật mỗi tên
         await clearInput(driver, TEST_LOCATORS.fullNameInput);
-        await setText(driver, TEST_LOCATORS.fullNameInput, tc.data.fullName, "họ tên");
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
 
-        // Lưu thay đổi
-        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        writeLog("Bước 4: Lưu thay đổi");
+        //Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút lưu thay đổi");
 
-        // Chờ lưu hoàn thành
+        //chờ thông báo thành công
         await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
 
-        // Kiểm tra thông báo thành công
-        try {
-            await waitForElement(driver, TEST_LOCATORS.successMessage, 5000);
-            writeLog('✅ Hiển thị thông báo thành công');
-        } catch (e) {
-            writeLog('⚠️ Không tìm thấy thông báo thành công, tiếp tục...');
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Cập nhật thông tin profile thành công";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
         }
-
-        // Chuyển đến trang xem thông tin
-        await clickElement(driver, TEST_LOCATORS.viewInfoButton, "nút Xem thông tin");
-
-        // Xác minh họ tên đã thay đổi
-        const displayedName = await getText(driver, TEST_LOCATORS.displayedFullName, "họ tên hiển thị");
-        if (displayedName === tc.data.fullName) {
-            writeLog(`✅ PASS: ${tc.name} - Họ tên đã được cập nhật thành công`);
-            writeResult(tc.id, tc.name, 'PASSED', `Họ tên cập nhật thành: ${displayedName}`);
-            return true;
-        } else {
-            writeLog(`❌ FAIL: ${tc.name} - Họ tên không khớp. Mong đợi: '${tc.data.fullName}', Nhận: '${displayedName}'`);
-            writeResult(tc.id, tc.name, 'FAILED', `Họ tên không khớp: ${displayedName}`);
-            return false;
-        }
-
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
         return false;
     }
 }
 
-// CN03 - Chỉ cập nhật Địa chỉ hợp lệ
+//CN03 Chỉ cập nhật Địa chỉ hợp lệ
 async function testUpdateAddressOnly(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-    writeLog(`Dữ liệu: Địa chỉ="${tc.data.address}"`);
-
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Điều hướng đến trang profile
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
         await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
+        await driver.sleep(3000); // Chờ dropdown
+
         await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
 
-        // Chỉ cập nhật địa chỉ (xóa giá trị cũ trước khi nhập)
         await clearInput(driver, TEST_LOCATORS.addressTextarea);
-        await setText(driver, TEST_LOCATORS.addressTextarea, tc.data.address, "địa chỉ");
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
 
         // Lưu thay đổi
         await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
-
-        // Chờ lưu hoàn thành
+        //chờ thông báo thành công
         await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
 
-        // Kiểm tra thông báo thành công
-        try {
-            await waitForElement(driver, TEST_LOCATORS.successMessage, 5000);
-            writeLog('✅ Hiển thị thông báo thành công');
-        } catch (e) {
-            writeLog('⚠️ Không tìm thấy thông báo thành công, tiếp tục...');
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Cập nhật thông tin profile thành công";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
         }
-
-        // Chuyển đến trang xem thông tin
-        await clickElement(driver, TEST_LOCATORS.viewInfoButton, "nút Xem thông tin");
-
-        // Xác minh địa chỉ đã thay đổi
-        const displayedAddress = await getText(driver, TEST_LOCATORS.displayedAddress, "địa chỉ hiển thị");
-        if (displayedAddress === tc.data.address) {
-            writeLog(`✅ PASS: ${tc.name} - Địa chỉ đã được cập nhật thành công`);
-            writeResult(tc.id, tc.name, 'PASSED', `Địa chỉ cập nhật thành: ${displayedAddress}`);
-            return true;
-        } else {
-            writeLog(`❌ FAIL: ${tc.name} - Địa chỉ không khớp. Mong đợi: '${tc.data.address}', Nhận: '${displayedAddress}'`);
-            writeResult(tc.id, tc.name, 'FAILED', `Địa chỉ không khớp: ${displayedAddress}`);
-            return false;
-        }
-
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
         return false;
     }
 }
 
-// CN04 - Chỉ cập nhật Số CMND/CCCD hợp lệ
+//CN04 Chỉ cập nhật Số CMND/CCCD hợp lệ
 async function testUpdateIdNumberOnly(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-    writeLog(`Dữ liệu: Số CMND/CCCD="${tc.data.idNumber}"`);
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    let allPassed = true;
 
-    try {
-        // Điều hướng đến trang profile
-        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
-        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
-
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
-
-        // Chỉ cập nhật CMND (xóa giá trị cũ trước khi nhập)
-        await clearInput(driver, TEST_LOCATORS.idNumberInput);
-        await setText(driver, TEST_LOCATORS.idNumberInput, tc.data.idNumber, "số CMND");
-
-        // Lưu thay đổi
-        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
-
-        // Chờ lưu hoàn thành
-        await driver.sleep(3000);
-
-        // Kiểm tra thông báo thành công
+    for (let i = 0; i < tc.variations.length; i++) {
+        const variation = tc.variations[i];
+        writeLog(`--- Variation ${i + 1}: idNumber = ${variation.idNumber} ---`);
         try {
-            await waitForElement(driver, TEST_LOCATORS.successMessage, 5000);
-            writeLog('✅ Hiển thị thông báo thành công');
+            writeLog("Bước 1: Mở menu profile");
+            //Mở profile
+            await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+            await driver.sleep(3000); // Chờ dropdown
+            await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+
+            writeLog("Bước 2: Nhấn chỉnh sửa");
+            //Nhấn chỉnh sửa
+            await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+            await driver.sleep(3000);
+
+            writeLog("Bước 3: Cập nhật thông tin");
+            await clearInput(driver, TEST_LOCATORS.idNumberInput);
+            await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(variation.idNumber);  // Thay tc.data.idNumber thành variation.idNumber
+            await driver.sleep(3000);
+
+            // Lưu thay đổi
+            await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+            //chờ thông báo thành công
+            await driver.sleep(3000);
+            //Xác minh thông tin hiển thị
+            // đợi toast xuất hiện
+            let toast = await driver.wait(
+                until.elementLocated(By.xpath("//div[@data-title]")),
+                5000
+            );
+
+            let actual = (await toast.getText()).trim();
+            await driver.sleep(3000);
+            let expected = "Cập nhật thông tin profile thành công";
+
+            // so sánh
+            if (actual !== expected) {
+                writeLog(`❌ Variation ${i + 1} fail: Sai message. Actual: "${actual}" | Expected: "${expected}"`);
+                allPassed = false;
+            } else {
+                writeLog(`✅ Variation ${i + 1} pass`);
+            }
+
+            await driver.sleep(3000);  // Sleep giữa variations
         } catch (e) {
-            writeLog('⚠️ Không tìm thấy thông báo thành công, tiếp tục...');
+            writeLog(`❌ Lỗi variation ${i + 1}: ${e.message}`);
+            allPassed = false;
         }
+    }
 
-        // Chuyển đến trang xem thông tin
-        await clickElement(driver, TEST_LOCATORS.viewInfoButton, "nút Xem thông tin");
 
-        // Xác minh CMND đã thay đổi (so sánh 4 chữ số cuối)
-        const displayedId = await getText(driver, TEST_LOCATORS.displayedIdNumber, "CMND hiển thị");
-        const expectedLast4 = last4DigitsFromString(tc.data.idNumber);
-        const displayedLast4 = last4DigitsFromString(displayedId);
-        if (expectedLast4 === '' || displayedLast4 === '') {
-            writeLog(`⚠️ Không thể lấy 4 chữ số cuối để so sánh. Expected: '${tc.data.idNumber}', Displayed: '${displayedId}'`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Không thể so sánh 4 chữ số cuối');
-            return false;
-        } else if (displayedLast4 === expectedLast4) {
-            writeLog(`✅ PASS: ${tc.name} - CMND đã được cập nhật thành công (4 số cuối: ${displayedLast4})`);
-            writeResult(tc.id, tc.name, 'PASSED', `CMND cập nhật thành: ${displayedId}`);
-            return true;
-        } else {
-            writeLog(`❌ FAIL: ${tc.name} - CMND không khớp (4 số cuối). Mong đợi: '${expectedLast4}', Nhận: '${displayedLast4}'`);
-            writeResult(tc.id, tc.name, 'FAILED', `CMND không khớp: ${displayedId}`);
-            return false;
-        }
 
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+    // Ghi kết quả tổng
+    if (allPassed) {
+        writeResult(tc.id, tc.name, "PASSED", "Cả 2 variations đều thành công");
+        return true;
+    } else {
+        writeResult(tc.id, tc.name, "FAILED", "Một hoặc cả 2 variations fail");
         return false;
     }
 }
 
-// CN05 - Chỉ upload avatar hợp lệ
+//CN05 Chỉ upload avatar hợp lệ
 async function testUploadAvatarOnly(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-    writeLog(`Dữ liệu: Ảnh="${tc.data.avatarPath}"`);
-
     try {
-        // Điều hướng đến trang profile
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
         await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
+        await driver.sleep(3000); // Chờ dropdown
+
         await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
 
-        // Upload avatar theo cách mới
-        await uploadAvatar(driver, tc.data.avatarPath);
+        writeLog("Bước 3: Upload avatar");
+        // Tìm input file trực tiếp (ko click)
+        const imageInput = await driver.wait(
+            until.elementLocated(TEST_LOCATORS.avatarFileInput),
+            5000
+        );
 
-        // Chờ upload hoàn thành
-        await driver.sleep(5000);
+        const absPath = path.isAbsolute(tc.data.avatarPath)
+            ? tc.data.avatarPath
+            : path.resolve(tc.data.avatarPath);
 
-        // Kiểm tra thông báo upload thành công
-        try {
-            await waitForElement(driver, TEST_LOCATORS.successUploadMessage, 10000);
-            writeLog('✅ Hiển thị thông báo upload avatar thành công');
-        } catch (e) {
-            writeLog('⚠️ Không tìm thấy thông báo upload thành công, tiếp tục...');
+        //upload
+        await imageInput.sendKeys(absPath);
+        writeLog(`✅ Upload avatar: ${absPath}`);
+
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Cập nhật thông tin profile thành công";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
         }
-
-        // Reload trang sau khi upload thành công
-        await driver.navigate().refresh();
-        await driver.sleep(2000); // Chờ trang reload
-
-        // Sau reload, trang đang hiện là view, lấy xpath của ảnh ở trang view
-        const avatarView = await waitForElement(driver, TEST_LOCATORS.avatarPreviewView);
-        const avatarViewSrc = await avatarView.getAttribute('src');
-        writeLog(`✅ Avatar tại trang xem thông tin sau reload: ${avatarViewSrc}`);
-
-        // Chuyển sang trang còn lại (chỉnh sửa)
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
-
-        // Lấy xpath của ảnh ở trang edit
-        const avatarEdit = await waitForElement(driver, TEST_LOCATORS.avatarPreviewEdit);
-        const avatarEditSrc = await avatarEdit.getAttribute('src');
-        writeLog(`✅ Avatar preview trên trang chỉnh sửa: ${avatarEditSrc}`);
-
-        // So sánh src của ảnh ở hai trang
-        if (avatarEditSrc === avatarViewSrc) {
-            writeLog(`✅ PASS: ${tc.name} - Avatar đã được upload và đồng bộ thành công sau reload`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Avatar upload và đồng bộ thành công');
-            return true;
-        } else {
-            writeLog(`❌ FAIL: ${tc.name} - Avatar không đồng bộ. View: '${avatarViewSrc}', Edit: '${avatarEditSrc}'`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Avatar không đồng bộ giữa các trang');
-            return false;
-        }
-
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
         return false;
     }
 }
 
-// CN06 - Xóa avt và upload ảnh mới
+//CN06 Xóa avt và upload ảnh mới
 async function testDeleteAndUploadAvatar(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-    writeLog(`Dữ liệu: Ảnh="${tc.data.avatarPath}"`);
-
+     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
     try {
-        // Điều hướng đến trang profile
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
         await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
+        await driver.sleep(3000); // Chờ dropdown
+
         await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
 
+        writeLog("Bước 3: Xóa avatar hiện tại");
         // Click nút Xóa avt
         await clickElement(driver, TEST_LOCATORS.deleteAvatarButton, "nút Xóa avt");
 
-        // Upload ảnh mới
-        await uploadAvatar(driver, tc.data.avatarPath);
+        writeLog("Bước 4: Upload avatar");
+        // Tìm input file trực tiếp (ko click)
+        const imageInput = await driver.wait(
+            until.elementLocated(TEST_LOCATORS.avatarFileInput),
+            5000
+        );
 
-        // Chờ upload hoàn thành
-        await driver.sleep(5000);
+        const absPath = path.isAbsolute(tc.data.avatarPath)
+            ? tc.data.avatarPath
+            : path.resolve(tc.data.avatarPath);
 
-        // Kiểm tra thông báo upload thành công
-        try {
-            await waitForElement(driver, TEST_LOCATORS.successUploadMessage, 10000);
-            writeLog('✅ Hiển thị thông báo cập nhật ảnh thành công');
-        } catch (e) {
-            writeLog('⚠️ Không tìm thấy thông báo upload thành công, tiếp tục...');
+        //upload
+        await imageInput.sendKeys(absPath);
+        writeLog(`✅ Upload avatar: ${absPath}`);
+
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Cập nhật thông tin profile thành công";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
         }
-
-        // Quan sát kết quả tại trang Xem thông tin
-        await clickElement(driver, TEST_LOCATORS.viewInfoButton, "nút Xem thông tin");
-
-        // Load lại trang và kiểm tra avatar tại trang Xem thông tin
-        await driver.navigate().refresh();
-        await driver.sleep(2000); // Chờ trang reload
-
-        // Sau reload, trang đang hiện là view, lấy src của avatar
-        const avatarView = await waitForElement(driver, TEST_LOCATORS.avatarPreviewView);
-        const avatarViewSrc = await avatarView.getAttribute('src');
-        writeLog(`✅ Avatar tại trang xem thông tin sau reload: ${avatarViewSrc}`);
-
-        // Chuyển sang trang chỉnh sửa để so sánh
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
-
-        // Lấy src của avatar preview
-        const avatarEdit = await waitForElement(driver, TEST_LOCATORS.avatarPreviewEdit);
-        const avatarEditSrc = await avatarEdit.getAttribute('src');
-        writeLog(`✅ Avatar preview trên trang chỉnh sửa: ${avatarEditSrc}`);
-
-        // So sánh src của avatar ở view và edit
-        if (avatarEditSrc === avatarViewSrc) {
-            writeLog(`✅ PASS: ${tc.name} - Avatar đã được xóa và upload mới thành công, đồng bộ sau reload`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Avatar xóa và upload mới thành công');
-            return true;
-        } else {
-            writeLog(`❌ FAIL: ${tc.name} - Avatar không đồng bộ. View: '${avatarViewSrc}', Edit: '${avatarEditSrc}'`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Avatar không đồng bộ giữa các trang');
-            return false;
-        }
-
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
         return false;
     }
 }
 
 // CN07 - Kiểm tra Hủy chỉnh sửa hồ sơ
 async function testCancelEdit(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-    writeLog(`Dữ liệu: Họ tên mới="${tc.data.fullName}"`);
-
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Điều hướng đến trang profile
-        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
-        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+        // ===== Bước 1: Mở profile =====
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "menu profile");
+        await driver.sleep(3000);
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "Trang cá nhân");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        // ===== Bước 2: Lấy địa chỉ ban đầu =====
+        await clickElement(driver, TEST_LOCATORS.viewInfoButton, "Xem thông tin");
 
-        // Lưu thông tin hiện tại từ INPUT FORM (trang edit)
-        const originalFullName = await driver.findElement(TEST_LOCATORS.fullNameInput).getAttribute('value');
-        const originalAddress = await driver.findElement(TEST_LOCATORS.addressTextarea).getAttribute('value');
-        const originalIdNumber = await driver.findElement(TEST_LOCATORS.idNumberInput).getAttribute('value');
+        let oldAddress = await driver.findElement(TEST_LOCATORS.displayedAddress).getText();
+        oldAddress = oldAddress.trim();
+        writeLog(`📌 Địa chỉ ban đầu: ${oldAddress}`);
 
-        writeLog(`📝 Giá trị gốc - Họ tên: "${originalFullName}", Địa chỉ: "${originalAddress}", CMND: "${originalIdNumber}"`);
+        // ===== Bước 3: Vào chỉnh sửa =====
+        await clickElement(driver, TEST_LOCATORS.editButton, "Chỉnh sửa");
 
-        // Thay đổi họ và tên - xóa tên cũ trước khi nhập tên mới
-        await clearInput(driver, TEST_LOCATORS.fullNameInput);
-        await setText(driver, TEST_LOCATORS.fullNameInput, tc.data.fullName, "họ tên mới");
+        // nhập địa chỉ mới
+        await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        writeLog(`✍️ Nhập địa chỉ mới: ${tc.data.address}`);
 
-        // Cuộn xuống 100px trước khi nhấn Hủy thay đổi
-        await driver.executeScript("window.scrollBy(0, 100);");
-        writeLog("📜 Đã cuộn xuống 100px");
+        // ===== Bước 4: Nhấn Hủy =====
+        await clickElement(driver, TEST_LOCATORS.cancelButton, "Hủy thay đổi");
 
-        // Nhấn Hủy thay đổi
-        await clickElement(driver, TEST_LOCATORS.cancelButton, "nút Hủy thay đổi");
+        // ===== VERIFY 1: có về trang xem thông tin =====
+        let isViewPage = false;
 
-        // Quan sát kết quả tại trang Xem thông tin
-        await clickElement(driver, TEST_LOCATORS.viewInfoButton, "nút Xem thông tin");
-
-        // Kiểm tra các thông tin không thay đổi
-        const currentFullName = await getText(driver, TEST_LOCATORS.displayedFullName, "họ tên sau hủy");
-        const currentAddress = await getText(driver, TEST_LOCATORS.displayedAddress, "địa chỉ sau hủy");
-        const currentIdNumber = await getText(driver, TEST_LOCATORS.displayedIdNumber, "CMND sau hủy");
-
-        if (currentFullName === originalFullName && currentAddress === originalAddress && currentIdNumber === originalIdNumber) {
-            writeLog(`✅ PASS: ${tc.name} - Hủy thành công, thông tin không thay đổi`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Hủy chỉnh sửa thành công, thông tin giữ nguyên');
-            return true;
-        } else {
-            writeLog(`❌ FAIL: ${tc.name} - Thông tin thay đổi sau khi hủy`);
-            writeLog(`  Họ tên: ${originalFullName} -> ${currentFullName}`);
-            writeLog(`  Địa chỉ: ${originalAddress} -> ${currentAddress}`);
-            writeLog(`  CMND: ${originalIdNumber} -> ${currentIdNumber}`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Thông tin thay đổi sau khi hủy');
-            return false;
+        try {
+            await driver.wait(
+                until.elementLocated(TEST_LOCATORS.displayedAddress),
+                3000
+            );
+            isViewPage = true;
+        } catch (e) {
+            isViewPage = false;
         }
 
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        if (!isViewPage) {
+            throw new Error("Không chuyển về trang 'Xem thông tin'");
+        }
+
+        writeLog("✅ Đã quay về trang Xem thông tin");
+
+        // ===== VERIFY 2: dữ liệu KHÔNG thay đổi =====
+        let currentAddress = await driver.findElement(TEST_LOCATORS.displayedAddress).getText();
+        currentAddress = currentAddress.trim();
+
+        writeLog(`📌 Địa chỉ sau khi Hủy: ${currentAddress}`);
+
+        if (currentAddress !== oldAddress) {
+            throw new Error(`Dữ liệu bị thay đổi! Old: "${oldAddress}" | New: "${currentAddress}"`);
+        }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
 
 // CN08 - Không cập nhật trường nào
-async function testNoChanges(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-
+async function testUpdateNothing(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Refresh page để clear toast notifications
-        await driver.navigate().refresh();
-        await driver.sleep(1000);
+        // ===== Bước 1: Mở profile =====
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "menu profile");
+        await driver.sleep(3000);
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "Trang cá nhân");
 
-        // Điều hướng đến trang profile
-        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
-        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+        // ===== Bước 2: Nhấn chỉnh sửa =====
+        await clickElement(driver, TEST_LOCATORS.editButton, "Chỉnh sửa");
+        await driver.sleep(3000);
+        writeLog("⚠️ Không nhập gì");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        await driver.executeScript("window.scrollBy(0, 200);");
+        await driver.sleep(3000);
+        // ===== Bước 3: Nhấn Lưu =====
+        await clickElement(driver, TEST_LOCATORS.saveButton, "Lưu thay đổi");
+        await driver.sleep(3000);
+        // ===== VERIFY: toast lỗi =====
+        let toast = await driver.wait(
+            until.elementLocated(By.css("div[data-title]")),
+            5000
+        );
 
-        // Không cập nhật bất kỳ trường nào
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Vui lòng cập nhật ít nhất một trường thông tin";
 
-        // Nhấn Lưu thay đổi
-        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
 
-        // Kiểm tra thông báo validation
-        try {
-            await waitForElement(driver, TEST_LOCATORS.validationMessage, 8000);
-            writeLog(`✅ PASS: ${tc.name} - Hiển thị thông báo validation`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Thông báo validation hiển thị');
-            return true;
-        } catch (e) {
-            writeLog(`❌ FAIL: ${tc.name} - Không hiển thị thông báo validation`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Không có thông báo validation');
-            return false;
+        // so sánh (nên dùng includes cho an toàn)
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED"); // 
         return false;
     }
 }
 
 // CN09 - Xóa và để trống tất cả các trường thông tin
 async function testClearAllFields(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Refresh page để clear toast notifications
-        await driver.navigate().refresh();
-        await driver.sleep(1000);
+        // ===== Bước 1: Mở profile =====
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "menu profile");
+        await driver.sleep(3000);
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "Trang cá nhân");
 
-        // Điều hướng đến trang profile
-        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
-        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
-
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
-
-        // Xóa và để trống tất cả các trường
+        // ===== Bước 2: Nhấn chỉnh sửa =====
+        await clickElement(driver, TEST_LOCATORS.editButton, "Chỉnh sửa");
+        await driver.sleep(3000);
+        // ===== Bước 3: Xóa và để trống tất cả =====
         await clearInput(driver, TEST_LOCATORS.fullNameInput);
+        await driver.sleep(3000);
         await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        await driver.sleep(3000);
         await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        await driver.sleep(3000);
 
-        // Nhấn Lưu thay đổi
-        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        writeLog("⚠️ Đã xóa tất cả trường thông tin");
 
-        // Kiểm tra thông báo validation
-        try {
-            await waitForElement(driver, TEST_LOCATORS.validationMessage, 5000);
-            writeLog(`✅ PASS: ${tc.name} - Hiển thị thông báo validation khi để trống tất cả`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Thông báo validation hiển thị khi để trống');
-            return true;
-        } catch (e) {
-            writeLog(`❌ FAIL: ${tc.name} - Không hiển thị thông báo validation`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Không có thông báo validation');
-            return false;
+        // ===== Bước 4: Nhấn Lưu =====
+        await clickElement(driver, TEST_LOCATORS.saveButton, "Lưu thay đổi");
+
+        // ===== VERIFY: toast lỗi =====
+        let toast = await driver.wait(
+            until.elementLocated(By.css("div[data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Vui lòng cập nhật ít nhất một trường thông tin";
+
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
 
+
 // CN10 - Họ tên vượt quá 100 ký tự
-async function testFullNameExceed100Chars(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-
+async function testFullNameTooLong(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Refresh page để clear toast notifications
-        await driver.navigate().refresh();
-        await driver.sleep(1000);
+        // ===== Bước 1: Mở profile =====
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "menu profile");
+        await driver.sleep(3000);
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "Trang cá nhân");
 
-        // Điều hướng đến trang profile
-        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
-        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+        // ===== Bước 2: Nhấn chỉnh sửa =====
+        await clickElement(driver, TEST_LOCATORS.editButton, "Chỉnh sửa");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
-
-        // Nhập quá 100 ký tự vào ô họ và tên
+        // ===== Bước 3: Nhập data =====
         await clearInput(driver, TEST_LOCATORS.fullNameInput);
-        await setText(driver, TEST_LOCATORS.fullNameInput, tc.data.fullName, "họ tên");
-
-        // Nhập địa chỉ hợp lệ
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        await driver.sleep(3000);        
         await clearInput(driver, TEST_LOCATORS.addressTextarea);
-        await setText(driver, TEST_LOCATORS.addressTextarea, tc.data.address, "địa chỉ");
-
-        // Nhập số CMND hợp lệ
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
         await clearInput(driver, TEST_LOCATORS.idNumberInput);
-        await setText(driver, TEST_LOCATORS.idNumberInput, tc.data.idNumber, "số CMND");
+        await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
 
-        // Nhấn Lưu thay đổi
-        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        // ===== Bước 4: Nhấn Lưu =====
+        await clickElement(driver, TEST_LOCATORS.saveButton, "Lưu thay đổi");
 
-        // Kiểm tra thông báo validation
-        try {
-            await waitForElement(driver, TEST_LOCATORS.fullNameExceedMessage, 5000);
-            writeLog(`✅ PASS: ${tc.name} - Hiển thị thông báo "Họ tên không được vượt quá 100 ký tự"`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Thông báo validation hiển thị khi họ tên quá 100 ký tự');
-            return true;
-        } catch (e) {
-            writeLog(`❌ FAIL: ${tc.name} - Không hiển thị thông báo validation`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Không có thông báo validation');
-            return false;
+        // ===== VERIFY: toast lỗi =====
+        let toast = await driver.wait(
+            until.elementLocated(By.css("div[data-title]")),
+            10000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Họ tên không được vượt quá 100 ký tự";
+
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
 
 // CN11 - Địa chỉ vượt quá 500 ký tự
-async function testAddressExceed500Chars(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-
+async function testAddressTooLong(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Refresh page để clear toast notifications
-        await driver.navigate().refresh();
-        await driver.sleep(1000);
+        // ===== Bước 1: Mở profile =====
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "menu profile");
+        await driver.sleep(3000);
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "Trang cá nhân");
 
-        // Điều hướng đến trang profile
-        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
-        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+        // ===== Bước 2: Nhấn chỉnh sửa =====
+        await clickElement(driver, TEST_LOCATORS.editButton, "Chỉnh sửa");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
-
-        // Nhập họ tên hợp lệ
+        // ===== Bước 3: Nhập data =====
         await clearInput(driver, TEST_LOCATORS.fullNameInput);
-        await setText(driver, TEST_LOCATORS.fullNameInput, tc.data.fullName, "họ tên");
-
-        // Nhập quá 500 ký tự vào ô Địa chỉ
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        await driver.sleep(3000);
         await clearInput(driver, TEST_LOCATORS.addressTextarea);
-        await setText(driver, TEST_LOCATORS.addressTextarea, tc.data.address, "địa chỉ");
-
-        // Nhập số CMND hợp lệ
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
         await clearInput(driver, TEST_LOCATORS.idNumberInput);
-        await setText(driver, TEST_LOCATORS.idNumberInput, tc.data.idNumber, "số CMND");
+        await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
+        writeLog(`✍️ Nhập địa chỉ >500 ký tự, các trường khác hợp lệ`);
 
-        // Nhấn Lưu thay đổi
-        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        // ===== Bước 4: Nhấn Lưu =====
+        await clickElement(driver, TEST_LOCATORS.saveButton, "Lưu thay đổi");
 
-        // Kiểm tra thông báo validation
-        try {
-            await waitForElement(driver, TEST_LOCATORS.addressExceedMessage, 5000);
-            writeLog(`✅ PASS: ${tc.name} - Hiển thị thông báo "Địa chỉ không được vượt quá 500 ký tự"`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Thông báo validation hiển thị khi địa chỉ quá 500 ký tự');
-            return true;
-        } catch (e) {
-            writeLog(`❌ FAIL: ${tc.name} - Không hiển thị thông báo validation`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Không có thông báo validation');
-            return false;
+        // ===== VERIFY: toast lỗi =====
+        let toast = await driver.wait(
+            until.elementLocated(By.css("div[data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Địa chỉ không được vượt quá 500 ký tự";
+
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
 
 // CN12 - CMND/CCCD không hợp lệ
 async function testIdNumberInvalid(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    try {
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+        await driver.sleep(3000); // Chờ dropdown
 
-    const idNumbers = Array.isArray(tc.data.idNumber) ? tc.data.idNumber : [tc.data.idNumber];
-    let allPassed = true;
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-    for (const idNumber of idNumbers) {
-        writeLog(`\n--- Kiểm tra với idNumber: ${idNumber} ---`);
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
 
-        try {
-            // Refresh page để clear toast notifications
-            await driver.navigate().refresh();
-            await driver.sleep(1000);
+        writeLog("Bước 3: Cập nhật thông tin");
+        await clearInput(driver, TEST_LOCATORS.fullNameInput);
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        await driver.sleep(3000);
 
-            // Điều hướng đến trang profile
-            await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-            await driver.sleep(1000); // Chờ dropdown
-            await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+        await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
 
-            // Click nút chỉnh sửa
-            await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
 
-            // Nhập họ tên hợp lệ
-            await clearInput(driver, TEST_LOCATORS.fullNameInput);
-            await setText(driver, TEST_LOCATORS.fullNameInput, tc.data.fullName, "họ tên");
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Số CMND/CCCD phải có 9-12 chữ số";
 
-            // Nhập địa chỉ hợp lệ
-            await clearInput(driver, TEST_LOCATORS.addressTextarea);
-            await setText(driver, TEST_LOCATORS.addressTextarea, tc.data.address, "địa chỉ");
-
-            // Nhập giá trị không hợp lệ của CCCD
-            await clearInput(driver, TEST_LOCATORS.idNumberInput);
-            await setText(driver, TEST_LOCATORS.idNumberInput, idNumber, "số CMND");
-
-            // Nhấn Lưu thay đổi
-            await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
-
-            // Kiểm tra thông báo validation
-            try {
-                await waitForElement(driver, TEST_LOCATORS.idNumberInvalidMessage, 5000);
-                writeLog(`✅ PASS: Hiển thị thông báo "Số CMND/CCCD phải có 9-12 chữ số" cho ${idNumber}`);
-            } catch (e) {
-                writeLog(`❌ FAIL: Không hiển thị thông báo validation cho ${idNumber}`);
-                allPassed = false;
-            }
-
-        } catch (e) {
-            writeLog(`❌ Lỗi với ${idNumber}: ${e.message}`);
-            allPassed = false;
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
         }
-    }
-
-    if (allPassed) {
-        writeResult(tc.id, tc.name, 'PASSED', 'Tất cả các giá trị không hợp lệ đều hiển thị thông báo validation');
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
         return true;
-    } else {
-        writeResult(tc.id, tc.name, 'FAILED', 'Một số giá trị không hiển thị thông báo validation');
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
         return false;
     }
 }
@@ -861,60 +783,59 @@ async function testIdNumberInvalid(driver, tc) {
 // CN13 - Upload ảnh sai định dạng (khác JPG, JPEG, PNG)
 async function testInvalidImageFormat(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-
     try {
-        // Refresh page để clear toast notifications
-        await driver.navigate().refresh();
-        await driver.sleep(1000);
-
-        // Điều hướng đến trang profile
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
         await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
+        await driver.sleep(3000); // Chờ dropdown
+
         await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
 
-        // Nhập họ tên hợp lệ
-        await clearInput(driver, TEST_LOCATORS.fullNameInput);
-        await setText(driver, TEST_LOCATORS.fullNameInput, tc.data.fullName, "họ tên");
+        writeLog("Bước 3: Upload avatar");
+        // Tìm input file trực tiếp (ko click)
+        const imageInput = await driver.wait(
+            until.elementLocated(TEST_LOCATORS.avatarFileInput),
+            5000
+        );
 
-        // Nhập địa chỉ hợp lệ
-        await clearInput(driver, TEST_LOCATORS.addressTextarea);
-        await setText(driver, TEST_LOCATORS.addressTextarea, tc.data.address, "địa chỉ");
+        const absPath = path.isAbsolute(tc.data.avatarPath)
+            ? tc.data.avatarPath
+            : path.resolve(tc.data.avatarPath);
 
-        // Nhập số CMND hợp lệ
-        await clearInput(driver, TEST_LOCATORS.idNumberInput);
-        await setText(driver, TEST_LOCATORS.idNumberInput, tc.data.idNumber, "số CMND");
+        //upload
+        await imageInput.sendKeys(absPath);
+        writeLog(`✅ Upload avatar: ${absPath}`);
 
-        // Upload file ảnh sai định dạng
-        await uploadAvatar(driver, tc.data.avatarPath);
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
 
-        // Kiểm tra thông báo validation
-        try {
-            await waitForElement(driver, TEST_LOCATORS.invalidImageFormatMessage, 5000);
-            writeLog(`✅ PASS: ${tc.name} - Hiển thị thông báo "Vui lòng chọn file ảnh"`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Thông báo validation hiển thị khi upload file sai định dạng');
-            
-            // Reload page để chuẩn bị cho test case tiếp theo
-            await driver.navigate().refresh();
-            await driver.sleep(1000);
-            
-            return true;
-        } catch (e) {
-            writeLog(`❌ FAIL: ${tc.name} - Không hiển thị thông báo validation`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Không có thông báo validation');
-            
-            // Reload page để chuẩn bị cho test case tiếp theo
-            await driver.navigate().refresh();
-            await driver.sleep(1000);
-            
-            return false;
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Định dạng file không hợp lệ. Chỉ chấp nhận JPG, JPEG, PNG";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
         }
-
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
         return false;
     }
 }
@@ -922,189 +843,579 @@ async function testInvalidImageFormat(driver, tc) {
 // CN14 - Upload ảnh quá dung lượng (>5MB)
 async function testImageSizeExceed(driver, tc) {
     writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-
     try {
-        // Refresh page để clear toast notifications
-        await driver.navigate().refresh();
-        await driver.sleep(1000);
-
-        // Điều hướng đến trang profile
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
         await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
+        await driver.sleep(3000); // Chờ dropdown
+
         await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
 
-        // Nhập họ tên hợp lệ
-        await clearInput(driver, TEST_LOCATORS.fullNameInput);
-        await setText(driver, TEST_LOCATORS.fullNameInput, tc.data.fullName, "họ tên");
+        writeLog("Bước 3: Upload avatar");
+        // Tìm input file trực tiếp (ko click)
+        const imageInput = await driver.wait(
+            until.elementLocated(TEST_LOCATORS.avatarFileInput),
+            5000
+        );
 
-        // Nhập địa chỉ hợp lệ
-        await clearInput(driver, TEST_LOCATORS.addressTextarea);
-        await setText(driver, TEST_LOCATORS.addressTextarea, tc.data.address, "địa chỉ");
+        const absPath = path.isAbsolute(tc.data.avatarPath)
+            ? tc.data.avatarPath
+            : path.resolve(tc.data.avatarPath);
 
-        // Nhập số CMND hợp lệ
-        await clearInput(driver, TEST_LOCATORS.idNumberInput);
-        await setText(driver, TEST_LOCATORS.idNumberInput, tc.data.idNumber, "số CMND");
+        //upload
+        await imageInput.sendKeys(absPath);
+        writeLog(`✅ Upload avatar: ${absPath}`);
 
-        // Upload file ảnh quá dung lượng
-        await uploadAvatar(driver, tc.data.avatarPath);
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
 
-        
-        // Kiểm tra thông báo validation
-        try {
-            await waitForElement(driver, TEST_LOCATORS.imageSizeExceedMessage, 5000);
-            writeLog(`✅ PASS: ${tc.name} - Hiển thị thông báo "Kích thước ảnh không được vượt quá 5MB"`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Thông báo validation hiển thị khi upload ảnh quá 5MB');
-            
-            // Reload page để chuẩn bị cho test case tiếp theo
-            await driver.navigate().refresh();
-            await driver.sleep(1000);
-            
-            return true;
-        } catch (e) {
-            writeLog(`❌ FAIL: ${tc.name} - Không hiển thị thông báo validation`);
-            writeResult(tc.id, tc.name, 'FAILED', 'Không có thông báo validation');
-            
-            // Reload page để chuẩn bị cho test case tiếp theo
-            await driver.navigate().refresh();
-            await driver.sleep(1000);
-            
-            return false;
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Kích thước ảnh không được vượt quá 5MB";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
         }
-
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
         return false;
     }
 }
 
 // CN15 - Xóa avatar nhưng không upload ảnh mới
+//deleteAvatarButton, //img[@alt='Avatar']
 async function testDeleteAvatarWithoutUpload(driver, tc) {
-    writeLog(`\n----- ${tc.id}: ${tc.name} -----`);
-
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
     try {
-        // Refresh page để clear toast notifications
-        await driver.navigate().refresh();
-        await driver.sleep(1000);
+        // ===== Bước 1: Mở profile =====
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "menu profile");
+        await driver.sleep(3000);
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "Trang cá nhân");
 
-        // Điều hướng đến trang profile
-        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
-        await driver.sleep(1000); // Chờ dropdown
-        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+        // Lấy avatar cũ =====
+       let oldAvatar = await driver.findElement(
+    By.xpath("//img[@alt='Avatar']")
+        ).getAttribute("src");
+        console.log(oldAvatar); 
+       
+        writeLog(`📌 Avatar cũ: ${oldAvatar}`);
+        // ===== Bước 2: Nhấn chỉnh sửa =====
+        await clickElement(driver, TEST_LOCATORS.editButton, "Chỉnh sửa");
+        
+        await clickElement(driver, TEST_LOCATORS.deleteAvatarButton, "Xóa avatar");
+        await driver.sleep(3000);
+        // ===== Bước 3: Vào xem thông tin =====
+        await clickElement(driver, TEST_LOCATORS.viewInfoButton, "Xem thông tin");
 
-        // Lưu avatar hiện tại trước khi vào edit
-        const originalAvatarSrc = await driver.findElement(TEST_LOCATORS.avatarPreviewView).getAttribute('src');
-        writeLog(`📸 Avatar gốc: ${originalAvatarSrc}`);
+        // ===== Bước 4: Lấy avatar sau khi xóa =====
+        let newAvatar = await driver.findElement(TEST_LOCATORS.avatarImage).getAttribute("src");
+        writeLog(`📌 Avatar sau khi xóa: ${newAvatar}`);
 
-        // Click nút chỉnh sửa
-        await clickElement(driver, TEST_LOCATORS.editButton, "nút Chỉnh sửa");
-
-        // Click nút Xóa avt
-        await clickElement(driver, TEST_LOCATORS.deleteAvatarButton, "nút Xóa avt");
-
-        // Không cập nhật trường nào khác
-
-        // Nhấn Lưu thay đổi
-        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
-
-        // Kiểm tra thông báo validation
-        try {
-            await waitForElement(driver, TEST_LOCATORS.validationMessage, 5000);
-            writeLog(`✅ PASS: ${tc.name} - Hiển thị thông báo "Vui lòng thay đổi ít nhất một trường thông tin"`);
-            writeResult(tc.id, tc.name, 'PASSED', 'Thông báo validation hiển thị khi không thay đổi gì');
-            
-            // Reload page để chuẩn bị cho test case tiếp theo
-            await driver.navigate().refresh();
-            await driver.sleep(1000);
-            
+        // ===== So sánh =====
+        if (newAvatar === oldAvatar) {
+            writeResult(tc.id, tc.name, "PASSED");
             return true;
-
-        } catch (e) {
-            // Kiểm tra xem có success message không
-            try {
-                await waitForElement(driver, TEST_LOCATORS.successMessage, 2000);
-                writeLog(`⚠️  Phát hiện success message thay vì validation message`);
-                writeResult(tc.id, tc.name, 'FAILED', 'Hiển thị success message thay vì validation');
-            } catch (e2) {
-                writeLog(`❌ FAIL: ${tc.name} - Không hiển thị thông báo validation`);
-                writeResult(tc.id, tc.name, 'FAILED', 'Không có thông báo validation');
-            }
-            
-            // Reload page để chuẩn bị cho test case tiếp theo
-            await driver.navigate().refresh();
-            await driver.sleep(1000);
-            
-            return false;
+        } else {
+            throw new Error(`Avatar đã bị thay đổi! Old: ${oldAvatar} | New: ${newAvatar}`);
         }
 
-    } catch (e) {
-        writeLog(`❌ Lỗi: ${e.message}`);
-        writeResult(tc.id, tc.name, 'FAILED', e.message);
+    } catch (error) {
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
 
-// Hàm upload avatar
-async function uploadAvatar(driver, imagePath) {
-    // Đường dẫn tuyệt đối tới file ảnh
-    const absolutePath = path.resolve(imagePath);
+// CN16 - Cập nhật Họ và tên khi để trống
+async function testUpdateWithEmptyFullName(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    try {
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+        await driver.sleep(3000); // Chờ dropdown
 
-    // Tìm input file (thường bị hidden), dùng JS để bỏ hidden nếu cần
-    const fileInput = await driver.findElement(By.css('input[type="file"]'));
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
 
-    // Bỏ display:none hoặc visibility:hidden nếu có
-    await driver.executeScript(`
-        arguments[0].style.display = 'block';
-        arguments[0].style.visibility = 'visible';
-        arguments[0].style.opacity = 1;
-    `, fileInput);
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
 
-    // Gửi đường dẫn file trực tiếp — KHÔNG click nút "Thay đổi ảnh"
-    await fileInput.sendKeys(absolutePath);
-    writeLog(`✅ Đã upload ảnh: ${absolutePath}`);
+        writeLog("Bước 3: Cập nhật thông tin - để trống Họ và tên");
+        await clearInput(driver, TEST_LOCATORS.fullNameInput);
+       //await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        // await driver.sleep(3000);        
+        // await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        // await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        // await driver.sleep(3000);
+        // await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        // await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        // await driver.sleep(3000);
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Vui lòng cập nhật ít nhất một trường thông tin";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
+        }
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
+        return false;
+    }
 }
+
+// CN17 - Cập nhật Địa chỉ khi để trống
+async function testUpdateWithEmptyAddress(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    try {
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+        await driver.sleep(3000); // Chờ dropdown
+
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
+
+        writeLog("Bước 3: Cập nhật thông tin - để trống Địa chỉ");
+    //     await clearInput(driver, TEST_LOCATORS.fullNameInput);
+    //    await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+    //     await driver.sleep(3000);        
+        await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        //await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
+        // await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        // await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        // await driver.sleep(3000);
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Vui lòng cập nhật ít nhất một trường thông tin";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
+        }
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
+        return false;
+    }
+}
+
+// CN18 - Cập nhật CCCD/CMND khi để trống
+async function testUpdateWithEmptyIdNumber(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    try {
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+        await driver.sleep(3000); // Chờ dropdown
+
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
+
+        writeLog("Bước 3: Cập nhật thông tin - để trống Số CMND/CCCD");
+        // await clearInput(driver, TEST_LOCATORS.fullNameInput);
+       //await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        // await driver.sleep(3000);        
+        // await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        // await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        // await driver.sleep(3000);
+        await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        //await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Vui lòng cập nhật ít nhất một trường thông tin";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
+        }
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
+        return false;
+    }
+}
+
+// CN19 - CMND/CCCD chứa chữ
+async function testIdNumberContainsLetters(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    try {
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+        await driver.sleep(3000); // Chờ dropdown
+
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
+
+        writeLog("Bước 3: Cập nhật thông tin");
+        await clearInput(driver, TEST_LOCATORS.fullNameInput);
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        await driver.sleep(3000);        
+        await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
+        await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Số CMND/CCCD phải có 9-12 chữ số";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
+        }
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
+        return false;
+    }
+}
+
+// CN20 - CMND/CCCD < 9 chữ số
+async function testIdNumberTooShort(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    try {
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+        await driver.sleep(3000); // Chờ dropdown
+
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
+
+        writeLog("Bước 3: Cập nhật thông tin");
+        await clearInput(driver, TEST_LOCATORS.fullNameInput);
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        await driver.sleep(3000);        
+        await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
+        await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Số CMND/CCCD phải có 9-12 chữ số";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
+        }
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
+        return false;
+    }
+}
+
+// CN21 - CMND/CCCD > 12 chữ số
+async function testIdNumberTooLong(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    try {
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+        await driver.sleep(3000); // Chờ dropdown
+
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
+
+        writeLog("Bước 3: Cập nhật thông tin");
+        await clearInput(driver, TEST_LOCATORS.fullNameInput);
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        await driver.sleep(3000);        
+        await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
+        await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
+        
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Số CMND/CCCD phải có 9-12 chữ số";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
+        }
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
+        return false;
+    }
+}
+
+// CN22 - CCCD hợp lệ có khoảng trắng
+async function testIdNumberWithSpaces(driver, tc) {
+    writeLog(`\n===== TC: ${tc.id} - ${tc.name} =====`);
+    try {
+        writeLog("Bước 1: Mở menu profile");
+        //Mở profile
+        await clickElement(driver, TEST_LOCATORS.profileMenuButton, "nút menu profile");
+        await driver.sleep(3000); // Chờ dropdown
+
+        await clickElement(driver, TEST_LOCATORS.profileMenuItem, "menu Trang cá nhân");
+
+        writeLog("Bước 2: Nhấn chỉnh sửa");
+        //Nhấn chỉnh sửa
+        await clickElement(driver, TEST_LOCATORS.editButton, "nút chỉnh sửa");
+        await driver.sleep(3000);
+
+        writeLog("Bước 3: Cập nhật thông tin");
+         await clearInput(driver, TEST_LOCATORS.fullNameInput);
+        await driver.findElement(TEST_LOCATORS.fullNameInput).sendKeys(tc.data.fullName);
+        await driver.sleep(3000);        
+        await clearInput(driver, TEST_LOCATORS.addressTextarea);
+        await driver.findElement(TEST_LOCATORS.addressTextarea).sendKeys(tc.data.address);
+        await driver.sleep(3000);
+        await clearInput(driver, TEST_LOCATORS.idNumberInput);
+        await driver.findElement(TEST_LOCATORS.idNumberInput).sendKeys(tc.data.idNumber);
+        await driver.sleep(3000);
+        // Lưu thay đổi
+        await clickElement(driver, TEST_LOCATORS.saveButton, "nút Lưu thay đổi");
+        //chờ thông báo thành công
+        await driver.sleep(3000);
+        //Xác minh thông tin hiển thị
+        // đợi toast xuất hiện
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        await driver.sleep(3000);
+        let expected = "Số CMND/CCCD phải có 9-12 chữ số";
+
+        // so sánh
+        if (actual !== expected) {
+            throw new Error(`Sai message. Actual: "${actual}" | Expected: "${expected}"`);
+        }
+        // ===== GHI PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+    }
+    catch (error) {
+        // ===== GHI FAIL =====
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED", error.message);
+        return false;
+    }
+}
+
 
 // Hàm chạy test case
 async function runTestCase(driver, tc) {
     if (tc.id === 'CN01') {
+        await refreshPage(driver);
         return await testUpdateMultipleFields(driver, tc);
     } else if (tc.id === 'CN02') {
+        await refreshPage(driver);
         return await testUpdateFullNameOnly(driver, tc);
     } else if (tc.id === 'CN03') {
+        await refreshPage(driver);
         return await testUpdateAddressOnly(driver, tc);
     } else if (tc.id === 'CN04') {
+        await refreshPage(driver);
         return await testUpdateIdNumberOnly(driver, tc);
     } else if (tc.id === 'CN05') {
+        await refreshPage(driver);
         return await testUploadAvatarOnly(driver, tc);
     } else if (tc.id === 'CN06') {
+        await refreshPage(driver);
         return await testDeleteAndUploadAvatar(driver, tc);
     } else if (tc.id === 'CN07') {
+        await refreshPage(driver);
         return await testCancelEdit(driver, tc);
     } else if (tc.id === 'CN08') {
-        return await testNoChanges(driver, tc);
+        await refreshPage(driver);
+        return await testUpdateNothing(driver, tc);
     } else if (tc.id === 'CN09') {
+        await refreshPage(driver);
         return await testClearAllFields(driver, tc);
     } else if (tc.id === 'CN10') {
-        return await testFullNameExceed100Chars(driver, tc);
+        await refreshPage(driver);
+        return await testFullNameTooLong(driver, tc);
     } else if (tc.id === 'CN11') {
-        return await testAddressExceed500Chars(driver, tc);
+        await refreshPage(driver);
+        return await testAddressTooLong(driver, tc);
     } else if (tc.id === 'CN12') {
+        await refreshPage(driver);
         return await testIdNumberInvalid(driver, tc);
     } else if (tc.id === 'CN13') {
+        await refreshPage(driver);
         return await testInvalidImageFormat(driver, tc);
     } else if (tc.id === 'CN14') {
+        await refreshPage(driver);
         return await testImageSizeExceed(driver, tc);
     } else if (tc.id === 'CN15') {
+        await refreshPage(driver);
         return await testDeleteAvatarWithoutUpload(driver, tc);
+    } else if (tc.id === 'CN16') {
+        await refreshPage(driver);
+        return await testUpdateWithEmptyFullName(driver, tc);
+    } else if (tc.id === 'CN17') {
+        await refreshPage(driver);
+        return await testUpdateWithEmptyAddress(driver, tc);
+    } else if (tc.id === 'CN18') {
+        await refreshPage(driver);
+        return await testUpdateWithEmptyIdNumber(driver, tc);
+    } else if (tc.id === 'CN19') {
+        await refreshPage(driver);
+        return await testIdNumberContainsLetters(driver, tc);
+    } else if (tc.id === 'CN20') {
+        await refreshPage(driver);
+        return await testIdNumberTooShort(driver, tc);
+    } else if (tc.id === 'CN21') {
+        await refreshPage(driver);
+        return await testIdNumberTooLong(driver, tc);
+    } else if (tc.id === 'CN22') {
+        await refreshPage(driver);
+        return await testIdNumberWithSpaces(driver, tc);
     }
-    // Các test khác chưa triển khai -> bỏ qua
-    return null;
 }
-
-// ===== HÀM CHÍNH  =====
+//Hàm chính
 async function runTests() {
     initLogFiles();
 
@@ -1126,6 +1437,8 @@ async function runTests() {
             return;
         }
 
+        
+
         // Chạy từng test case (chỉ tính những test đã triển khai)
         for (const tc of TEST_CASES) {
             let result = null;
@@ -1144,9 +1457,16 @@ async function runTests() {
                 tc.id === 'CN12' ||
                 tc.id === 'CN13' ||
                 tc.id === 'CN14' ||
-                tc.id === 'CN15'  
-                 
-             ) {
+                tc.id === 'CN15' ||
+                tc.id === 'CN16' ||
+                tc.id === 'CN17' ||
+                tc.id === 'CN18' ||
+                tc.id === 'CN19' ||
+                tc.id === 'CN20' ||
+                tc.id === 'CN21' ||
+                tc.id === 'CN22'
+
+            ) {
                 totalTests++;
                 result = await runTestCase(driver, tc);
             } else {
@@ -1156,7 +1476,7 @@ async function runTests() {
             if (result === true) passedCount++;
             else if (result === false) failedCount++;
 
-            await driver.sleep(2000);
+            await driver.sleep(3000);
         }
 
         writeLog('✅ Hoàn thành các test đã triển khai');

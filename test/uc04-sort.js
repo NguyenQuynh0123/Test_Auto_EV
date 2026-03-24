@@ -77,19 +77,19 @@ async function testSortByPriorityHighToLow(driver, tc) {
     try {
         // 0. Vào trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(2000); // Chờ trang load
+        await driver.sleep(3000); // Chờ trang load
         writeLog('✅ Đã vào trang search');
 
         // 1. Mở khu vực sắp xếp bằng cách click vào button
         const sortDropdown = await driver.findElement(SORT_LOCATORS.sortDropdown);
         await sortDropdown.click();
-        await driver.sleep(500); // Chờ dropdown hiển thị
+        await driver.sleep(3000); // Chờ dropdown hiển thị
         writeLog('✅ Đã mở dropdown sắp xếp');
 
         // 2. Chọn tiêu chí Độ ưu tiên: Cao đến Thấp
         const priorityOption = await driver.findElement(SORT_LOCATORS.priorityHighToLow);
         await priorityOption.click();
-        await driver.sleep(2000); // Chờ sắp xếp
+        await driver.sleep(3000); // Chờ sắp xếp
         writeLog('✅ Đã chọn sắp xếp Độ ưu tiên: Cao đến Thấp');
 
         // 3. Quan sát kết quả: Lấy danh sách badges độ ưu tiên và kiểm tra thứ tự
@@ -157,19 +157,19 @@ async function testSortByPriorityLowToHigh(driver, tc) {
     try {
         // 0. Vào trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(2000); // Chờ trang load
+        await driver.sleep(3000); // Chờ trang load
         writeLog('✅ Đã vào trang search');
 
         // 1. Mở khu vực sắp xếp bằng cách click vào button
         const sortDropdown = await driver.findElement(SORT_LOCATORS.sortDropdown);
         await sortDropdown.click();
-        await driver.sleep(500); // Chờ dropdown hiển thị
+        await driver.sleep(3000); // Chờ dropdown hiển thị
         writeLog('✅ Đã mở dropdown sắp xếp');
 
         // 2. Chọn tiêu chí Độ ưu tiên: Thấp đến Cao
         const priorityOption = await driver.findElement(SORT_LOCATORS.priorityLowToHigh);
         await priorityOption.click();
-        await driver.sleep(2000); // Chờ sắp xếp
+        await driver.sleep(3000); // Chờ sắp xếp
         writeLog('✅ Đã chọn sắp xếp Độ ưu tiên: Thấp đến Cao');
 
         // 3. Quan sát kết quả: Lấy danh sách badges độ ưu tiên và kiểm tra thứ tự
@@ -237,19 +237,19 @@ async function testSortByPriceLowToHigh(driver, tc) {
     try {
         // 0. Vào trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(2000); // Chờ trang load
+        await driver.sleep(3000); // Chờ trang load
         writeLog('✅ Đã vào trang search');
 
         // 1. Mở khu vực sắp xếp bằng cách click vào button
         const sortDropdown = await driver.findElement(SORT_LOCATORS.sortDropdown);
         await sortDropdown.click();
-        await driver.sleep(500); // Chờ dropdown hiển thị
+        await driver.sleep(3000); // Chờ dropdown hiển thị
         writeLog('✅ Đã mở dropdown sắp xếp');
 
         // 2. Chọn tiêu chí Giá: Thấp đến Cao
         const priceOption = await driver.findElement(SORT_LOCATORS.priceLowToHigh);
         await priceOption.click();
-        await driver.sleep(2000); // Chờ sắp xếp
+        await driver.sleep(3000); // Chờ sắp xếp
         writeLog('✅ Đã chọn sắp xếp Giá: Thấp đến Cao');
 
         // 3. Quan sát kết quả: Lấy danh sách giá và kiểm tra thứ tự tăng dần
@@ -302,19 +302,19 @@ async function testSortByPriceHighToLow(driver, tc) {
     try {
         // 0. Vào trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(2000); // Chờ trang load
+        await driver.sleep(3000); // Chờ trang load
         writeLog('✅ Đã vào trang search');
 
         // 1. Mở khu vực sắp xếp bằng cách click vào button
         const sortDropdown = await driver.findElement(SORT_LOCATORS.sortDropdown);
         await sortDropdown.click();
-        await driver.sleep(500); // Chờ dropdown hiển thị
+        await driver.sleep(3000); // Chờ dropdown hiển thị
         writeLog('✅ Đã mở dropdown sắp xếp');
 
         // 2. Chọn tiêu chí Giá: Cao đến Thấp
         const priceOption = await driver.findElement(SORT_LOCATORS.priceHighToLow);
         await priceOption.click();
-        await driver.sleep(2000); // Chờ sắp xếp
+        await driver.sleep(3000); // Chờ sắp xếp
         writeLog('✅ Đã chọn sắp xếp Giá: Cao đến Thấp');
 
         // 3. Quan sát kết quả: Lấy danh sách giá và kiểm tra thứ tự giảm dần
@@ -367,19 +367,19 @@ async function testSortByDateNewest(driver, tc) {
     try {
         // 0. Vào trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(2000); // Chờ trang load
+        await driver.sleep(3000); // Chờ trang load
         writeLog('✅ Đã vào trang search');
 
         // 1. Mở khu vực sắp xếp bằng cách click vào button
         const sortDropdown = await driver.findElement(SORT_LOCATORS.sortDropdown);
         await sortDropdown.click();
-        await driver.sleep(500); // Chờ dropdown hiển thị
+        await driver.sleep(3000); // Chờ dropdown hiển thị
         writeLog('✅ Đã mở dropdown sắp xếp');
 
         // 2. Chọn tiêu chí Mới nhất
         const dateOption = await driver.findElement(SORT_LOCATORS.dateNewest);
         await dateOption.click();
-        await driver.sleep(2000); // Chờ sắp xếp
+        await driver.sleep(3000); // Chờ sắp xếp
         writeLog('✅ Đã chọn sắp xếp Mới nhất');
 
         // 3. Quan sát kết quả: Lấy danh sách link sản phẩm và vào từng trang để lấy ngày đăng
@@ -392,7 +392,7 @@ async function testSortByDateNewest(driver, tc) {
         const dates = [];
         for (const href of hrefs) {
             await driver.get(href);
-            await driver.sleep(2000); // Chờ trang chi tiết load
+            await driver.sleep(3000); // Chờ trang chi tiết load
 
             try {
                 const dateElement = await driver.findElement(SORT_LOCATORS.productDetailDate);
@@ -416,7 +416,7 @@ async function testSortByDateNewest(driver, tc) {
         }
         // Quay lại trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         writeLog(`📦 Danh sách timestamp ngày đăng: ${dates.map(d => d ? new Date(d).toLocaleDateString() : 'N/A').join(' → ')}`);
 
         // Kiểm tra thứ tự giảm dần (ngày mới hơn trước)
@@ -459,19 +459,19 @@ async function testSortByDateOldest(driver, tc) {
     try {
         // 0. Vào trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(2000); // Chờ trang load
+        await driver.sleep(3000); // Chờ trang load
         writeLog('✅ Đã vào trang search');
 
         // 1. Mở khu vực sắp xếp bằng cách click vào button
         const sortDropdown = await driver.findElement(SORT_LOCATORS.sortDropdown);
         await sortDropdown.click();
-        await driver.sleep(500); // Chờ dropdown hiển thị
+        await driver.sleep(3000); // Chờ dropdown hiển thị
         writeLog('✅ Đã mở dropdown sắp xếp');
 
         // 2. Chọn tiêu chí Cũ nhất
         const dateOption = await driver.findElement(SORT_LOCATORS.dateOldest);
         await dateOption.click();
-        await driver.sleep(2000); // Chờ sắp xếp
+        await driver.sleep(3000); // Chờ sắp xếp
         writeLog('✅ Đã chọn sắp xếp Cũ nhất');
 
         // 3. Quan sát kết quả: Lấy danh sách link sản phẩm và vào từng trang để lấy ngày đăng
@@ -484,7 +484,7 @@ async function testSortByDateOldest(driver, tc) {
         const dates = [];
         for (const href of hrefs) {
             await driver.get(href);
-            await driver.sleep(2000); // Chờ trang chi tiết load
+            await driver.sleep(3000); // Chờ trang chi tiết load
 
             try {
                 const dateElement = await driver.findElement(SORT_LOCATORS.productDetailDate);
@@ -508,7 +508,7 @@ async function testSortByDateOldest(driver, tc) {
         }
         // Quay lại trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(1000);
+        await driver.sleep(3000);
 
         writeLog(`📦 Danh sách timestamp ngày đăng: ${dates.map(d => d ? new Date(d).toLocaleDateString() : 'N/A').join(' → ')}`);
 
@@ -551,19 +551,19 @@ async function testSortReset(driver, tc) {
     try {
         // 0. Vào trang search
         await driver.get(FILTER_URL);
-        await driver.sleep(2000); // Chờ trang load
+        await driver.sleep(3000); // Chờ trang load
         writeLog('✅ Đã vào trang search');
 
         // 1. Mở khu vực sắp xếp bằng cách click vào button
         const sortDropdown = await driver.findElement(SORT_LOCATORS.sortDropdown);
         await sortDropdown.click();
-        await driver.sleep(500); // Chờ dropdown hiển thị
+        await driver.sleep(3000); // Chờ dropdown hiển thị
         writeLog('✅ Đã mở dropdown sắp xếp');
 
         // 2. Chọn tiêu chí Giá: Thấp đến Cao
         const priceOption = await driver.findElement(SORT_LOCATORS.priceLowToHigh);
         await priceOption.click();
-        await driver.sleep(2000); // Chờ sắp xếp
+        await driver.sleep(3000); // Chờ sắp xếp
         writeLog('✅ Đã chọn sắp xếp Giá: Thấp đến Cao');
 
         // 3. Quan sát kết quả: Lấy danh sách giá để verify sắp xếp tăng dần
@@ -594,7 +594,7 @@ async function testSortReset(driver, tc) {
         // 4. Chọn Xóa
         const resetButton = await driver.findElement(By.xpath("//button[normalize-space()='Xóa']"));
         await resetButton.click();
-        await driver.sleep(2000); // Chờ reset
+        await driver.sleep(3000); // Chờ reset
         writeLog('✅ Đã click Xóa sắp xếp');
 
         // 5. Quan sát kết quả: Check button text trở về mặc định
@@ -739,3 +739,4 @@ async function runTests() {
 
 // Chạy test
 runTests().catch(console.error);
+

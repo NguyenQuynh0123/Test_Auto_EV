@@ -1,0 +1,29 @@
+===== KẾT QUẢ TEST QUẢN LÝ HỒ SƠ CÁ NHÂN =====
+CN01: Cập nhật nhiều trường thông tin hợp lệ: PASS ✅
+CN02: Chỉ cập nhật Họ và tên hợp lệ: PASS ✅
+CN03: Chỉ cập nhật Địa chỉ hợp lệ: PASS ✅
+CN04: Chỉ cập nhật Số CMND/CCCD hợp lệ: PASS ✅ - Cả 2 variations đều thành công
+CN05: Chỉ upload avatar hợp lệ: PASS ✅
+CN06: Xóa avt và upload ảnh mới: PASS ✅
+CN07: Kiểm tra Hủy chỉnh sửa hồ sơ: FAIL ❌
+CN08: Không cập nhật trường nào: PASS ✅
+CN09: Xóa và để trống tất cả các trường thông tin: PASS ✅
+CN10: Họ tên vượt quá 100 ký tự: PASS ✅
+CN11: Địa chỉ vượt quá 500 ký tự: PASS ✅
+CN12: CMND/CCCD không hợp lệ (chứa ký tự đặc biệt/ không đủ 9 chữ số hoặc vượt quá 12 chữ số): PASS ✅
+CN13: Upload ảnh sai định dạng (khác JPG, JPEG, PNG): PASS ✅
+CN14: Upload ảnh quá dung lượng (>5MB): PASS ✅
+CN15: Xóa avatar nhưng không upload ảnh mới: PASS ✅
+CN16: Cập nhật Họ và tên khi để trống: PASS ✅
+CN17: Cập nhật Địa chỉ khi để trống: PASS ✅
+CN18: Cập nhật CCCD/CMND khi để trống: PASS ✅
+CN19: CMND/CCCD chứa chữ: PASS ✅
+CN20: CMND/CCCD < 9 chữ số: PASS ✅
+CN21: CMND/CCCD > 12 chữ số: PASS ✅
+CN22: CCCD hợp lệ có khoảng trắng: PASS ✅
+
+===== TỔNG KẾT =====
+Tổng test case: 22
+✅ Passed: 21
+❌ Failed: 1
+Tỷ lệ thành công: 95.5%

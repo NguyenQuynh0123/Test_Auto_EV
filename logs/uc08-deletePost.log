@@ -13,7 +13,9 @@
 ✅ Tìm thấy bài "Đã duyệt"
 ✅ Đã click nút "Xóa" cho bài đăng Đã duyệt
 ✅ Đã confirm xóa
-❌ Không tìm thấy thông báo thành công
+Expected: "Bài đăng đã được xóa"
+Actual:   "Bài đăng đã được xóa"
+✅ Thông báo đúng
 
 ----- XB02: Hủy thao tác xóa bài đăng -----
 ✅ Đã click menu profile
@@ -31,9 +33,8 @@
 
 📄 Trang 1:
 ✅ Tìm thấy bài "Nháp"
-✅ Đã click nút "Xóa" cho bài đăng Nháp
-✅ Đã confirm xóa
-✅ Hiển thị thông báo: Bài đăng đã được xóa
+❌ Lỗi: element click intercepted: Element <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3 flex-1 min-w-[80px]">...</button> is not clickable at point (434, 18). Other element would receive the click: <div class="flex items-center gap-8">...</div>
+  (Session info: chrome=146.0.7680.80)
 
 ----- XB04: Xóa bài đăng ở trạng thái Chờ duyệt -----
 ✅ Đã click menu profile
@@ -43,7 +44,9 @@
 ✅ Tìm thấy bài "Chờ duyệt"
 ✅ Đã click nút "Xóa" cho bài đăng Chờ duyệt
 ✅ Đã confirm xóa
-✅ Hiển thị thông báo: Bài đăng đã được xóa
+Expected: "Bài đăng đã được xóa"
+Actual:   "Bài đăng đã được xóa"
+✅ Thông báo đúng
 
 ----- XB05: Xóa bài đăng ở trạng thái Bị từ chối -----
 ✅ Đã click menu profile
@@ -51,9 +54,8 @@
 
 📄 Trang 1:
 ✅ Tìm thấy bài "Từ chối"
-✅ Đã click nút "Xóa" cho bài đăng Từ chối
-✅ Đã confirm xóa
-❌ Không tìm thấy thông báo thành công
+❌ Lỗi: element click intercepted: Element <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-9 rounded-md px-3 flex-1 min-w-[80px]">...</button> is not clickable at point (1362, 18). Other element would receive the click: <div class="flex items-center gap-4">...</div>
+  (Session info: chrome=146.0.7680.80)
 
 ===== TỔNG KẾT =====
 Tổng test case: 5

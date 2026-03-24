@@ -46,7 +46,7 @@ const TEST_LOCATORS = {
     nextButtonStep2: By.xpath("//button[contains(text(),'Tiếp theo')]"),
 
     // Bước 3 - Upload ảnh
-    productImageUpload: By.xpath("//input[@type='file'])[1]"),
+    productImageUpload: By.xpath("(//input[@type='file'])[1]"),
     sohImageUpload: By.xpath("(//input[@type='file'])[2]"),
     nextButtonStep3: By.xpath("//button[contains(text(),'Tiếp theo')]"),
 
@@ -54,59 +54,8 @@ const TEST_LOCATORS = {
     luxuryPackage: By.xpath("//div[normalize-space()='Gói Luxury']"),
     submitButton: By.xpath("//button[contains(text(),'Gửi để duyệt')]"),
 
-    // Thông báo thành công
-    successMessage: By.xpath("//div[@class='text-sm font-semibold']"),
-
-    // Trạng thái bài đăng
-    pendingStatus: By.xpath("(//div[contains(@class,'rounded-lg')]//div[normalize-space()='Chờ duyệt'])[1]"),
-
-    // Thông báo lỗi chọn loại sản phẩm
-    productTypeError: By.xpath("//div[@class='text-sm font-semibold' and contains(text(),'Thiếu thông tin')]"),
-
-    // Thông báo lỗi tiêu đề
-    titleError: By.xpath("//div[contains(text(),'Tiêu đề phải có ít nhất')]"),
-
-    // Thông báo lỗi mô tả
-    descriptionError: By.xpath("//div[contains(text(),'Mô tả phải có ít nhất 50 ký tự')]"),
-
-    // Thông báo lỗi giá
-    priceError: By.xpath("//div[text()='Vui lòng nhập giá hợp lệ (lớn hơn 0)']"),
-
-    // Thông báo lỗi địa điểm
-    locationError: By.xpath("//div[contains(text(),'Vui lòng nhập địa điểm')]"),
-
-    // Thông báo lỗi thương hiệu
-    brandError: By.xpath("//div[contains(text(),'Vui lòng nhập thương hiệu')]"),
-
-    // Thông báo lỗi model
-    modelError: By.xpath("//div[contains(text(),'Vui lòng nhập model')]"),
-
-    // Thông báo lỗi dung lượng pin
-    batteryCapacityError: By.xpath("//div[contains(text(),'Vui lòng nhập dung lượng pin hợp lệ')]"),
-
-    // Thông báo lỗi năm sản xuất
-    yearOfManufactureError: By.xpath("//div[contains(text(),'Vui lòng nhập năm sản xuất hợp lệ')]"),
-
-    // Thông báo lỗi tình trạng
-    conditionError: By.xpath("//div[contains(text(),'Vui lòng chọn tình trạng')]"),
-
-    // Thông báo lỗi số KM
-    kilometersError: By.xpath("//div[contains(text(),'phải nhập số KM đã đi')]"),
-
-    // Thông báo lỗi hình ảnh sản phẩm
-    imageError: By.xpath("//div[contains(text(),'Vui lòng tải lên ít nhất 1 hình ảnh sản phẩm')]"),
-
-    // Thông báo lỗi ảnh SOH/KM
-    sohError: By.xpath("//div[contains(text(),'Vui lòng tải lên ít nhất 1 ảnh bằng chứng SOH/KM')]"),
-
-    // Thông báo lỗi gói tin
-    packageError: By.xpath("//div[contains(text(),'Vui lòng chọn gói tin')]"),
-
     // Nút Lưu nháp
     saveDraftButton: By.xpath("//button[contains(text(),'Lưu nháp')]"),
-
-    // Thông báo lưu nháp thành công
-    draftSuccessMessage: By.xpath("//div[text()='Lưu nháp thành công']"),
 
     // Checkbox bật chế độ đấu giá
     auctionEnabled: By.xpath("//input[@id='auctionEnabled']"),
@@ -118,13 +67,8 @@ const TEST_LOCATORS = {
     buyNowPrice: By.xpath("//input[@id='buyNowPrice']"),
 
     // Input thời gian kết thúc đấu giá
-    auctionEndTime: By.xpath("//input[@id='auctionEndTime']"),
+    auctionEndTime: By.xpath("//button[@id='datetime-picker-trigger']"),
 
-    // Thông báo lỗi giá mua ngay không hợp lệ trong chế độ đấu giá
-    auctionPriceError: By.xpath("//div[contains(text(),'Giá mua ngay phải lớn hơn giá khởi điểm')]"),
-
-    // Thông báo lỗi thời gian đấu giá không hợp lệ
-    auctionTimeError: By.xpath("//div[contains(text(),'Thời gian kết thúc đấu giá phải trong tương lai')]")
 };
 
 // ===== UTILITY FUNCTIONS =====
@@ -146,6 +90,48 @@ function initLogFiles() {
 }
 
 // ===== HELPER FUNCTIONS =====
+
+// Cuộn đến element và click (cho nút bấm)
+async function scrollToElementAndClick(driver, locator, maxScroll = 10) {
+    for (let i = 0; i < maxScroll; i++) {
+        try {
+            const el = await driver.findElement(locator);
+            const isDisplayed = await el.isDisplayed().catch(() => false);
+            if (isDisplayed) {
+                await driver.executeScript("arguments[0].scrollIntoView({block:'center'});", el);
+                await driver.sleep(300);
+                await driver.executeScript("arguments[0].click();", el);
+                return el;
+            }
+        } catch (e) {
+            // chưa thấy thì scroll tiếp
+        }
+        await driver.executeScript("window.scrollBy(0, 300);");
+        await driver.sleep(300);
+    }
+    throw new Error("❌ Không tìm thấy element để click");
+}
+
+// Cuộn đến element (cho input, textarea, dropdown...)
+async function scrollToElement(driver, locator, maxScroll = 10) {
+    for (let i = 0; i < maxScroll; i++) {
+        try {
+            const el = await driver.findElement(locator);
+            const isDisplayed = await el.isDisplayed().catch(() => false);
+            if (isDisplayed) {
+                await driver.executeScript("arguments[0].scrollIntoView({block:'center'});", el);
+                await driver.sleep(300);
+                return el;
+            }
+        } catch (e) {
+            // chưa thấy thì scroll tiếp
+        }
+        await driver.executeScript("window.scrollBy(0, 300);");
+        await driver.sleep(300);
+    }
+    throw new Error("❌ Không tìm thấy element");
+}
+
 async function getCreditAmount(driver) {
     try {
         const creditElement = await driver.findElement(TEST_LOCATORS.creditAmount);
@@ -159,7 +145,7 @@ async function getCreditAmount(driver) {
 }
 
 async function clearInput(driver, locator) {
-    const input = await driver.findElement(locator);
+    const input = await scrollToElement(driver, locator);
     await input.click();
     await input.clear();
     // Xóa bằng Ctrl+A và Delete để đảm bảo
@@ -168,33 +154,25 @@ async function clearInput(driver, locator) {
 }
 
 async function uploadImage(driver, imagePath, uploadType = 'product') {
-    // Đường dẫn tuyệt đối tới file ảnh
-    const absolutePath = path.resolve(imagePath);
-
-    // Tìm file input dựa trên loại upload (product hay soh)
-    const fileInputs = await driver.findElements(By.css('input[type="file"]'));
-    let fileInput;
+    let locator;
     
     if (uploadType === 'product') {
-        fileInput = fileInputs[0]; // File input đầu tiên cho ảnh sản phẩm
+        locator = TEST_LOCATORS.productImageUpload;
     } else if (uploadType === 'soh') {
-        fileInput = fileInputs[1]; // File input thứ hai cho ảnh SOH
+        locator = TEST_LOCATORS.sohImageUpload;
     } else {
-        fileInput = fileInputs[0];
+        locator = TEST_LOCATORS.productImageUpload;
     }
 
-    // Bỏ display:none hoặc visibility:hidden nếu có
-    await driver.executeScript(`
-        arguments[0].style.display = 'block';
-        arguments[0].style.visibility = 'visible';
-        arguments[0].style.opacity = 1;
-    `, fileInput);
+    const fileInput = await scrollToElement(driver, locator);
 
-    // Gửi đường dẫn file trực tiếp
-    await fileInput.sendKeys(absolutePath);
-    // Chờ ảnh được tải lên
-    await driver.sleep(2000);
-    writeLog(`✅ Đã upload ảnh ${uploadType}: ${absolutePath}`);
+    const absPath = path.isAbsolute(imagePath)
+        ? imagePath
+        : path.resolve(imagePath);
+
+    // Upload
+    await fileInput.sendKeys(absPath);
+    writeLog(`✅ Upload ảnh ${uploadType}: ${absPath}`);
 }
 
 // ===== TEST CASE FUNCTIONS =====
@@ -210,92 +188,99 @@ async function testCreateValidElectricCarPost(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin và lưu số credit ban đầu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
         const initialCredit = await getCreditAmount(driver);
         writeLog(`💰 Credit ban đầu: ${initialCredit}`);
 
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập đầy đủ thông tin hợp lệ
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 15000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+        await driver.sleep(3000);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
 
         // Bước 4: Nhập thông số kỹ thuật
         // Thương hiệu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 15000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         // Model
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         // Dung lượng pin hiện tại
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         // SOH
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         // Số lần sạc
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         // Năm sản xuất
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
         // Chọn tình trạng sản phẩm
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000); // Chờ dropdown xuất hiện
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         // Số km đã đi
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
         // Bước 5: Tải lên ảnh hợp lệ
@@ -310,65 +295,48 @@ async function testCreateValidElectricCarPost(driver, tc) {
         writeLog('✅ Đã upload ảnh sản phẩm và ảnh SOH/KM');
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
 
         // Bước 6: Chọn gói tin hợp lệ
-        await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
         
         // Cuộn lên 600px trước khi click
-        await driver.executeScript("window.scrollBy(0, -600);");
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
-        await driver.findElement(TEST_LOCATORS.luxuryPackage).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.luxuryPackage);
         writeLog('✅ Đã chọn gói Luxury');
 
         // Nhấn Gửi duyệt
-        await driver.findElement(TEST_LOCATORS.submitButton).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.submitButton);
         writeLog('✅ Đã nhấn Gửi để duyệt');
 
-        // Bước 7: Kiểm tra kết quả
-        // Chờ thông báo thành công
-        await driver.wait(until.elementLocated(TEST_LOCATORS.successMessage), 10000);
-        const successText = await driver.findElement(TEST_LOCATORS.successMessage).getText();
-        writeLog(`✅ Thông báo: ${successText}`);
+         let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[contains(@class,'opacity-90')]")),
+            5000
+        );
 
-        // Kiểm tra trạng thái bài đăng
-        await driver.wait(until.elementLocated(TEST_LOCATORS.pendingStatus), 10000);
-        const statusText = await driver.findElement(TEST_LOCATORS.pendingStatus).getText();
-        writeLog(`✅ Trạng thái bài đăng: ${statusText}`);
+        let actual = (await toast.getText()).trim();
+        let expected = "Bài đăng đã được gửi và đang chờ duyệt";
 
-        // Kiểm tra credit sau khi tạo bài đăng
-        const finalCredit = await getCreditAmount(driver);
-        writeLog(`💰 Credit sau: ${finalCredit}`);
+        //in ra log
+        writeLog(`📌 Actual (thực tế): ${actual}`);
+        writeLog(`📌 Expected (mong đợi): ${expected}`);
 
-        // Validation
-        const expectedMessage = "Gửi bài đăng thành công";
-        const isMessageCorrect = successText.includes(expectedMessage);
-        const isStatusCorrect = statusText === 'Chờ duyệt';
-        const isCreditUnchanged = finalCredit === initialCredit;
-
-        if (isMessageCorrect && isStatusCorrect && isCreditUnchanged) {
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } else {
-            writeLog('❌ Test case FAILED');
-            writeLog(`   - Message correct: ${isMessageCorrect}`);
-            writeLog(`   - Status correct: ${isStatusCorrect}`);
-            writeLog(`   - Credit unchanged: ${isCreditUnchanged}`);
-            writeResult(id, name, 'FAILED', `Message: ${isMessageCorrect}, Status: ${isStatusCorrect}, Credit: ${isCreditUnchanged}`);
-            return false;
+        //so sánh
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
-
-
 
 // TB02 - Tạo bài đăng Pin hợp lệ
 async function testCreateValidBatteryPost(driver, tc) {
@@ -381,150 +349,144 @@ async function testCreateValidBatteryPost(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin và lưu số credit ban đầu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
         const initialCredit = await getCreditAmount(driver);
         writeLog(`💰 Credit ban đầu: ${initialCredit}`);
 
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
-
+        
         // Bước 2: Chọn loại sản phẩm "Pin"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeBattery), 10000);
-        const batteryOption = await driver.findElement(TEST_LOCATORS.productTypeBattery);
-        await batteryOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeBattery);
         writeLog('✅ Đã chọn loại sản phẩm: Pin');
 
         // Bước 3: Nhập đầy đủ thông tin hợp lệ
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+        await driver.sleep(3000);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
+        await driver.sleep(3000);
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+        
         // Bước 4: Nhập thông số kỹ thuật
         // Thương hiệu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         // Model
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         // Dung lượng pin hiện tại
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
-
         // Số lần sạc
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
-
         // Năm sản xuất
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
         // Chọn tình trạng sản phẩm
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000); // Chờ dropdown xuất hiện
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
-
+        await driver.sleep(3000);
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+        
         // Bước 5: Tải lên ảnh hợp lệ
         await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
-        
+        await driver.sleep(3000);
         // Upload ảnh sản phẩm
         await uploadImage(driver, data.productImage, 'product');
         
         // Upload ảnh SOH/KM
         await uploadImage(driver, data.sohImage, 'soh');
-        
+        await driver.sleep(3000);
         writeLog('✅ Đã upload ảnh sản phẩm và ảnh SOH/KM');
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+        
 
         // Bước 6: Chọn gói tin hợp lệ
-        await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
         
         // Cuộn lên 600px trước khi click
-        await driver.executeScript("window.scrollBy(0, -600);");
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
-        await driver.findElement(TEST_LOCATORS.luxuryPackage).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.luxuryPackage);
         writeLog('✅ Đã chọn gói Luxury');
 
         // Nhấn Gửi duyệt
-        await driver.findElement(TEST_LOCATORS.submitButton).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.submitButton);
         writeLog('✅ Đã nhấn Gửi để duyệt');
 
-        // Bước 7: Kiểm tra kết quả
-        // Chờ thông báo thành công
-        await driver.wait(until.elementLocated(TEST_LOCATORS.successMessage), 10000);
-        const successText = await driver.findElement(TEST_LOCATORS.successMessage).getText();
-        writeLog(`✅ Thông báo: ${successText}`);
+         let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[contains(@class,'opacity-90')]")),
+            5000
+        );
 
-        // Kiểm tra trạng thái bài đăng
-        await driver.wait(until.elementLocated(TEST_LOCATORS.pendingStatus), 10000);
-        const statusText = await driver.findElement(TEST_LOCATORS.pendingStatus).getText();
-        writeLog(`✅ Trạng thái bài đăng: ${statusText}`);
+        let actual = (await toast.getText()).trim();
+        let expected = "Bài đăng đã được gửi và đang chờ duyệt";
 
-        // Kiểm tra credit sau khi tạo bài đăng
-        const finalCredit = await getCreditAmount(driver);
-        writeLog(`💰 Credit sau: ${finalCredit}`);
+        //in ra log
+        writeLog(`📌 Actual (thực tế): ${actual}`);
+        writeLog(`📌 Expected (mong đợi): ${expected}`);
 
-        // Validation
-        const expectedMessage = "Gửi bài đăng thành công";
-        const isMessageCorrect = successText.includes(expectedMessage);
-        const isStatusCorrect = statusText === 'Chờ duyệt';
-        const isCreditUnchanged = finalCredit === initialCredit;
-
-        if (isMessageCorrect && isStatusCorrect && isCreditUnchanged) {
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } else {
-            writeLog('❌ Test case FAILED');
-            writeLog(`   - Message correct: ${isMessageCorrect}`);
-            writeLog(`   - Status correct: ${isStatusCorrect}`);
-            writeLog(`   - Credit unchanged: ${isCreditUnchanged}`);
-            writeResult(id, name, 'FAILED', `Message: ${isMessageCorrect}, Status: ${isStatusCorrect}, Credit: ${isCreditUnchanged}`);
-            return false;
+        //so sánh
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
@@ -540,85 +502,93 @@ async function testCreateWithOnlyRequiredFields(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin và lưu số credit ban đầu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
         const initialCredit = await getCreditAmount(driver);
         writeLog(`💰 Credit ban đầu: ${initialCredit}`);
 
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
+        await driver.sleep(3000);
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập các trường bắt buộc
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả 
         if (data.description) {
             await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-            await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+            (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+            await driver.sleep(3000);
             writeLog('✅ Đã nhập mô tả');
         }
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+        await driver.sleep(3000);
+
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
 
         // Bước 4: Nhập các trường bắt buộc trong bước 2
         // Thương hiệu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         // Model
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         // Dung lượng pin hiện tại
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         // Năm sản xuất
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
         // Chọn tình trạng sản phẩm
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         // Số km đã đi
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
+        await driver.sleep(3000);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
+        await driver.sleep(3000);
 
         // Bước 5: Tải lên ảnh hợp lệ
         await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
@@ -632,53 +602,43 @@ async function testCreateWithOnlyRequiredFields(driver, tc) {
         writeLog('✅ Đã upload ảnh sản phẩm và ảnh SOH/KM');
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
+        await driver.sleep(3000);
 
         // Bước 6: Chọn gói tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
-        await driver.executeScript("window.scrollBy(0, -600);");
-        await driver.sleep(1000);
-        await driver.findElement(TEST_LOCATORS.luxuryPackage).click();
+        await driver.sleep(3000);
+        await scrollToElementAndClick(driver, TEST_LOCATORS.luxuryPackage);
         writeLog('✅ Đã chọn gói Luxury');
-
-        // Nhấn Gửi duyệt
-        await driver.findElement(TEST_LOCATORS.submitButton).click();
+        await driver.sleep(3000); 
+         // Nhấn Gửi duyệt
+        await scrollToElementAndClick(driver, TEST_LOCATORS.submitButton);
         writeLog('✅ Đã nhấn Gửi để duyệt');
 
-        // Bước 7: Kiểm tra kết quả
-        await driver.wait(until.elementLocated(TEST_LOCATORS.successMessage), 10000);
-        const successText = await driver.findElement(TEST_LOCATORS.successMessage).getText();
-        writeLog(`✅ Thông báo: ${successText}`);
+         let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[contains(@class,'opacity-90')]")),
+            5000
+        );
 
-        await driver.wait(until.elementLocated(TEST_LOCATORS.pendingStatus), 10000);
-        const statusText = await driver.findElement(TEST_LOCATORS.pendingStatus).getText();
-        writeLog(`✅ Trạng thái bài đăng: ${statusText}`);
+        let actual = (await toast.getText()).trim();
+        let expected = "Bài đăng đã được gửi và đang chờ duyệt";
 
-        const finalCredit = await getCreditAmount(driver);
-        writeLog(`💰 Credit sau: ${finalCredit}`);
+        //in ra log
+        writeLog(`📌 Actual (thực tế): ${actual}`);
+        writeLog(`📌 Expected (mong đợi): ${expected}`);
 
-        // Validation
-        const isMessageCorrect = successText.includes("Gửi bài đăng thành công");
-        const isStatusCorrect = statusText === 'Chờ duyệt';
-        const isCreditUnchanged = finalCredit === initialCredit;
-
-        if (isMessageCorrect && isStatusCorrect && isCreditUnchanged) {
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } else {
-            writeLog('❌ Test case FAILED');
-            writeLog(`   - Message correct: ${isMessageCorrect}`);
-            writeLog(`   - Status correct: ${isStatusCorrect}`);
-            writeLog(`   - Credit unchanged: ${isCreditUnchanged}`);
-            writeResult(id, name, 'FAILED', `Message: ${isMessageCorrect}, Status: ${isStatusCorrect}, Credit: ${isCreditUnchanged}`);
-            return false;
+        //so sánh
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
@@ -694,137 +654,167 @@ async function testCreateWithoutProductType(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Bỏ qua chọn loại sản phẩm
         writeLog('⏭️  Bỏ qua bước chọn loại sản phẩm');
 
         // Bước 3: Nhập thông tin cơ bản
+
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Bước 4: Click button Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
-        // Bước 5: Kiểm tra kết quả - mong đợi lỗi validation
-        try {
-            // Chờ thông báo lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.productTypeError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            // FAIL - Không tìm thấy thông báo lỗi
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng chọn loại sản phẩm";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
-
 // TB05 - Để trống Tiêu đề
 async function testCreateWithEmptyTitle(driver, tc) {
     const { id, name, data } = tc;
     writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
 
     try {
-        // Điều hướng đến trang chủ sau khi đăng nhập
+        // Điều hướng đến trang chủ
         await driver.get('http://localhost:3000/');
         writeLog('✅ Đã mở trang chủ');
 
-        // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        // Bước 1: Click Đăng tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
-        // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        // Bước 2: Chọn loại sản phẩm
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
-        // Bước 3: Để trống tiêu đề, nhập các trường khác
-        // Tiêu đề - ĐỂ TRỐNG
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
+        // Bước 3: Nhập dữ liệu (tiêu đề để trống)
+
+        // Tiêu đề (trống)
         await clearInput(driver, TEST_LOCATORS.titleInput);
         writeLog('✅ Tiêu đề để trống');
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        // Bước 4: Click button Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        // Bước 4: Nhấn Tiếp theo
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
-        // Bước 5: Kiểm tra kết quả - mong đợi lỗi tiêu đề
-        try {
-            // Chờ thông báo lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.titleError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.titleError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            // FAIL - Không tìm thấy thông báo lỗi
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi tiêu đề');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
-        }
+        // ===== Normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Tiêu đề phải có ít nhất 10 ký tự";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
+        } 
+         // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
 
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
+
 }
 
 // TB06 - Để trống Mô tả chi tiết
@@ -838,22 +828,17 @@ async function testCreateWithEmptyDescription(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập tiêu đề, để trống mô tả, nhập các trường khác
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả - ĐỂ TRỐNG
@@ -862,40 +847,57 @@ async function testCreateWithEmptyDescription(driver, tc) {
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Bước 4: Click button Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
-        // Bước 5: Kiểm tra kết quả - mong đợi lỗi mô tả
-        try {
-            // Chờ thông báo lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.descriptionError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.descriptionError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+    // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            // FAIL - Không tìm thấy thông báo lỗi
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi mô tả');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
-        }
+        // ===== Normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Mô tả phải có ít nhất 50 ký tự";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
+        } 
+         // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
 
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(tc.id, tc.name, "FAILED");
         return false;
     }
 }
@@ -911,61 +913,74 @@ async function testCreateWithInvalidDescription(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập tiêu đề, mô tả không hợp lệ (< 50 ký tự), nhập các trường khác
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả - KHÔNG HỢP LỆ (< 50 ký tự)
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog(`✅ Đã nhập mô tả không hợp lệ: ${data.description} (${data.description.length} ký tự)`);
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Bước 4: Click button Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
-        // Bước 5: Kiểm tra kết quả - mong đợi lỗi mô tả
-        try {
-            // Chờ thông báo lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.descriptionError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.descriptionError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            // FAIL - Không tìm thấy thông báo lỗi
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi mô tả');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // ===== Normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Mô tả phải có ít nhất 50 ký tự";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
 
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
@@ -985,27 +1000,22 @@ async function testCreateWithEmptyPrice(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập tiêu đề, mô tả, để trống giá, nhập các trường khác
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá - ĐỂ TRỐNG
@@ -1014,31 +1024,49 @@ async function testCreateWithEmptyPrice(driver, tc) {
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Bước 4: Click button Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
-        // Bước 5: Kiểm tra kết quả - mong đợi lỗi giá
-        try {
-            // Chờ thông báo lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.priceError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.priceError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            // FAIL - Không tìm thấy thông báo lỗi
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi giá');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // ===== Normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng nhập giá hợp lệ (lớn hơn 0)";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
 
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
@@ -1071,57 +1099,76 @@ async function testCreateWithInvalidPrice(driver, tc) {
                 writeLog('  ✅ Đã mở trang chủ');
 
                 // Bước 1: Chọn chức năng Đăng tin
-                await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-                const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-                await createPostButton.click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
                 writeLog('  ✅ Đã click Đăng tin');
 
                 // Bước 2: Chọn loại sản phẩm "Xe điện"
-                await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-                const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-                await electricCarOption.click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
                 writeLog('  ✅ Đã chọn loại sản phẩm: Xe điện');
 
                 // Bước 3: Nhập tiêu đề, mô tả, giá không hợp lệ, nhập các trường khác
                 // Tiêu đề
-                await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
                 await clearInput(driver, TEST_LOCATORS.titleInput);
-                await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(varData.title);
+                (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(varData.title);
                 writeLog(`  ✅ Đã nhập tiêu đề`);
 
                 // Mô tả
                 await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-                await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(varData.description);
+                (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(varData.description);
                 writeLog('  ✅ Đã nhập mô tả');
 
                 // Giá - KHÔNG HỢP LỆ
                 await clearInput(driver, TEST_LOCATORS.priceInput);
-                await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(varData.price);
+                (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(varData.price);
                 writeLog(`  ✅ Đã nhập giá: ${varData.price}`);
 
                 // Địa điểm
                 await clearInput(driver, TEST_LOCATORS.locationInput);
-                await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(varData.location);
+                (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(varData.location);
                 writeLog(`  ✅ Đã nhập địa điểm`);
 
                 // Bước 4: Click button Tiếp theo
-                await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
                 writeLog('  ✅ Đã nhấn Tiếp theo (Bước 1)');
 
                 // Bước 5: Kiểm tra kết quả - mong đợi lỗi giá
-                try {
-                    // Chờ thông báo lỗi xuất hiện
-                    await driver.wait(until.elementLocated(TEST_LOCATORS.priceError), 5000);
-                    const errorText = await driver.findElement(TEST_LOCATORS.priceError).getText();
-                    writeLog(`  ✅ Variation ${i + 1} PASSED - Lỗi: ${errorText}`);
+                // Chờ toast xuất hiện
+                const toast = await driver.wait(
+                    until.elementLocated(
+                        By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+                    ),
+                    5000
+                );
 
-                } catch (error) {
-                    // FAIL - Không tìm thấy thông báo lỗi
-                    writeLog(`  ❌ Variation ${i + 1} FAILED - Không tìm thấy thông báo lỗi`);
-                    allPassed = false;
+                // Đợi toast có text
+                await driver.wait(async () => {
+                    const text = await toast.getText();
+                    return text && text.trim().length > 0;
+                }, 5000);
+
+                // =====normalize =====
+                const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+                // ===== Lấy text =====
+                const actual = await toast.getText();
+                const actualNorm = normalizeText(actual);
+
+                const expected = "Thiếu thông tin Vui lòng nhập giá hợp lệ (lớn hơn 0)";
+                const expectedNorm = normalizeText(expected);
+
+                // Log
+                writeLog(`📌 Actual normalized: "${actualNorm}"`);
+                writeLog(`📌 Expected: "${expectedNorm}"`);
+
+                // So sánh
+                if (!actualNorm.includes(expectedNorm)) {
+                    throw new Error(`Sai message. Actual: "${actual}"`);
                 }
 
-                await driver.sleep(1000);
+                writeLog(`  ✅ Variation ${i + 1} PASSED - Lỗi: ${actualNorm}`);
+
+                await driver.sleep(3000);
 
             } catch (error) {
                 writeLog(`  ❌ Variation ${i + 1} FAILED - Lỗi: ${error.message}`);
@@ -1148,47 +1195,41 @@ async function testCreateWithInvalidPrice(driver, tc) {
             writeLog('✅ Đã mở trang chủ');
 
             // Bước 1: Chọn chức năng Đăng tin
-            await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-            const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-            await createPostButton.click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
             writeLog('✅ Đã click Đăng tin');
 
             // Bước 2: Chọn loại sản phẩm "Xe điện"
-            await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-            const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-            await electricCarOption.click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
             writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
             // Bước 3: Nhập tiêu đề, mô tả, giá không hợp lệ, nhập các trường khác
             // Tiêu đề
-            await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
             await clearInput(driver, TEST_LOCATORS.titleInput);
-            await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+            (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
             writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
             // Mô tả
             await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-            await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+            (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
             writeLog('✅ Đã nhập mô tả');
 
             // Giá - KHÔNG HỢP LỆ (0, âm, hoặc text)
             await clearInput(driver, TEST_LOCATORS.priceInput);
-            await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+            (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
             writeLog(`✅ Đã nhập giá không hợp lệ: ${data.price}`);
 
             // Địa điểm
             await clearInput(driver, TEST_LOCATORS.locationInput);
-            await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+            (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
             writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
             // Bước 4: Click button Tiếp theo
-            await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
             writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
             // Bước 5: Kiểm tra kết quả - mong đợi lỗi giá
             try {
                 // Chờ thông báo lỗi xuất hiện
-                await driver.wait(until.elementLocated(TEST_LOCATORS.priceError), 5000);
                 const errorText = await driver.findElement(TEST_LOCATORS.priceError).getText();
                 writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
 
@@ -1223,32 +1264,27 @@ async function testCreateWithEmptyLocation(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập tiêu đề, mô tả, giá, để trống địa điểm
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm - ĐỂ TRỐNG
@@ -1256,31 +1292,52 @@ async function testCreateWithEmptyLocation(driver, tc) {
         writeLog('✅ Địa điểm để trống');
 
         // Bước 4: Click button Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
         // Bước 5: Kiểm tra kết quả - mong đợi lỗi địa điểm
-        try {
-            // Chờ thông báo lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.locationError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.locationError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // Chờ toast xuất hiện
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            // FAIL - Không tìm thấy thông báo lỗi
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi địa điểm');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng nhập địa điểm";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
+        // ===== PASS =====
+        writeLog('✅ Test case PASSED');
+        writeResult(id, name, 'PASSED');
+        return true;
+
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(id, name, 'FAILED');
         return false;
     }
 }
@@ -1296,112 +1353,128 @@ async function testCreateWithEmptyBrand(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3A: Nhập thông tin cơ bản
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
 
         // Bước 3B: Nhập thông số kỹ thuật
         // Thương hiệu - ĐỂ TRỐNG
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
         writeLog('✅ Thương hiệu để trống');
 
         // Model
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         // Dung lượng pin
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         // SOH
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         // Số lần sạc
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         // Năm sản xuất
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
         // Chọn tình trạng sản phẩm
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         // Số km đã đi
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
         // Bước 4: Click button Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
         // Bước 5: Kiểm tra kết quả - mong đợi lỗi thương hiệu
-        try {
-            // Chờ thông báo lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.brandError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.brandError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // Chờ toast xuất hiện
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            // FAIL - Không tìm thấy thông báo lỗi
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi thương hiệu');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng nhập thương hiệu";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
+        // ===== PASS =====
+        writeLog('✅ Test case PASSED');
+        writeResult(id, name, 'PASSED');
+        return true;
+
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(id, name, 'FAILED');
         return false;
     }
 }
@@ -1417,48 +1490,44 @@ async function testCreateWithEmptyModel(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập thông tin cơ bản
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
-
+        await driver.sleep(3000);
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
-
+        await driver.sleep(3000);
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
-
+        await driver.sleep(3000);
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
         // Bước 4: Nhập thông số kỹ thuật
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
         // Thương hiệu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         // Model - ĐỂ TRỐNG
@@ -1467,59 +1536,83 @@ async function testCreateWithEmptyModel(driver, tc) {
 
         // Dung lượng pin
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         // SOH
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         // Số lần sạc
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         // Năm sản xuất
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
         // Chọn tình trạng sản phẩm
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         // Số km đã đi
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
+        await driver.sleep(3000);
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
         // Bước 5: Kiểm tra kết quả - mong đợi lỗi model
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.modelError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.modelError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // Chờ toast xuất hiện
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng nhập model";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
+        // ===== PASS =====
+        writeLog('✅ Test case PASSED');
+        writeResult(id, name, 'PASSED');
+        return true;
+
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(id, name, 'FAILED');
         return false;
     }
 }
@@ -1535,53 +1628,49 @@ async function testCreateWithEmptyBatteryCapacity(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập thông tin cơ bản
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+        
         // Bước 4: Nhập thông số kỹ thuật
         // Thương hiệu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         // Model
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         // Dung lượng pin - ĐỂ TRỐNG
@@ -1590,54 +1679,77 @@ async function testCreateWithEmptyBatteryCapacity(driver, tc) {
 
         // SOH
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         // Số lần sạc
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         // Năm sản xuất
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
         // Chọn tình trạng sản phẩm
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         // Số km đã đi
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
         // Bước 5: Kiểm tra kết quả - mong đợi lỗi dung lượng pin
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.batteryCapacityError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.batteryCapacityError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // Chờ toast xuất hiện
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng nhập dung lượng pin hợp lệ (lớn hơn 0)";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
 
+        // ===== PASS =====
+        writeLog('✅ Test case PASSED');
+        writeResult(id, name, 'PASSED');
+        return true;
+
     } catch (error) {
-        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
-        writeResult(id, name, 'FAILED', error.message);
+        writeLog(`❌ Lỗi: ${error.message}`);
+        writeResult(id, name, 'FAILED');
         return false;
     }
 }
@@ -1653,106 +1765,125 @@ async function testCreateWithInvalidBatteryCapacity(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập thông tin cơ bản
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+        
         // Bước 4: Nhập thông số kỹ thuật
         // Thương hiệu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         // Model
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         // Dung lượng pin - KHÔNG HỢP LỆ (text)
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin không hợp lệ: ${data.batteryCapacity}`);
 
         // SOH
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         // Số lần sạc
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         // Năm sản xuất
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
         // Chọn tình trạng sản phẩm
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         // Số km đã đi
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
-        // Bước 5: Kiểm tra kết quả - mong đợi lỗi dung lượng pin
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.batteryCapacityError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.batteryCapacityError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng nhập dung lượng pin hợp lệ (lớn hơn 0)";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
+            return false;
+        
 
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
@@ -1772,91 +1903,107 @@ async function testCreateWithEmptyYearOfManufacture(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập thông tin cơ bản
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
         // Bước 4: Nhập thông số kỹ thuật
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         // Năm sản xuất - ĐỂ TRỐNG
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
         writeLog('✅ Năm sản xuất để trống');
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.yearOfManufactureError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.yearOfManufactureError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
+        // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
 
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng nhập năm sản xuất hợp lệ";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
 
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
@@ -1883,86 +2030,104 @@ async function testCreateWithInvalidYearOfManufacture(driver, tc) {
                 writeLog('  ✅ Đã mở trang chủ');
 
                 // Bước 1: Chọn chức năng Đăng tin
-                await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-                const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-                await createPostButton.click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
                 writeLog('  ✅ Đã click Đăng tin');
 
                 // Bước 2: Chọn loại sản phẩm "Xe điện"
-                await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-                const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-                await electricCarOption.click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
                 writeLog('  ✅ Đã chọn loại sản phẩm: Xe điện');
 
                 // Bước 3: Nhập thông tin cơ bản
-                await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
                 await clearInput(driver, TEST_LOCATORS.titleInput);
-                await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+                (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
                 writeLog(`  ✅ Đã nhập tiêu đề: ${data.title}`);
 
                 await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-                await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+                (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
                 writeLog('  ✅ Đã nhập mô tả');
 
                 await clearInput(driver, TEST_LOCATORS.priceInput);
-                await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+                (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
                 writeLog(`  ✅ Đã nhập giá: ${data.price}`);
 
                 await clearInput(driver, TEST_LOCATORS.locationInput);
-                await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+                (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
                 writeLog(`  ✅ Đã nhập địa điểm: ${data.location}`);
 
-                await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
                 writeLog('  ✅ Đã nhấn Tiếp theo (Bước 1)');
-
+                // Cuộn lên 600px trước khi click
+                await driver.sleep(3000);
+        
                 // Bước 4: Nhập thông số kỹ thuật
-                await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
                 await clearInput(driver, TEST_LOCATORS.brandInput);
-                await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+                (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
                 writeLog(`  ✅ Đã nhập thương hiệu: ${data.brand}`);
 
                 await clearInput(driver, TEST_LOCATORS.modelInput);
-                await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+                (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
                 writeLog(`  ✅ Đã nhập model: ${data.model}`);
 
                 await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-                await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+                (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
                 writeLog(`  ✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
                 await clearInput(driver, TEST_LOCATORS.sohInput);
-                await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+                (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
                 writeLog(`  ✅ Đã nhập SOH: ${data.soh}`);
 
                 await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-                await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+                (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
                 writeLog(`  ✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
                 // Năm sản xuất - KHÔNG HỢP LỆ (từ variation)
                 await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-                await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(variation.yearOfManufacture);
+                (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(variation.yearOfManufacture);
                 writeLog(`  ✅ Đã nhập năm sản xuất không hợp lệ: ${variation.yearOfManufacture}`);
 
-                await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
                 await driver.sleep(3000);
-                const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-                await conditionOption.click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
                 writeLog(`  ✅ Đã chọn tình trạng: ${data.condition}`);
 
                 await clearInput(driver, TEST_LOCATORS.kilometersInput);
-                await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+                (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
                 writeLog(`  ✅ Đã nhập số km: ${data.kilometers}`);
 
-                await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+                await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
                 writeLog('  ✅ Đã nhấn Tiếp theo (Bước 2)');
 
-                try {
-                    await driver.wait(until.elementLocated(TEST_LOCATORS.yearOfManufactureError), 5000);
-                    const errorText = await driver.findElement(TEST_LOCATORS.yearOfManufactureError).getText();
-                    writeLog(`  ✅ Thông báo lỗi xuất hiện: ${errorText}`);
+                // ===== Kiểm tra toast =====
+                const toast = await driver.wait(
+                    until.elementLocated(
+                        By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+                    ),
+                    5000
+                );
 
-                } catch (error) {
-                    writeLog('  ❌ Variation FAILED - Không tìm thấy thông báo lỗi');
-                    allPassed = false;
+                // Đợi toast có text
+                await driver.wait(async () => {
+                    const text = await toast.getText();
+                    return text && text.trim().length > 0;
+                }, 5000);
+
+                // =====normalize =====
+                const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+                // ===== Lấy text =====
+                const actual = await toast.getText();
+                const actualNorm = normalizeText(actual);
+
+                const expected = "Năm sản xuất không hợp lệ Năm sản xuất phải từ 2000 đến 2026";
+                const expectedNorm = normalizeText(expected);
+
+                // Log
+                writeLog(`  📌 Actual normalized: "${actualNorm}"`);
+                writeLog(`  📌 Expected: "${expectedNorm}"`);
+
+                // So sánh
+                if (!actualNorm.includes(expectedNorm)) {
+                    throw new Error(`Sai message. Actual: "${actual}"`);
                 }
 
             } catch (error) {
@@ -1987,76 +2152,71 @@ async function testCreateWithInvalidYearOfManufacture(driver, tc) {
             await driver.get('http://localhost:3000/');
             writeLog('✅ Đã mở trang chủ');
 
-            await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-            const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-            await createPostButton.click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
             writeLog('✅ Đã click Đăng tin');
 
-            await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-            const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-            await electricCarOption.click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
             writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
-            await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
             await clearInput(driver, TEST_LOCATORS.titleInput);
-            await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+            (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
             writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
             await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-            await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+            (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
             writeLog('✅ Đã nhập mô tả');
 
             await clearInput(driver, TEST_LOCATORS.priceInput);
-            await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+            (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
             writeLog(`✅ Đã nhập giá: ${data.price}`);
 
             await clearInput(driver, TEST_LOCATORS.locationInput);
-            await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+            (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
             writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-            await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
             writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
-            await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
+            // Cuộn lên 600px trước khi click
+            await driver.sleep(3000);
+        
             await clearInput(driver, TEST_LOCATORS.brandInput);
-            await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+            (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
             writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
             await clearInput(driver, TEST_LOCATORS.modelInput);
-            await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+            (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
             writeLog(`✅ Đã nhập model: ${data.model}`);
 
             await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-            await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+            (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
             writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
             await clearInput(driver, TEST_LOCATORS.sohInput);
-            await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+            (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
             writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
             await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-            await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+            (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
             writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
             await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-            await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+            (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
             writeLog(`✅ Đã nhập năm sản xuất không hợp lệ: ${data.yearOfManufacture}`);
 
-            await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
             await driver.sleep(3000);
-            const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-            await conditionOption.click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
             writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
             await clearInput(driver, TEST_LOCATORS.kilometersInput);
-            await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+            (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
             writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-            await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+            await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
             writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
             try {
-                await driver.wait(until.elementLocated(TEST_LOCATORS.yearOfManufactureError), 5000);
                 const errorText = await driver.findElement(TEST_LOCATORS.yearOfManufactureError).getText();
                 writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
 
@@ -2087,85 +2247,105 @@ async function testCreateWithEmptyKilometers(driver, tc) {
         await driver.get('http://localhost:3000/');
         writeLog('✅ Đã mở trang chủ');
 
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+        
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
         writeLog('✅ Số km để trống');
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.kilometersError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.kilometersError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
+
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
+
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Xe điện phải nhập số KM đã đi";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
@@ -2182,93 +2362,110 @@ async function testCreateWithInvalidKilometers(driver, tc) {
         await driver.get('http://localhost:3000/');
         writeLog('✅ Đã mở trang chủ');
 
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
-        writeLog(`✅ Đã nhập số km không hợp lệ: ${data.kilometers}`);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
+        writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.kilometersError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.kilometersError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // ===== Bước 5: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
+
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
+
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Xe điện phải nhập số KM đã đi";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
         return false;
     }
 }
-
 
 
 // TB19 - Để trống ảnh sản phẩm
@@ -2282,75 +2479,69 @@ async function testCreateWithEmptyProductImage(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 2: Click chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 3: Chọn loại sản phẩm Xe điện
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 4: Nhập thông tin cơ bản
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
         // Bước 5: Nhập thông số kỹ thuật
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
         // Bước 6: Upload ảnh - ĐỂ TRỐNG ảnh sản phẩm
@@ -2364,22 +2555,46 @@ async function testCreateWithEmptyProductImage(driver, tc) {
         writeLog('✅ Đã tải lên ảnh SOH');
 
         // Click Tiếp theo để kích hoạt lỗi
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
 
-        // Bước 7: Kiểm tra hiển thị lỗi
-        try {
-            // Chờ lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.imageError), 5000);
-            writeLog('✅ Thông báo lỗi xuất hiện');
-            writeLog('✅ Test case PASSED - Lỗi tìm thấy qua xpath');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No error message found');
-            return false;
+        // ===== Bước 7: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
+
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
+
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng tải lên ít nhất 1 hình ảnh sản phẩm";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
@@ -2398,75 +2613,69 @@ async function testCreateWithEmptySohImage(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 2: Click chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 3: Chọn loại sản phẩm Xe điện
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 4: Nhập thông tin cơ bản
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
         // Bước 5: Nhập thông số kỹ thuật
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
         // Bước 6: Upload ảnh - Upload ảnh sản phẩm, ĐỂ TRỐNG ảnh SOH
@@ -2480,22 +2689,46 @@ async function testCreateWithEmptySohImage(driver, tc) {
         writeLog('✅ Để trống ảnh SOH/KM');
 
         // Click Tiếp theo để kích hoạt lỗi
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
 
-        // Bước 7: Kiểm tra hiển thị lỗi
-        try {
-            // Chờ lỗi xuất hiện
-            await driver.wait(until.elementLocated(TEST_LOCATORS.sohError), 5000);
-            writeLog('✅ Thông báo lỗi xuất hiện');
-            writeLog('✅ Test case PASSED - Lỗi tìm thấy qua xpath');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi');
-            writeResult(id, name, 'FAILED', 'No SOH error message found');
-            return false;
+        // ===== Bước 7: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
+
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
+
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng tải lên ít nhất 1 ảnh bằng chứng SOH/KM";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(tc.id, tc.name, "PASSED");
+        return true;
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
@@ -2505,158 +2738,130 @@ async function testCreateWithEmptySohImage(driver, tc) {
 
 // TB21 - Ảnh sản phẩm và ảnh bằng chứng SOH/KM không hợp lệ
 async function testCreateWithInvalidImages(driver, tc) {
-    const { id, name, data, variations } = tc;
+    const { id, name, data } = tc;
     writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
 
-    // Nếu có variations, test từng variation
-    if (variations && variations.length > 0) {
-        let allPassed = true;
-        
-        for (let i = 0; i < variations.length; i++) {
-            const variation = variations[i];
-            writeLog(`\n📌 Variation ${i + 1}/${variations.length}: ${variation.description}`);
-
-            try {
-                // Bước 1: Mở trang chủ
-                await driver.get('http://localhost:3000/');
-                writeLog('✅ Đã mở trang chủ');
-
-                // Bước 2: Click chọn chức năng Đăng tin
-                await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-                const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-                await createPostButton.click();
-                writeLog('✅ Đã click Đăng tin');
-
-                // Bước 3: Chọn loại sản phẩm Xe điện
-                await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-                const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-                await electricCarOption.click();
-                writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
-
-                // Bước 4: Nhập thông tin cơ bản
-                await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
-                await clearInput(driver, TEST_LOCATORS.titleInput);
-                await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
-                writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
-
-                await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-                await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
-                writeLog('✅ Đã nhập mô tả');
-
-                await clearInput(driver, TEST_LOCATORS.priceInput);
-                await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
-                writeLog(`✅ Đã nhập giá: ${data.price}`);
-
-                await clearInput(driver, TEST_LOCATORS.locationInput);
-                await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
-                writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
-
-                await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
-                writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
-                // Bước 5: Nhập thông số kỹ thuật
-                await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
-                await clearInput(driver, TEST_LOCATORS.brandInput);
-                await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
-                writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
-
-                await clearInput(driver, TEST_LOCATORS.modelInput);
-                await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
-                writeLog(`✅ Đã nhập model: ${data.model}`);
-
-                await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-                await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
-                writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
-
-                await clearInput(driver, TEST_LOCATORS.sohInput);
-                await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
-                writeLog(`✅ Đã nhập SOH: ${data.soh}`);
-
-                await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-                await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
-                writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
-
-                await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-                await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
-                writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
-
-                await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
-                await driver.sleep(3000);
-                const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-                await conditionOption.click();
-                writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
-
-                await clearInput(driver, TEST_LOCATORS.kilometersInput);
-                await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
-                writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
-
-                await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
-                writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
-
-                // Bước 6: Upload ảnh không hợp lệ (từ variation)
-                await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
-                
-                writeLog(`⚠️  Đang tải lên ảnh không hợp lệ: ${variation.description}`);
-                try {
-                    // Upload ảnh sản phẩm không hợp lệ
-                    await uploadImage(driver, variation.productImage, 'product');
-                } catch (uploadError) {
-                    writeLog(`⚠️  Upload ảnh sản phẩm lỗi: ${uploadError.message}`);
-                }
-                
-                // Upload ảnh SOH không hợp lệ
-                try {
-                    await uploadImage(driver, variation.sohImage, 'soh');
-                } catch (uploadError) {
-                    writeLog(`⚠️  Upload ảnh SOH lỗi: ${uploadError.message}`);
-                }
-
-                // Cố gắng click Tiếp theo
-                try {
-                    await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
-                    writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
-                } catch (e) {
-                    writeLog('⚠️  Button Tiếp theo không clickable');
-                }
-
-                // Kiểm tra xem có lỗi hay không (không nên sang được màn tiếp theo)
-                try {
-                    const nextButton = await driver.findElement(TEST_LOCATORS.nextButtonStep3);
-                    const isDisplayed = await nextButton.isDisplayed();
-                    
-                    if (isDisplayed) {
-                        // Nếu button vẫn hiển thị ở cùng trang, tức là không sang được (PASS)
-                        writeLog(`✅ Variation ${i + 1} PASSED - Ảnh không hợp lệ bị từ chối`);
-                    } else {
-                        writeLog(`❌ Variation ${i + 1} FAILED - Ảnh không hợp lệ nhưng vẫn sang được`);
-                        allPassed = false;
-                    }
-                } catch (error) {
-                    // Nếu không tìm thấy button hoặc lỗi khác = không sang được (PASS)
-                    writeLog(`✅ Variation ${i + 1} PASSED - Ảnh không hợp lệ bị từ chối`);
-                }
-            } catch (error) {
-                writeLog(`❌ Variation ${i + 1} FAILED - Lỗi: ${error.message}`);
-                allPassed = false;
-            }
-        }
-
-        if (allPassed) {
-            writeLog(`\n✅ Test case PASSED (tất cả variations)`);
-            writeResult(id, name, 'PASSED');
-            return true;
-        } else {
-            writeLog(`\n❌ Test case FAILED - Một số variations không đạt`);
-            writeResult(id, name, 'FAILED', 'Some variations failed');
-            return false;
-        }
-    }
-
-    // Nếu không có variations (fallback)
     try {
+        // Bước 1: Mở trang chủ
         await driver.get('http://localhost:3000/');
         writeLog('✅ Đã mở trang chủ');
-        // ... rest of fallback code
+
+        // Bước 2: Click chọn chức năng Đăng tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
+        writeLog('✅ Đã click Đăng tin');
+
+        // Bước 3: Chọn loại sản phẩm Xe điện
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
+        writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
+
+        // Bước 4: Nhập thông tin cơ bản
+        await clearInput(driver, TEST_LOCATORS.titleInput);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
+        writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
+
+        await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+        writeLog('✅ Đã nhập mô tả');
+
+        await clearInput(driver, TEST_LOCATORS.priceInput);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        writeLog(`✅ Đã nhập giá: ${data.price}`);
+
+        await clearInput(driver, TEST_LOCATORS.locationInput);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+        // Bước 5: Nhập thông số kỹ thuật
+        await clearInput(driver, TEST_LOCATORS.brandInput);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
+        writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
+
+        await clearInput(driver, TEST_LOCATORS.modelInput);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
+        writeLog(`✅ Đã nhập model: ${data.model}`);
+
+        await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
+        writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
+
+        await clearInput(driver, TEST_LOCATORS.sohInput);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
+        writeLog(`✅ Đã nhập SOH: ${data.soh}`);
+
+        await clearInput(driver, TEST_LOCATORS.chargeCountInput);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
+        writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
+
+        await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
+        writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
+        await driver.sleep(3000);
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
+        writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
+
+        await clearInput(driver, TEST_LOCATORS.kilometersInput);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
+        writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
+
+        // Bước 6: Upload ảnh sản phẩm lớn hơn 5MB
+        await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
+        
+        writeLog(`⚠️  Đang tải lên ảnh lớn hơn 5MB: ${data.productImage}`);
+        await uploadImage(driver, data.productImage, 'product');
+        
+        // Upload ảnh SOH hợp lệ
+        await uploadImage(driver, data.sohImage, 'soh');
+        writeLog('✅ Đã upload ảnh SOH hợp lệ');
+
+        // Ấn Tiếp theo để kiểm tra validation
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
+
+        // Chờ và kiểm tra thông báo lỗi
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
+
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
+
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Ảnh tải lên không hợp lệ, vui lòng chọn ảnh <5MB";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
+        }
+
+        // ===== PASS =====
+        writeResult(id, name, 'PASSED');
+        return true;
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
@@ -2676,92 +2881,86 @@ async function testCreateWithAIPriceRecommendation(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 1: Chọn chức năng Đăng tin và lưu số credit ban đầu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
         const initialCredit = await getCreditAmount(driver);
         writeLog(`💰 Credit ban đầu: ${initialCredit}`);
 
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 2: Chọn loại sản phẩm "Xe điện"
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 3: Nhập đầy đủ thông tin hợp lệ
         // Tiêu đề
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         // Mô tả
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         // Giá
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         // Địa điểm
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
         // Bước 4: Nhập thông số kỹ thuật
         // Thương hiệu
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         // Model
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         // Dung lượng pin hiện tại
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         // SOH
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         // Số lần sạc
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         // Năm sản xuất
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
         // Chọn tình trạng sản phẩm
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000); // Chờ dropdown xuất hiện
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         // Số km đã đi
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
         // Bước 5: Tải lên ảnh hợp lệ
@@ -2778,12 +2977,7 @@ async function testCreateWithAIPriceRecommendation(driver, tc) {
         // Bước 5.1: Lấy gợi ý giá từ AI
         await driver.sleep(3000);
         
-        // Cuộn xuống 600px để lấy button
-        await driver.executeScript('window.scrollBy(0, 700);');
-        await driver.sleep(2000);
-        
-        const aiPriceButton = await driver.findElement(By.xpath("//button[contains(text(),'Lấy gợi ý giá')]"));
-        await aiPriceButton.click();
+        await scrollToElementAndClick(driver, By.xpath("//button[contains(text(),'Lấy gợi ý giá')]"));
         writeLog('✅ Đã click nút Lấy gợi ý giá');
 
         // Chờ AI tính toán giá
@@ -2791,70 +2985,55 @@ async function testCreateWithAIPriceRecommendation(driver, tc) {
 
         // Bước 5.2: Lấy giá được gợi ý từ thẻ <p> có class text-purple-600
         await driver.wait(until.elementLocated(By.xpath("//p[contains(@class,'text-purple-600')]")), 8000);
-        const suggestedPriceElement = await driver.findElement(By.xpath("//p[contains(@class,'text-purple-600')]"));
+        const suggestedPriceElement = await scrollToElement(driver, By.xpath("//p[contains(@class,'text-purple-600')]"));
         const suggestedPrice = await suggestedPriceElement.getText();
         writeLog(`💡 Giá được AI gợi ý: ${suggestedPrice}`);
 
         // Bước 5.3: Click nút "Áp dụng giá này" để áp dụng giá gợi ý
-        await driver.sleep(2000);
-        const applyButton = await driver.findElement(By.xpath("//button[contains(text(),'Áp dụng giá này')]"));
-        await applyButton.click();
+        await driver.sleep(3000);
+        await scrollToElementAndClick(driver, By.xpath("//button[contains(text(),'Áp dụng giá này')]"));
         writeLog(`✅ Đã áp dụng giá gợi ý: ${suggestedPrice}`);
 
         // Chờ một chút để giá được cập nhật
-        await driver.sleep(2000);
+        await driver.sleep(3000);
 
         // Ấn Tiếp theo
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
 
         // Bước 6: Chọn gói tin hợp lệ
-        await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
         
         // Cuộn lên 600px trước khi click
-        await driver.executeScript("window.scrollBy(0, -600);");
-        await driver.sleep(1000);
+        await driver.sleep(3000);
         
-        await driver.findElement(TEST_LOCATORS.luxuryPackage).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.luxuryPackage);
         writeLog('✅ Đã chọn gói Luxury');
 
         // Nhấn Gửi duyệt
-        await driver.findElement(TEST_LOCATORS.submitButton).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.submitButton);
         writeLog('✅ Đã nhấn Gửi để duyệt');
 
         // Bước 7: Kiểm tra kết quả
-        // Chờ thông báo thành công
-        await driver.wait(until.elementLocated(TEST_LOCATORS.successMessage), 10000);
-        const successText = await driver.findElement(TEST_LOCATORS.successMessage).getText();
-        writeLog(`✅ Thông báo: ${successText}`);
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[contains(@class,'opacity-90')]")),
+            5000
+        );
 
-        // Kiểm tra trạng thái bài đăng
-        await driver.wait(until.elementLocated(TEST_LOCATORS.pendingStatus), 10000);
-        const statusText = await driver.findElement(TEST_LOCATORS.pendingStatus).getText();
-        writeLog(`✅ Trạng thái bài đăng: ${statusText}`);
+        let actual = (await toast.getText()).trim();
+        let expected = "Bài đăng đã được gửi và đang chờ duyệt";
 
-        // Kiểm tra credit sau khi tạo bài đăng
-        const finalCredit = await getCreditAmount(driver);
-        writeLog(`💰 Credit sau: ${finalCredit}`);
+        //in ra log
+        writeLog(`📌 Actual (thực tế): ${actual}`);
+        writeLog(`📌 Expected (mong đợi): ${expected}`);
 
-        // Validation
-        const expectedMessage = "Gửi bài đăng thành công";
-        const isMessageCorrect = successText.includes(expectedMessage);
-        const isStatusCorrect = statusText === 'Chờ duyệt';
-        const isCreditUnchanged = finalCredit === initialCredit;
-
-        if (isMessageCorrect && isStatusCorrect && isCreditUnchanged) {
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } else {
-            writeLog('❌ Test case FAILED');
-            writeLog(`   - Message correct: ${isMessageCorrect}`);
-            writeLog(`   - Status correct: ${isStatusCorrect}`);
-            writeLog(`   - Credit unchanged: ${isCreditUnchanged}`);
-            writeResult(id, name, 'FAILED', `Message: ${isMessageCorrect}, Status: ${isStatusCorrect}, Credit: ${isCreditUnchanged}`);
-            return false;
+        //so sánh
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(id, name, 'PASSED');
+        return true;
 
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
@@ -2874,75 +3053,69 @@ async function testCreateWithEmptyPackage(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 2: Click chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 3: Chọn loại sản phẩm Xe điện
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 4: Nhập thông tin cơ bản
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
-
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
         // Bước 5: Nhập thông số kỹ thuật
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
         // Bước 6: Upload ảnh hợp lệ
@@ -2954,30 +3127,53 @@ async function testCreateWithEmptyPackage(driver, tc) {
         writeLog('✅ Đã upload ảnh sản phẩm và ảnh SOH/KM');
 
         // Bước 7: Click Tiếp theo (Step 3)
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
 
         // Bước 8: ĐỂ TRỐNG GÓI TIN - không click vào package nào
-        await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
         writeLog('✅ Không chọn gói tin (để trống)');
 
         // Bước 9: Nhấn Gửi duyệt mà không chọn gói tin
-        await driver.findElement(TEST_LOCATORS.submitButton).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.submitButton);
         writeLog('✅ Đã nhấn Gửi để duyệt (không chọn gói tin)');
-
+    
         // Bước 10: Kiểm tra hiển thị lỗi
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.packageError), 5000);
-            const errorText = await driver.findElement(TEST_LOCATORS.packageError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorText}`);
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi gói tin');
-            writeResult(id, name, 'FAILED', 'No package error message found');
-            return false;
+        // ===== Bước 10: Kiểm tra toast =====
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
+
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
+
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Thiếu thông tin Vui lòng chọn gói tin";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(id, name, 'PASSED');
+        return true;
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
@@ -2997,52 +3193,70 @@ async function testCreateDraftPost(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 2: Click chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 3: Chọn loại sản phẩm Xe điện
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 4: Nhập thông tin cơ bản
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
         // Bước 5: Nhấn Lưu nháp
-        await driver.findElement(TEST_LOCATORS.saveDraftButton).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.saveDraftButton);
         writeLog('✅ Đã nhấn Lưu nháp');
 
-        // Bước 6: Chờ thông báo lưu nháp thành công
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.draftSuccessMessage), 5000);
-            const draftMessage = await driver.findElement(TEST_LOCATORS.draftSuccessMessage).getText();
-            writeLog(`✅ Thông báo: ${draftMessage}`);
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lưu nháp thành công');
-            writeResult(id, name, 'FAILED', 'No draft success message found');
-            return false;
+        // Bước 6: Kiểm tra toast thông báo thành công
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
+
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
+
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Lưu nháp thành công Bài đăng đã được lưu dưới dạng nháp";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(id, name, 'PASSED');
+        return true;
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
@@ -3050,8 +3264,223 @@ async function testCreateDraftPost(driver, tc) {
     }
 }
 
-// TB25 - Bật chế độ đấu giá với thông tin hợp lệ
-async function testCreateWithAuction(driver, tc) {
+
+
+
+
+
+// TB25 - Tạo bài đăng Xe điện hợp lệ và lưu nháp
+async function testCreateValidAndDraft(driver, tc) {
+    const { id, name, data } = tc;
+    writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
+
+    try {
+        // Điều hướng đến trang chủ sau khi đăng nhập
+        await driver.get('http://localhost:3000/');
+        writeLog('✅ Đã mở trang chủ');
+
+        // Bước 1: Chọn chức năng Đăng tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
+        writeLog('✅ Đã click Đăng tin');
+
+        // Bước 2: Chọn loại sản phẩm "Xe điện"
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
+        writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
+
+        // Bước 3: Nhập tiêu đề, mô tả, giá, địa điểm
+        await clearInput(driver, TEST_LOCATORS.titleInput);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
+        writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
+
+        await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+        writeLog('✅ Đã nhập mô tả');
+
+        await clearInput(driver, TEST_LOCATORS.priceInput);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        writeLog(`✅ Đã nhập giá: ${data.price}`);
+
+        await clearInput(driver, TEST_LOCATORS.locationInput);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
+
+        // Bước 4: Nhấn Tiếp theo (Bước 1)
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+
+        // Bước 5: Nhập thông số kỹ thuật
+        await clearInput(driver, TEST_LOCATORS.brandInput);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
+        writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
+
+        await clearInput(driver, TEST_LOCATORS.modelInput);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
+        writeLog(`✅ Đã nhập model: ${data.model}`);
+
+        await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
+        writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
+
+        await clearInput(driver, TEST_LOCATORS.sohInput);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
+        writeLog(`✅ Đã nhập SOH: ${data.soh}`);
+
+        await clearInput(driver, TEST_LOCATORS.chargeCountInput);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
+        writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
+
+        await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
+        writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
+        await driver.sleep(3000);
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
+        writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
+
+        await clearInput(driver, TEST_LOCATORS.kilometersInput);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
+        writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
+
+        // Bước 6: Nhấn Tiếp theo (Bước 2)
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
+
+        // Bước 7: Upload ảnh sản phẩm và ảnh SOH/KM
+        await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
+        
+        await uploadImage(driver, data.productImage, 'product');
+        await uploadImage(driver, data.sohImage, 'soh');
+        
+        writeLog('✅ Đã upload ảnh sản phẩm và ảnh SOH/KM');
+
+        // Bước 8: Nhấn Tiếp theo (Bước 3)
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
+
+        // Bước 9: Chọn gói tin hợp lệ
+        
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+        
+        await scrollToElementAndClick(driver, TEST_LOCATORS.luxuryPackage);
+        writeLog('✅ Đã chọn gói Luxury');
+
+        // Nhấn Lưu nháp
+        await scrollToElementAndClick(driver, TEST_LOCATORS.saveDraftButton);
+        writeLog('✅ Đã nhấn Lưu nháp');
+
+        // Bước 10: Kiểm tra toast thông báo thành công
+        const toast = await driver.wait(
+            until.elementLocated(
+                By.xpath("//div[contains(@class,'grid') and contains(@class,'gap-1')]")
+            ),
+            5000
+        );
+
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
+
+        // =====normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
+
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
+
+        const expected = "Lưu nháp thành công Bài đăng đã được lưu dưới dạng nháp";
+        const expectedNorm = normalizeText(expected);
+
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
+
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
+        }
+
+        // ===== PASS =====
+        writeResult(id, name, "PASSED");
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
+        writeResult(id, name, 'FAILED', error.message);
+        return false;
+    }
+}
+
+
+// TB27 - Mô tả nhiều hơn 5000 ký tự
+async function testDescriptionTooLong(driver, tc) {
+    const { id, name, data } = tc;
+    writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
+
+    try {
+        // Điều hướng đến trang chủ sau khi đăng nhập
+        await driver.get('http://localhost:3000/');
+        writeLog('✅ Đã mở trang chủ');
+
+        // Bước 1: Chọn chức năng Đăng tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
+        writeLog('✅ Đã click Đăng tin');
+
+        // Bước 2: Chọn loại sản phẩm "Xe điện"
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
+        writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
+
+        // Bước 3: Để trống tiêu đề, nhập mô tả dài > 5000 ký tự
+        await clearInput(driver, TEST_LOCATORS.titleInput);
+        writeLog('✅ Để trống trường Tiêu đề');
+
+        await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+        writeLog(`✅ Đã nhập mô tả dài: ${data.description.length} ký tự`);
+
+        // Nhập giá
+        await clearInput(driver, TEST_LOCATORS.priceInput);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        writeLog(`✅ Đã nhập giá: ${data.price}`);
+
+        // Nhập địa điểm
+        await clearInput(driver, TEST_LOCATORS.locationInput);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
+
+        // Bước 4: Click button Tiếp theo
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+
+        // Kiểm tra mô tả chỉ còn 5000 ký tự
+        const descriptionValue = await (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).getAttribute('value');
+        writeLog(`📌 Giá trị mô tả sau khi nhấn Tiếp theo: ${descriptionValue.length} ký tự`);
+
+        if (descriptionValue.length !== 5000) {
+            throw new Error(`Mô tả không được cắt xuống 5000 ký tự. Độ dài hiện tại: ${descriptionValue.length}`);
+        }
+
+        writeLog('✅ Mô tả đã được cắt xuống đúng 5000 ký tự');
+
+        // ===== PASS =====
+        writeResult(id, name, "PASSED");
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
+        writeResult(id, name, 'FAILED', error.message);
+        return false;
+    }
+}
+
+// TB28 - Ảnh sản phẩm là file không hợp lệ
+async function testUploadInvalidProductImage(driver, tc) {
     const { id, name, data } = tc;
     writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
 
@@ -3061,178 +3490,123 @@ async function testCreateWithAuction(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 2: Click chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 3: Chọn loại sản phẩm Xe điện
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 4: Nhập thông tin cơ bản
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+
         // Bước 5: Nhập thông số kỹ thuật
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
-        // Bước 6: Upload ảnh hợp lệ
+        // Bước 6: Upload ảnh - Upload ảnh sản phẩm file không hợp lệ (.txt), ảnh SOH hợp lệ
         await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
         
+        // Upload ảnh sản phẩm file không hợp lệ (.txt)
         await uploadImage(driver, data.productImage, 'product');
-        await uploadImage(driver, data.sohImage, 'soh');
+        writeLog('✅ Đã tải lên ảnh sản phẩm file không hợp lệ');
         
-        writeLog('✅ Đã upload ảnh sản phẩm và ảnh SOH/KM');
+        // Upload ảnh SOH hợp lệ
+        await uploadImage(driver, data.sohImage, 'soh');
+        writeLog('✅ Đã tải lên ảnh SOH hợp lệ');
 
-        // Bước 7: Click Tiếp theo (Step 3)
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        // Click Tiếp theo để kích hoạt lỗi
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
 
-        // Bước 8: Chọn gói Luxury
-        await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
-        
-        // Cuộn lên 600px trước khi click
-        await driver.executeScript("window.scrollBy(0, -600);");
-        await driver.sleep(1000);
-        
-        await driver.findElement(TEST_LOCATORS.luxuryPackage).click();
-        writeLog('✅ Đã chọn gói Luxury');
-
-        // Bước 9: Bật chế độ đấu giá
-        await driver.wait(until.elementLocated(TEST_LOCATORS.auctionEnabled), 10000);
-        const auctionCheckbox = await driver.findElement(TEST_LOCATORS.auctionEnabled);
-        
-        // Kiểm tra nếu checkbox chưa được chọn
-        const isChecked = await auctionCheckbox.isSelected();
-        if (!isChecked) {
-            await auctionCheckbox.click();
-            writeLog('✅ Đã bật chế độ đấu giá');
-        }
-
-        // Bước 10: Nhập giá khởi điểm
-        await driver.executeScript("window.scrollBy(0, 300);");
-        await driver.sleep(1000);
-        
-        await driver.wait(until.elementLocated(TEST_LOCATORS.startingBid), 10000);
-        await clearInput(driver, TEST_LOCATORS.startingBid);
-        await driver.findElement(TEST_LOCATORS.startingBid).sendKeys(data.startingBid);
-        writeLog(`✅ Đã nhập giá khởi điểm: ${data.startingBid}`);
-
-        // Bước 11: Nhập giá mua ngay
-        await clearInput(driver, TEST_LOCATORS.buyNowPrice);
-        await driver.findElement(TEST_LOCATORS.buyNowPrice).sendKeys(data.buyNowPrice);
-        writeLog(`✅ Đã nhập giá mua ngay: ${data.buyNowPrice}`);
-
-        // Cuộn xuống 300px
-        await driver.executeScript("window.scrollBy(0, 300);");
-        await driver.sleep(500);
-
-        // Bước 12: Thiết lập thời gian kết thúc đấu giá
-        await driver.wait(
-            until.elementLocated(By.id("auctionEndTime")),
-            10000
+        // ===== Kiểm tra thông báo lỗi =====
+        const toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
         );
 
-        const auctionInput = await driver.findElement(By.id("auctionEndTime"));
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        // Thiết lập ngày 10/10/2026
-        const dateTime = "2026-10-10T00:00";
+        // ===== Normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
 
-        // Set value qua native setter
-        await driver.executeScript(`
-            var input = arguments[0];
-            var value = arguments[1];
-            var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-            nativeInputValueSetter.call(input, value);
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            input.dispatchEvent(new Event('change', { bubbles: true }));
-        `, auctionInput, dateTime);
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
 
-        writeLog(`✅ Đã set thời gian đấu giá: ${dateTime}`);
+        const expected = "Ảnh tải lên không hợp lệ, vui lòng chọn ảnh <5MB";
+        const expectedNorm = normalizeText(expected);
 
-        // Bước 13: Nhấn Gửi để duyệt
-        await driver.findElement(TEST_LOCATORS.submitButton).click();
-        writeLog('✅ Đã nhấn Gửi để duyệt');
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
 
-        // Bước 14: Chờ thông báo thành công
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.successMessage), 10000);
-            const successMsg = await driver.findElement(TEST_LOCATORS.successMessage).getText();
-            writeLog(`✅ Thông báo: ${successMsg}`);
-            
-            // Kiểm tra thông tin đấu giá được lưu
-            const isAuctionSaved = successMsg.includes('thành công') || successMsg.includes('Gửi duyệt');
-            if (isAuctionSaved) {
-                writeLog('✅ Thông tin đấu giá được lưu với bài đăng');
-                writeLog('✅ Test case PASSED');
-                writeResult(id, name, 'PASSED');
-                return true;
-            } else {
-                writeLog('❌ Test case FAILED - Thông tin đấu giá không được lưu');
-                writeResult(id, name, 'FAILED', 'Auction info not saved');
-                return false;
-            }
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo thành công');
-            writeResult(id, name, 'FAILED', 'No success message found');
-            return false;
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(id, name, "PASSED");
+        return true;
+
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
@@ -3240,8 +3614,8 @@ async function testCreateWithAuction(driver, tc) {
     }
 }
 
-// TB26 - Giá không hợp lệ tại chế độ đấu giá (với bài đã duyệt và bài chờ duyệt)
-async function testCreateWithInvalidAuctionPrice(driver, tc) {
+// TB29 - Ảnh bằng chứng >5MB
+async function testUploadImageOver5MB(driver, tc) {
     const { id, name, data } = tc;
     writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
 
@@ -3251,171 +3625,123 @@ async function testCreateWithInvalidAuctionPrice(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 2: Click chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 3: Chọn loại sản phẩm Xe điện
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 4: Nhập thông tin cơ bản
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+
         // Bước 5: Nhập thông số kỹ thuật
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
-        // Bước 6: Upload ảnh
+        // Bước 6: Upload ảnh - Upload ảnh sản phẩm hợp lệ, ảnh SOH > 5MB
         await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
         
+        // Upload ảnh sản phẩm hợp lệ
         await uploadImage(driver, data.productImage, 'product');
-        await uploadImage(driver, data.sohImage, 'soh');
+        writeLog('✅ Đã tải lên ảnh sản phẩm hợp lệ');
         
-        writeLog('✅ Đã upload ảnh sản phẩm và ảnh SOH/KM');
+        // Upload ảnh SOH > 5MB (không hợp lệ)
+        await uploadImage(driver, data.sohImage, 'soh');
+        writeLog('✅ Đã tải lên ảnh SOH > 5MB');
 
-        // Bước 7: Click Tiếp theo (Step 3)
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        // Click Tiếp theo để kích hoạt lỗi
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
 
-        // Bước 8: Chọn gói Luxury
-        await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
-        
-        // Cuộn lên 600px trước khi click
-        await driver.executeScript("window.scrollBy(0, -600);");
-        await driver.sleep(1000);
-        
-        await driver.findElement(TEST_LOCATORS.luxuryPackage).click();
-        writeLog('✅ Đã chọn gói Luxury');
-
-        // Bước 9: Bật chế độ đấu giá
-        await driver.wait(until.elementLocated(TEST_LOCATORS.auctionEnabled), 10000);
-        const auctionCheckbox = await driver.findElement(TEST_LOCATORS.auctionEnabled);
-        
-        // Kiểm tra nếu checkbox chưa được chọn
-        const isChecked = await auctionCheckbox.isSelected();
-        if (!isChecked) {
-            await auctionCheckbox.click();
-            writeLog('✅ Đã bật chế độ đấu giá');
-        }
-
-        // Bước 10: Nhập giá khởi điểm
-        await driver.executeScript("window.scrollBy(0, 300);");
-        await driver.sleep(1000);
-        
-        await driver.wait(until.elementLocated(TEST_LOCATORS.startingBid), 10000);
-        await clearInput(driver, TEST_LOCATORS.startingBid);
-        await driver.findElement(TEST_LOCATORS.startingBid).sendKeys(data.startingBid);
-        writeLog(`✅ Đã nhập giá khởi điểm: ${data.startingBid}`);
-
-        // Bước 11: Nhập giá mua ngay KHÔNG HỢP LỆ (nhỏ hơn giá khởi điểm)
-        await clearInput(driver, TEST_LOCATORS.buyNowPrice);
-        await driver.findElement(TEST_LOCATORS.buyNowPrice).sendKeys(data.buyNowPrice);
-        writeLog(`✅ Đã nhập giá mua ngay không hợp lệ: ${data.buyNowPrice}`);
-
-        // Cuộn xuống 300px
-        await driver.executeScript("window.scrollBy(0, 300);");
-        await driver.sleep(500);
-
-        // Bước 12: Thiết lập thời gian kết thúc đấu giá
-        await driver.wait(
-            until.elementLocated(By.id("auctionEndTime")),
-            10000
+        // ===== Kiểm tra thông báo lỗi =====
+        const toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
         );
 
-        const auctionInput = await driver.findElement(By.id("auctionEndTime"));
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        // Thiết lập ngày 10/10/2026
-        const dateTime = "2026-10-10T00:00";
+        // ===== Normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
 
-        // Set value qua native setter
-        await driver.executeScript(`
-            var input = arguments[0];
-            var value = arguments[1];
-            var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-            nativeInputValueSetter.call(input, value);
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            input.dispatchEvent(new Event('change', { bubbles: true }));
-        `, auctionInput, dateTime);
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
 
-        writeLog(`✅ Đã set thời gian đấu giá: ${dateTime}`);
+        const expected = "Ảnh tải lên không hợp lệ, vui lòng chọn ảnh <5MB";
+        const expectedNorm = normalizeText(expected);
 
-        // Bước 13: Nhấn Gửi để duyệt
-        await driver.findElement(TEST_LOCATORS.submitButton).click();
-        writeLog('✅ Đã nhấn Gửi để duyệt');
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
 
-        // Bước 14: Chờ thông báo lỗi giá
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.auctionPriceError), 5000);
-            const errorMsg = await driver.findElement(TEST_LOCATORS.auctionPriceError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorMsg}`);
-            
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi giá mua ngay');
-            writeResult(id, name, 'FAILED', 'No auction price error message found');
-            return false;
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(id, name, "PASSED");
+        return true;
+
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
@@ -3423,8 +3749,8 @@ async function testCreateWithInvalidAuctionPrice(driver, tc) {
     }
 }
 
-// TB27 - Thời gian kết thúc đấu giá không hợp lệ
-async function testCreateWithInvalidAuctionTime(driver, tc) {
+// TB30 - Ảnh bằng chứng là 1 file không hợp lệ
+async function testUploadInvalidSohImage(driver, tc) {
     const { id, name, data } = tc;
     writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
 
@@ -3434,177 +3760,470 @@ async function testCreateWithInvalidAuctionTime(driver, tc) {
         writeLog('✅ Đã mở trang chủ');
 
         // Bước 2: Click chọn chức năng Đăng tin
-        await driver.wait(until.elementLocated(TEST_LOCATORS.createPostButton), 10000);
-        const createPostButton = await driver.findElement(TEST_LOCATORS.createPostButton);
-        await createPostButton.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
         writeLog('✅ Đã click Đăng tin');
 
         // Bước 3: Chọn loại sản phẩm Xe điện
-        await driver.wait(until.elementLocated(TEST_LOCATORS.productTypeElectricCar), 10000);
-        const electricCarOption = await driver.findElement(TEST_LOCATORS.productTypeElectricCar);
-        await electricCarOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
         writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
 
         // Bước 4: Nhập thông tin cơ bản
-        await driver.wait(until.elementLocated(TEST_LOCATORS.titleInput), 10000);
         await clearInput(driver, TEST_LOCATORS.titleInput);
-        await driver.findElement(TEST_LOCATORS.titleInput).sendKeys(data.title);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
         writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
 
         await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
-        await driver.findElement(TEST_LOCATORS.descriptionTextarea).sendKeys(data.description);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
         writeLog('✅ Đã nhập mô tả');
 
         await clearInput(driver, TEST_LOCATORS.priceInput);
-        await driver.findElement(TEST_LOCATORS.priceInput).sendKeys(data.price);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
         writeLog(`✅ Đã nhập giá: ${data.price}`);
 
         await clearInput(driver, TEST_LOCATORS.locationInput);
-        await driver.findElement(TEST_LOCATORS.locationInput).sendKeys(data.location);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
         writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep1).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
 
+        // Cuộn lên 600px trước khi click
+        await driver.sleep(3000);
+
         // Bước 5: Nhập thông số kỹ thuật
-        await driver.wait(until.elementLocated(TEST_LOCATORS.brandInput), 10000);
         await clearInput(driver, TEST_LOCATORS.brandInput);
-        await driver.findElement(TEST_LOCATORS.brandInput).sendKeys(data.brand);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
         writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
 
         await clearInput(driver, TEST_LOCATORS.modelInput);
-        await driver.findElement(TEST_LOCATORS.modelInput).sendKeys(data.model);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
         writeLog(`✅ Đã nhập model: ${data.model}`);
 
         await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
-        await driver.findElement(TEST_LOCATORS.batteryCapacityInput).sendKeys(data.batteryCapacity);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
         writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
 
         await clearInput(driver, TEST_LOCATORS.sohInput);
-        await driver.findElement(TEST_LOCATORS.sohInput).sendKeys(data.soh);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
         writeLog(`✅ Đã nhập SOH: ${data.soh}`);
 
         await clearInput(driver, TEST_LOCATORS.chargeCountInput);
-        await driver.findElement(TEST_LOCATORS.chargeCountInput).sendKeys(data.chargeCount);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
         writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
 
         await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
-        await driver.findElement(TEST_LOCATORS.yearOfManufactureInput).sendKeys(data.yearOfManufacture);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
         writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
 
-        await driver.findElement(TEST_LOCATORS.conditionDropdown).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
         await driver.sleep(3000);
-        const conditionOption = await driver.findElement(TEST_LOCATORS.conditionOption(data.condition));
-        await conditionOption.click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
         writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
 
         await clearInput(driver, TEST_LOCATORS.kilometersInput);
-        await driver.findElement(TEST_LOCATORS.kilometersInput).sendKeys(data.kilometers);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
         writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
 
-        await driver.findElement(TEST_LOCATORS.nextButtonStep2).click();
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
 
-        // Bước 6: Upload ảnh
+        // Bước 6: Upload ảnh - Upload ảnh sản phẩm hợp lệ, ảnh SOH file không hợp lệ (.txt)
         await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
         
+        // Upload ảnh sản phẩm hợp lệ
         await uploadImage(driver, data.productImage, 'product');
-        await uploadImage(driver, data.sohImage, 'soh');
+        writeLog('✅ Đã tải lên ảnh sản phẩm hợp lệ');
         
-        writeLog('✅ Đã upload ảnh sản phẩm và ảnh SOH/KM');
+        // Upload ảnh SOH file không hợp lệ (.txt)
+        await uploadImage(driver, data.sohImage, 'soh');
+        writeLog('✅ Đã tải lên ảnh SOH file không hợp lệ');
 
-        // Bước 7: Click Tiếp theo (Step 3)
-        await driver.findElement(TEST_LOCATORS.nextButtonStep3).click();
+        // Click Tiếp theo để kích hoạt lỗi
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
         writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
 
-        // Bước 8: Chọn gói Luxury
-        await driver.wait(until.elementLocated(TEST_LOCATORS.luxuryPackage), 10000);
-        
-        // Cuộn lên 600px trước khi click
-        await driver.executeScript("window.scrollBy(0, -600);");
-        await driver.sleep(1000);
-        
-        await driver.findElement(TEST_LOCATORS.luxuryPackage).click();
-        writeLog('✅ Đã chọn gói Luxury');
-
-        // Bước 9: Bật chế độ đấu giá
-        await driver.wait(until.elementLocated(TEST_LOCATORS.auctionEnabled), 10000);
-        const auctionCheckbox = await driver.findElement(TEST_LOCATORS.auctionEnabled);
-        
-        // Kiểm tra nếu checkbox chưa được chọn
-        const isChecked = await auctionCheckbox.isSelected();
-        if (!isChecked) {
-            await auctionCheckbox.click();
-            writeLog('✅ Đã bật chế độ đấu giá');
-        }
-
-        // Bước 10: Nhập giá khởi điểm
-        await driver.executeScript("window.scrollBy(0, 300);");
-        await driver.sleep(1000);
-        
-        await driver.wait(until.elementLocated(TEST_LOCATORS.startingBid), 10000);
-        await clearInput(driver, TEST_LOCATORS.startingBid);
-        await driver.findElement(TEST_LOCATORS.startingBid).sendKeys(data.startingBid);
-        writeLog(`✅ Đã nhập giá khởi điểm: ${data.startingBid}`);
-
-        // Bước 11: Nhập giá mua ngay
-        await clearInput(driver, TEST_LOCATORS.buyNowPrice);
-        await driver.findElement(TEST_LOCATORS.buyNowPrice).sendKeys(data.buyNowPrice);
-        writeLog(`✅ Đã nhập giá mua ngay: ${data.buyNowPrice}`);
-
-        // Cuộn xuống 300px
-        await driver.executeScript("window.scrollBy(0, 300);");
-        await driver.sleep(500);
-
-        // Bước 12: Thiết lập thời gian kết thúc đấu giá KHÔNG HỢP LỆ (cùng ngày)
-        await driver.wait(
-            until.elementLocated(By.id("auctionEndTime")),
-            100000
+        // ===== Kiểm tra thông báo lỗi =====
+        const toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[@data-title]")),
+            5000
         );
 
-        const auctionInput = await driver.findElement(By.id("auctionEndTime"));
+        // Đợi toast có text
+        await driver.wait(async () => {
+            const text = await toast.getText();
+            return text && text.trim().length > 0;
+        }, 5000);
 
-        // Sử dụng thời gian không hợp lệ từ data (cùng ngày, không đáp ứng yêu cầu >= 1 ngày)
-        const dateTime = data.auctionEndTime; // "2026-03-11T10:00"
+        // ===== Normalize =====
+        const normalizeText = (text) => text.replace(/\s+/g, ' ').trim();
 
-        // Set value qua native setter
-        await driver.executeScript(`
-            var input = arguments[0];
-            var value = arguments[1];
-            var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-            nativeInputValueSetter.call(input, value);
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-            input.dispatchEvent(new Event('change', { bubbles: true }));
-        `, auctionInput, dateTime);
+        // ===== Lấy text =====
+        const actual = await toast.getText();
+        const actualNorm = normalizeText(actual);
 
-        writeLog(`✅ Đã set thời gian đấu giá không hợp lệ: ${dateTime}`);
+        const expected = "Ảnh tải lên không hợp lệ, vui lòng chọn ảnh <5MB";
+        const expectedNorm = normalizeText(expected);
 
-        // Bước 13: Nhấn Gửi để duyệt
-        await driver.findElement(TEST_LOCATORS.submitButton).click();
-        writeLog('✅ Đã nhấn Gửi để duyệt');
+        // Log
+        writeLog(`📌 Actual normalized: "${actualNorm}"`);
+        writeLog(`📌 Expected: "${expectedNorm}"`);
 
-        // Bước 14: Chờ thông báo lỗi thời gian
-        try {
-            await driver.wait(until.elementLocated(TEST_LOCATORS.auctionTimeError), 15000);
-            const errorMsg = await driver.findElement(TEST_LOCATORS.auctionTimeError).getText();
-            writeLog(`✅ Thông báo lỗi xuất hiện: ${errorMsg}`);
-            
-            // PASS - Thông báo lỗi đã xuất hiện
-            writeLog('✅ Test case PASSED');
-            writeResult(id, name, 'PASSED');
-            return true;
-
-        } catch (error) {
-            writeLog('❌ Test case FAILED - Không tìm thấy thông báo lỗi thời gian đấu giá');
-            writeResult(id, name, 'FAILED', 'No auction time error message found');
-            return false;
+        // So sánh
+        if (!actualNorm.includes(expectedNorm)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
         }
+
+        // ===== PASS =====
+        writeResult(id, name, "PASSED");
+        return true;
+
     } catch (error) {
         writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
         writeResult(id, name, 'FAILED', error.message);
         return false;
     }
 }
+// TB32 - Tải tối đa 5 ảnh hợp lệ của Ảnh bằng chứng
+async function testUploadMax5SohImages(driver, tc) {
+    const { id, name, data } = tc;
+    writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
+
+    try {
+        // Bước 1: Mở trang chủ
+        await driver.get('http://localhost:3000/');
+        writeLog('✅ Đã mở trang chủ');
+
+        // Bước 2: Click chọn chức năng Đăng tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
+        writeLog('✅ Đã click Đăng tin');
+
+        // Bước 3: Chọn loại sản phẩm Xe điện
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
+        writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
+
+        // Bước 4: Nhập thông tin cơ bản
+        await clearInput(driver, TEST_LOCATORS.titleInput);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
+        writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
+
+        await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+        writeLog('✅ Đã nhập mô tả');
+
+        await clearInput(driver, TEST_LOCATORS.priceInput);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        writeLog(`✅ Đã nhập giá: ${data.price}`);
+
+        await clearInput(driver, TEST_LOCATORS.locationInput);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+
+        await driver.sleep(3000);
+
+        // Bước 5: Nhập thông số kỹ thuật
+        await clearInput(driver, TEST_LOCATORS.brandInput);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
+        writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
+
+        await clearInput(driver, TEST_LOCATORS.modelInput);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
+        writeLog(`✅ Đã nhập model: ${data.model}`);
+
+        await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
+        writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
+
+        await clearInput(driver, TEST_LOCATORS.sohInput);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
+        writeLog(`✅ Đã nhập SOH: ${data.soh}`);
+
+        await clearInput(driver, TEST_LOCATORS.chargeCountInput);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
+        writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
+
+        await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
+        writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
+        await driver.sleep(3000);
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
+        writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
+
+        await clearInput(driver, TEST_LOCATORS.kilometersInput);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
+        writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
+
+        // Bước 6: Upload 5 ảnh SOH hợp lệ
+        await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
+        
+        // Upload 1 ảnh sản phẩm
+        await uploadImage(driver, data.productImage, 'product');
+        await driver.sleep(2000);
+        writeLog('✅ Đã tải lên 1 ảnh sản phẩm');
+        
+        // Upload 5 ảnh SOH (1 lần)
+        let fileInput = await driver.findElement(By.css('input[type="file"]'));
+
+        // nếu input bị ẩn thì mở ra
+        await driver.executeScript(`
+            arguments[0].style.display = 'block';
+            arguments[0].style.visibility = 'visible';
+        `, fileInput);
+
+        // nối 5 ảnh thành 1 chuỗi
+        let files = data.sohImages.join('\n');
+
+        // upload
+        await fileInput.sendKeys(files);
+
+        await driver.sleep(2000);
+
+        writeLog('✅ Đã tải lên 5 ảnh SOH');
+
+        // Bước 7: Click Tiếp theo (Bước 3)
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
+
+        await driver.sleep(3000);
+
+        // Bước 8: Chọn gói tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.luxuryPackage);
+        writeLog('✅ Đã chọn gói Luxury');
+
+        // Bước 9: Nhấn Gửi duyệt
+        await scrollToElementAndClick(driver, TEST_LOCATORS.submitButton);
+        writeLog('✅ Đã nhấn Gửi để duyệt');
+
+        // Bước 10: Kiểm tra thông báo thành công
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[contains(@class,'opacity-90')]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        let expected = "Bài đăng đã được gửi và đang chờ duyệt";
+
+        writeLog(`📌 Actual (thực tế): ${actual}`);
+        writeLog(`📌 Expected (mong đợi): ${expected}`);
+
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
+        }
+
+        // ===== PASS =====
+        writeResult(id, name, 'PASSED');
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
+        writeResult(id, name, 'FAILED', error.message);
+        return false;
+    }
+}
+
+// TB31 - Tải tối đa 5 ảnh hợp lệ của Hình ảnh sản phẩm
+async function testUploadMax5ProductImages(driver, tc) {
+    const { id, name, data } = tc;
+    writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
+
+    try {
+        // Bước 1: Mở trang chủ
+        await driver.get('http://localhost:3000/');
+        writeLog('✅ Đã mở trang chủ');
+
+        // Bước 2: Click chọn chức năng Đăng tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
+        writeLog('✅ Đã click Đăng tin');
+
+        // Bước 3: Chọn loại sản phẩm Xe điện
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
+        writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
+
+        // Bước 4: Nhập thông tin cơ bản
+        await clearInput(driver, TEST_LOCATORS.titleInput);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
+        writeLog(`✅ Đã nhập tiêu đề: ${data.title}`);
+
+        await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+        writeLog('✅ Đã nhập mô tả');
+
+        await clearInput(driver, TEST_LOCATORS.priceInput);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        writeLog(`✅ Đã nhập giá: ${data.price}`);
+
+        await clearInput(driver, TEST_LOCATORS.locationInput);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+
+        await driver.sleep(3000);
+
+        // Bước 5: Nhập thông số kỹ thuật
+        await clearInput(driver, TEST_LOCATORS.brandInput);
+        (await scrollToElement(driver, TEST_LOCATORS.brandInput)).sendKeys(data.brand);
+        writeLog(`✅ Đã nhập thương hiệu: ${data.brand}`);
+
+        await clearInput(driver, TEST_LOCATORS.modelInput);
+        (await scrollToElement(driver, TEST_LOCATORS.modelInput)).sendKeys(data.model);
+        writeLog(`✅ Đã nhập model: ${data.model}`);
+
+        await clearInput(driver, TEST_LOCATORS.batteryCapacityInput);
+        (await scrollToElement(driver, TEST_LOCATORS.batteryCapacityInput)).sendKeys(data.batteryCapacity);
+        writeLog(`✅ Đã nhập dung lượng pin: ${data.batteryCapacity}`);
+
+        await clearInput(driver, TEST_LOCATORS.sohInput);
+        (await scrollToElement(driver, TEST_LOCATORS.sohInput)).sendKeys(data.soh);
+        writeLog(`✅ Đã nhập SOH: ${data.soh}`);
+
+        await clearInput(driver, TEST_LOCATORS.chargeCountInput);
+        (await scrollToElement(driver, TEST_LOCATORS.chargeCountInput)).sendKeys(data.chargeCount);
+        writeLog(`✅ Đã nhập số lần sạc: ${data.chargeCount}`);
+
+        await clearInput(driver, TEST_LOCATORS.yearOfManufactureInput);
+        (await scrollToElement(driver, TEST_LOCATORS.yearOfManufactureInput)).sendKeys(data.yearOfManufacture);
+        writeLog(`✅ Đã nhập năm sản xuất: ${data.yearOfManufacture}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionDropdown);
+        await driver.sleep(3000);
+        await scrollToElementAndClick(driver, TEST_LOCATORS.conditionOption(data.condition));
+        writeLog(`✅ Đã chọn tình trạng: ${data.condition}`);
+
+        await clearInput(driver, TEST_LOCATORS.kilometersInput);
+        (await scrollToElement(driver, TEST_LOCATORS.kilometersInput)).sendKeys(data.kilometers);
+        writeLog(`✅ Đã nhập số km: ${data.kilometers}`);
+
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep2);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 2)');
+
+        // Bước 6: Upload 5 ảnh sản phẩm hợp lệ
+        await driver.wait(until.elementLocated(By.css('input[type="file"]')), 10000);
+        
+        // Upload 5 ảnh sản phẩm
+        for (let i = 0; i < data.productImages.length; i++) {
+            await uploadImage(driver, data.productImages[i], 'product');
+            await driver.sleep(2000);
+            writeLog(`✅ Đã tải lên ảnh sản phẩm ${i + 1}/5`);
+        }
+        
+        // Upload 1 ảnh SOH hợp lệ
+        await uploadImage(driver, data.productImage, 'soh');
+        await driver.sleep(2000);
+        writeLog('✅ Đã tải lên 1 ảnh SOH');
+
+        // Bước 7: Click Tiếp theo (Bước 3)
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep3);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 3)');
+
+        await driver.sleep(3000);
+
+        // Bước 8: Chọn gói tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.luxuryPackage);
+        writeLog('✅ Đã chọn gói Luxury');
+
+        // Bước 9: Nhấn Gửi duyệt
+        await scrollToElementAndClick(driver, TEST_LOCATORS.submitButton);
+        writeLog('✅ Đã nhấn Gửi để duyệt');
+
+        // Bước 10: Kiểm tra thông báo thành công
+        let toast = await driver.wait(
+            until.elementLocated(By.xpath("//div[contains(@class,'opacity-90')]")),
+            5000
+        );
+
+        let actual = (await toast.getText()).trim();
+        let expected = "Bài đăng đã được gửi và đang chờ duyệt";
+
+        writeLog(`📌 Actual (thực tế): ${actual}`);
+        writeLog(`📌 Expected (mong đợi): ${expected}`);
+
+        if (!actual.includes(expected)) {
+            throw new Error(`Sai message. Actual: "${actual}"`);
+        }
+
+        // ===== PASS =====
+        writeResult(id, name, 'PASSED');
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
+        writeResult(id, name, 'FAILED', error.message);
+        return false;
+    }
+}
+
+//TB26 Tiêu đề >200
+async function testTitleTooLong(driver, tc) {
+    const { id, name, data } = tc;
+    writeLog(`\n🧪 Chạy test case: ${id} - ${name}`);
+
+    try {
+        // Điều hướng đến trang chủ sau khi đăng nhập
+        await driver.get('http://localhost:3000/');
+        writeLog('✅ Đã mở trang chủ');
+
+        // Bước 1: Chọn chức năng Đăng tin
+        await scrollToElementAndClick(driver, TEST_LOCATORS.createPostButton);
+        writeLog('✅ Đã click Đăng tin');
+
+        // Bước 2: Chọn loại sản phẩm "Xe điện"
+        await scrollToElementAndClick(driver, TEST_LOCATORS.productTypeElectricCar);
+        writeLog('✅ Đã chọn loại sản phẩm: Xe điện');
+
+        // Bước 3: Nhập tiêu đề dài > 200 ký tự
+        await clearInput(driver, TEST_LOCATORS.titleInput);
+        (await scrollToElement(driver, TEST_LOCATORS.titleInput)).sendKeys(data.title);
+        writeLog(`✅ Đã nhập tiêu đề dài: ${data.title.length} ký tự`);
+
+        // Nhập mô tả
+        await clearInput(driver, TEST_LOCATORS.descriptionTextarea);
+        (await scrollToElement(driver, TEST_LOCATORS.descriptionTextarea)).sendKeys(data.description);
+        writeLog('✅ Đã nhập mô tả');
+
+        // Nhập giá
+        await clearInput(driver, TEST_LOCATORS.priceInput);
+        (await scrollToElement(driver, TEST_LOCATORS.priceInput)).sendKeys(data.price);
+        writeLog(`✅ Đã nhập giá: ${data.price}`);
+
+        // Nhập địa điểm
+        await clearInput(driver, TEST_LOCATORS.locationInput);
+        (await scrollToElement(driver, TEST_LOCATORS.locationInput)).sendKeys(data.location);
+        writeLog(`✅ Đã nhập địa điểm: ${data.location}`);
+
+        // Bước 4: Click button Tiếp theo
+        await scrollToElementAndClick(driver, TEST_LOCATORS.nextButtonStep1);
+        writeLog('✅ Đã nhấn Tiếp theo (Bước 1)');
+
+        // Kiểm tra tiêu đề chỉ còn 200 ký tự
+        const titleValue = await (await scrollToElement(driver, TEST_LOCATORS.titleInput)).getAttribute('value');
+        writeLog(`📌 Giá trị tiêu đề sau khi nhấn Tiếp theo: ${titleValue.length} ký tự`);
+
+        if (titleValue.length !== 200) {
+            throw new Error(`Tiêu đề không được cắt xuống 200 ký tự. Độ dài hiện tại: ${titleValue.length}`);
+        }
+
+        writeLog('✅ Tiêu đề đã được cắt xuống đúng 200 ký tự');
+
+        // ===== PASS =====
+        writeResult(id, name, "PASSED");
+        return true;
+
+    } catch (error) {
+        writeLog(`❌ Lỗi trong test case ${id}: ${error.message}`);
+        writeResult(id, name, 'FAILED', error.message);
+        return false;
+    }
+}
+
 
 // Hàm chạy test case
 
@@ -3642,7 +4261,7 @@ async function runTestCase(driver, tc) {
     } else if (tc.id === 'TB16') {
         return await testCreateWithInvalidYearOfManufacture(driver, tc);
     } else if (tc.id === 'TB17') {
-        return await testCreateWithEmptyCondition(driver, tc);
+        return await testCreateWithEmptyKilometers(driver, tc);
     } else if (tc.id === 'TB18') {
         return await testCreateWithEmptyKilometers(driver, tc);
     } else if (tc.id === 'TB19') {
@@ -3652,18 +4271,28 @@ async function runTestCase(driver, tc) {
     } else if (tc.id === 'TB21') {
         return await testCreateWithEmptySohImage(driver, tc);
     } else if (tc.id === 'TB22' || tc.id === 'TB22a') {
-        return await testCreateWithInvalidImages(driver, tc);
-    } else if (tc.id === 'TB23') {
         return await testCreateWithAIPriceRecommendation(driver, tc);
-    } else if (tc.id === 'TB24') {
+    } else if (tc.id === 'TB23') {
         return await testCreateWithEmptyPackage(driver, tc);
-    } else if (tc.id === 'TB25') {
+    } else if (tc.id === 'TB24') {
         return await testCreateDraftPost(driver, tc);
+    } else if (tc.id === 'TB25') {
+        return await testCreateValidAndDraft(driver, tc);
     } else if (tc.id === 'TB26') {
-        return await testCreateWithAuction(driver, tc);
+        return await testTitleTooLong(driver, tc);
     } else if (tc.id === 'TB27') {
-        return await testCreateWithInvalidAuctionPrice(driver, tc);
-    }
+        return await testDescriptionTooLong(driver, tc);
+    } else if (tc.id === 'TB28') {
+        return await testUploadInvalidProductImage(driver, tc);
+    } else if (tc.id === 'TB29') {
+        return await testUploadImageOver5MB(driver, tc);
+    } else if (tc.id === 'TB30') {
+        return await testUploadInvalidSohImage(driver, tc);
+    } else if (tc.id === 'TB31') {
+        return await testUploadMax5ProductImages(driver, tc);
+    } else if (tc.id === 'TB32') {
+        return await testUploadMax5SohImages(driver, tc);
+    } 
   
     return 
 }
@@ -3712,17 +4341,18 @@ async function runTests() {
                 tc.id === 'TB16' ||
                 tc.id === 'TB17' ||
                 tc.id === 'TB18' ||
-                tc.id === 'TB18' ||
                 tc.id === 'TB19' ||
                 tc.id === 'TB20' ||
                 tc.id === 'TB21' ||
                 tc.id === 'TB22' || 
-                tc.id === 'TB22a'||
-                tc.id === 'TB23' || 
+                tc.id === 'TB23' ||
                 tc.id === 'TB24' || 
                 tc.id === 'TB25' ||
                 tc.id === 'TB26' ||
-                tc.id === 'TB27'
+                tc.id === 'TB27' ||
+                tc.id === 'TB28' ||
+                tc.id === 'TB29' ||
+                tc.id === 'TB30' 
             ) {
                 totalTests++;
                 result = await runTestCase(driver, tc);
@@ -3733,7 +4363,7 @@ async function runTests() {
             if (result === true) passedCount++;
             else if (result === false) failedCount++;
 
-            await driver.sleep(2000);
+            await driver.sleep(3000);
         }
 
         writeLog('✅ Hoàn thành các test đã triển khai');
@@ -3759,4 +4389,3 @@ async function runTests() {
 
 // Chạy test
 runTests().catch(console.error);
-

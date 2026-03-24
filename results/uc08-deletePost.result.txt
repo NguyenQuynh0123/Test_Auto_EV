@@ -1,7 +1,7 @@
 ===== KẾT QUẢ TEST XÓA BÀI ĐĂNG =====
-XB01: Xóa bài đăng ở trạng thái Đã duyệt: FAIL ❌
+XB01: Xóa bài đăng ở trạng thái Đã duyệt: PASS ✅
 XB02: Hủy thao tác xóa bài đăng: PASS ✅
-XB03: Xóa bài đăng ở trạng thái Nháp: PASS ✅
+XB03: Xóa bài đăng ở trạng thái Nháp: FAIL ❌
 XB04: Xóa bài đăng ở trạng thái Chờ duyệt: PASS ✅
 XB05: Xóa bài đăng ở trạng thái Bị từ chối: FAIL ❌
 

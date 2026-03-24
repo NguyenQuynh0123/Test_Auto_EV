@@ -27,7 +27,6 @@
     {
       "id": "BL4",
       "name": "Chỉ lọc theo Địa điểm",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vào ô input nhập địa điểm: //input[@placeholder='VD: Hà Nội, TP.HCM...'] 2.Nhập giá trị 3. Quan sát sản phẩm tự hiện sau vài giây số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "location": "Hà Nội"
       },
@@ -36,7 +35,6 @@
     {
       "id": "BL5",
       "name": "Chỉ lọc theo Khoảng giá Từ",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vào ô input nhập giá đó có xpath là (//input[@placeholder='Từ'])[1] 2. Nhập giá vào 3.số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "priceMin": "32000000"
       },
@@ -45,7 +43,6 @@
     {
       "id": "BL6",
       "name": "Chỉ lọc theo khoảng giá Đến",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vao ô nhập giá có xpath (//input[@placeholder='Đến'])[1] 2. Nhập giá trị vào ô đó 3.số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "priceMax": "20000000"
       },
@@ -54,7 +51,6 @@
     {
       "id": "BL7",
       "name": "Chỉ lọc theo Năm sản xuất từ",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vào ô nhập năm sản suất từ có xpath là //label[contains(normalize-space(),'Năm sản xuất')]/following::input[@placeholder='Từ'][1] 2. Nhập data 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "yearFrom": "2023"
       },
@@ -63,7 +59,6 @@
     {
       "id": "BL8",
       "name": "Chỉ lọc theo Năm sản xuất đến",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Clcik vào ô Nhập năm sản xuất đến: //label[contains(normalize-space(),'Năm sản xuất')]/following::input[@placeholder='Đến'][1] 2. Nhập data 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "yearTo": "2023"
       },
@@ -72,7 +67,6 @@
     {
       "id": "BL9",
       "name": "Chỉ lọc theo Dung lượng pin Từ",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Clcik vào ô nhập dung lượng pin từ //label[contains(normalize-space(),'Dung lượng pin')]/following::input[@placeholder='Từ'][1] 2. Nhập data 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "batteryFrom": "4"
       },
@@ -81,7 +75,6 @@
     {
       "id": "BL10",
       "name": "Chỉ lọc theo Dung lượng pin Đến",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Clcik vào ô nhập dung lượng pin đến : //label[contains(normalize-space(),'Dung lượng pin')]/following::input[@placeholder='Đến'][1] 2. Nhập data 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "batteryTo": "4"
       },
@@ -90,7 +83,6 @@
     {
       "id": "BL11",
       "name": "Chỉ lọc theo tình trạng",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Mở dropdown của tình trạng có//label[contains(text(),'Tình trạng')]/following-sibling::button[@role=\"combobox\"] 2. Chọn tình trạng có xpath : //div[@role='option']//span[normalize-space()='Đã sử dụng - Như mới'] 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "status": "Đã sử dụng - Như mới"
       },
@@ -99,7 +91,6 @@
     {
       "id": "BL12",
       "name": "Chỉ lọc theo loại đăng",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Mở dropdown loại đăng có///label[contains(text(),'Loại đăng')]/following-sibling::button[@role=\"combobox\"] 2. Chọn loại đăng có xpath : //div[@role='option']//span[contains(normalize-space(.),'Mua bán thường')] 3. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "postType": "Mua bán thường"
       },
@@ -108,7 +99,6 @@
     {
       "id": "BL13",
       "name": "Lọc theo nhiều tiêu chí kết hợp",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Mở dropdown của danh mục có ://label[contains(text(),'Danh mục')]/following-sibling::button[@role=\"combobox\"] 2. Chọn xe điện có xpath : //div[@role='option']//span[normalize-space()='Xe điện'], nhập data 3. Click vào ô input có xpath : //input[@placeholder='VD: VinFast, Tesla...'] Nhập giá trị vào ô input 4. số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "category": "Xe điện",
         "brand": "Honda"
@@ -118,7 +108,6 @@
     {
       "id": "BL14",
       "name": "Điều chỉnh bộ lọc nhiều lần",
-      "steps": "0. Click button mở rộng có xpath : //button[contains(text(),'Mở rộng')] 1. Click vao ô nhập giá có xpath (//input[@placeholder='Đến'])[1] 2. Nhập giá trị lần 1 vào ô đó 3. Quan sát số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span 4. nhập lại giá trị lần 2 vào ô giá 5.quan sát sau khi đã thay đổi số sản phẩm hiện ở //p[contains(text(),'Tìm thấy')]//span",
       "data": {
         "priceFrom1": "10000000",
         "priceFrom2": "70000000"

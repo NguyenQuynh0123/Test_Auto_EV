@@ -342,19 +342,7 @@
     },
     {
       "id": "TB21",
-      "name": "Ảnh sản phẩm và ảnh bằng chứng SOH/KM không hợp lệ",
-      "variations": [
-        {
-          "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\anhTren5MB.jpg",
-          "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\anhTren5MB.jpg",
-          "description": "Cả 2 ảnh > 5MB"
-        },
-        {
-          "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\file.txt",
-          "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\file.txt",
-          "description": "Cả 2 file không phải ảnh"
-        }
-      ],
+      "name": "Ảnh sản phẩm lớn hơn 5MB",
       "data": {
         "title": "Xe điện BYD Song Plus",
         "description": "Xe điện BYD Song Plus nguyên zin, chạy an toàn. Nội thất vô cùng tiện nghi, gương chiếu hậu điều chỉnh điện, không gian rộng rãi.",
@@ -368,6 +356,8 @@
         "yearOfManufacture": "2023",
         "condition": "Đã sử dụng - Như mới",
         "kilometers": "300",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\anhTren5MB.jpg",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
         "package": "Gói Luxury"
       }
     },
@@ -436,34 +426,51 @@
     },
     {
       "id": "TB25",
-      "name": "Bật chế độ đấu giá với thông tin hợp lệ",
+      "name": "Tạo bài lưu nháp xe điện",
       "data": {
-        "title": "Xe điện BMW i3 - Đấu giá",
-        "description": "Xe điện BMW i3 động cơ mạnh mẽ, thiết kế hiện đại. Nội thất cao cấp, trang bị công nghệ an toàn tiên tiến.",
-        "price": "600000000",
+        "title": "Xe điện Hyundai Ioniq 5",
+        "description": "Xe được bảo quản tốt, còn mới. Nội thất xe được thiết kế với vật liệu cao cấp và thân thiện môi trường, như nhựa tái chế và sợi tự nhiên.",
+        "price": "500000000",
         "location": "Hà Nội",
-        "brand": "BMW",
-        "model": "i3",
-        "batteryCapacity": "42",
-        "soh": "98",
-        "chargeCount": "2",
-        "yearOfManufacture": "2024",
+        "brand": "Hyundai",
+        "model": "Hyundai Ioniq 5",
+        "batteryCapacity": "58",
+        "soh": "90",
+        "chargeCount": "5",
+        "yearOfManufacture": "2023",
         "condition": "Đã sử dụng - Như mới",
-        "kilometers": "30",
+        "kilometers": "100",
         "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
         "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
-        "package": "Gói Luxury",
-        "auctionEnabled": true,
-        "startingBid": "45000000",
-        "buyNowPrice": "50000000"
+        "package": "Gói Luxury"
       }
     },
     {
       "id": "TB26",
-      "name": "Giá không hợp lệ tại chế độ đấu giá (với bài đã duyệt và bài chờ duyệt)",
+      "name": "Tiêu đề nhiều hơn 200 ký tự",
       "data": {
-        "title": "Xe điện Audi e-tron - Đấu giá",
-        "description": "Xe điện Audi e-tron với công nghệ tiên tiến, thiết kế sang trọng. Bảo quản tốt, còn như mới.",
+        "title": "Xe điện Tesla Model 3 với công nghệ Autopilot tiên tiến, hiệu năng cao, tiết kiệm nhiên liệu, an toàn tuyệt đối, thiết kế sang trọng, nội thất cao cấp, công nghệ sạc nhanh, phạm vi di chuyển xa, hỗ trợ lái xe tự động, tích hợp AI thông minh, kết nối internet, cập nhật OTA, camera 360 độ, cảm biến tiên tiến, hệ thống an toàn chủ động, phanh tự động, cảnh báo va chạm, hỗ trợ giữ làn, điều khiển hành trình thích ứng, màn hình cảm ứng lớn, âm thanh chất lượng cao, không gian nội thất rộng rãi, tiện nghi đầy đủ, bảo hành dài hạn, dịch vụ hậu mãi tốt, giá cả cạnh tranh, uy tín từ thương hiệu Tesla, được yêu thích trên toàn thế giới, phù hợp cho gia đình và doanh nghiệp, tiết kiệm chi phí vận hành, thân thiện với môi trường, giảm phát thải CO2, góp phần bảo vệ hành tinh, công nghệ xanh, tương lai bền vững, đổi mới liên tục, dẫn đầu ngành công nghiệp xe điện, tầm nhìn xa, chiến lược phát triển mạnh mẽ, mạng lưới trạm sạc rộng khắp, trải nghiệm lái xe tuyệt vời, cảm giác lái mượt mà, tăng tốc nhanh chóng, vận tốc tối đa cao, pin lithium-ion chất lượng, tuổi thọ pin lâu dài, sạc nhanh chóng, thời gian sạc ngắn, tiện lợi cho người dùng, ứng dụng di động tiện ích, theo dõi xe từ xa, điều khiển từ xa, khởi động từ xa, khóa mở từ xa, cảnh báo an ninh, tích hợp với nhà thông minh, tương thích với nhiều thiết bị, trải nghiệm người dùng tối ưu, công nghệ tiên tiến nhất, đổi mới không ngừng, tầm nhìn tương lai, phát triển bền vững, bảo vệ môi trường, giảm thiểu ô nhiễm, góp phần xây dựng thế giới xanh hơn, sạch hơn, tốt hơn cho mọi người.",
+        "description": "Mô tả xe điện Tesla Model 3",
+        "price": "500000000",
+        "location": "Hà Nội"
+      }
+    },
+    {
+      "id": "TB27",
+      "name": "Mô tả nhiều hơn 5000 ký tự",
+      "data": {
+        "title": "Xe điện BMW i3",
+        "description": "Xe điện BMW i3 là một chiếc xe hatchback compact được thiết kế với công nghệ tiên tiến và thân thiện với môi trường. Xe được trang bị động cơ điện hiệu suất cao, cung cấp lực mạnh mẽ và gia tốc nhanh chóng. Động cơ điện của BMW i3 sản xuất mô-men xoắn tối đa ngay từ những vòng quay đầu tiên, mang lại trải nghiệm lái xe vô cùng mượt mà và phản ứng nhanh. Hệ thống pin lithium-ion tiên tiến cho phép xe đi được khoảng cách dài trên một lần sạc. Pin được thiết kế để có tuổi thọ dài và hiệu suất ổn định, giúp bạn có thể sử dụng xe hàng ngày mà không lo lắng về năng lượng. Ngoài ra, pin có khả năng sạc nhanh, chỉ mất một vài giờ để sạc đầy từ 10% đến 80% dung lượng. Bên ngoài, BMW i3 có thiết kế độc đáo và hiện đại với cửa mở ngược kế thừa từ những chiếc BMW lừng danh. Các cửa này không chỉ mang tính thẩm mỹ mà còn giúp tối ưu hóa không gian bên trong xe, cho phép dễ dàng vào ra, đặc biệt hữu ích trong những không gian đỗ xe hẹp. Nội thất của BMW i3 được thiết kế tối giản nhưng sang trọng, với việc sử dụng các vật lXe điện BMW i3 là một chiếc xe hatchback compact được thiết kế với công nghệ tiên tiến và thân thiện với môi trường. Xe được trang bị động cơ điện hiệu suất cao, cung cấp lực mạnh mẽ và gia tốc nhanh chóng. Động cơ điện của BMW i3 sản xuất mô-men xoắn tối đa ngay từ những vòng quay đầu tiên, mang lại trải nghiệm lái xe vô cùng mượt mà và phản ứng nhanh. Hệ thống pin lithium-ion tiên tiến cho phép xe đi được khoảng cách dài trên một lần sạc. Pin được thiết kế để có tuổi thọ dài và hiệu suất ổn định, giúp bạn có thể sử dụng xe hàng ngày mà không lo lắng về năng lượng. Ngoài ra, pin có khả năng sạc nhanh, chỉ mất một vài giờ để sạc đầy từ 10% đến 80% dung lượng. Bên ngoài, BMW i3 có thiết kế độc đáo và hiện đại với cửa mở ngược kế thừa từ những chiếc BMW lừng danh. Các cửa này không chỉ mang tính thẩm mỹ mà còn giúp tối ưu hóa không gian bên trong xe, cho phép dễ dàng vào ra, đặc biệt hữu ích trong những không gian đỗ xe hẹp. Nội thất của BMW i3 được Xe điện BMW i3 là một chiếc xe hatchback compact được thiết kế với công nghệ tiên tiến và thân thiện với môi trường. Xe được trang bị động cơ điện hiệu suất cao, cung cấp lực mạnh mẽ và gia tốc nhanh chóng. Động cơ điện của BMW i3 sản xuất mô-men xoắn tối đa ngay từ những vòng quay đầu tiên, mang lại trải nghiệm lái xe vô cùng mượt mà và phản ứng nhanh. Hệ thống pin lithium-ion tiên tiến cho phép xe đi được khoảng cách dài trên một lần sạc. Pin được thiết kế để có tuổi thọ dài và hiệu suất ổn định, giúp bạn có thể sử dụng xe hàng ngày mà không lo lắng về năng lượng. Ngoài ra, pin có khả năng sạc nhanh, chỉ mất một vài giờ để sạc đầy từ 10% đến 80% dung lượng. Bên ngoài, BMW i3 có thiết kế độc đáo và hiện đại với cửa mở ngược kế thừa từ những chiếc BMW lừng danh. Các cửa này không chỉ mang tính thẩm mỹ mà còn giúp tối ưu hóa không gian bên trong xe, cho phép dễ dàng vào ra, đặc biệt hữu ích trong những không gian đỗ xe hẹp. Nội thất của BMW i3 được thiết kế tối giản nhưng sang trọng, với việc sử dụng các vật liệu bền vững và tái chế. Ghế ngồi được thiết kế ergonomic để mang lại sự thoải mái tối đa, đặc biệt khi láXe điện BMW i3 là một chiếc xe hatchback compact được thiết kế với công nghệ tiên tiến và thân thiện với môi trường. Xe được trang bị động cơ điện hiệu suất cao, cung cấp lực mạnh mẽ và gia tốc nhanh chóng. Động cơ điện của BMW i3 sản xuất mô-men xoắn tối đa ngay từ những vòng quay đầu tiên, mang lại trải nghiệm lái xe vô cùng mượt mà và phản ứng nhanh. Hệ thống pin lithium-ion tiên tiến cho phép xe đi được khoảng cách dài trên một lần sạc. Pin được thiết kế để có tuổi thọ dài và hiệu suất ổn định, giúp bạn có thể sử dụng xe hàng ngày mà không lo lắng về năng lượng. Ngoài ra, pin có khả năng sạc nhanh, chỉ mất một vài giờ để sạc đầy từ 10% đến 80% dung lượng. Bên ngoài, BMW i3 có thiết kế độc đáo và hiện đại với cửa mở ngược kế thừa từ những chiếc BMW lừng danh. Các cửa này không chỉ mang tính thẩm mỹ mà còn giúp tối ưu hóa không gian bên trong xe, cho phép dễ dàng vào ra, đặc biệt hữu ích trong những không gian đỗ xe hẹp. Nội thất của BMW i3 được thiết kế tối giản nhưng sang trọng, với việc sử dụng các vật liệu bền vững và tái chế. Ghế ngồi được thiết kế ergonomic để mang lại sự thoải mái tối đa, đặc biệt khi láXe điện BMW i3 là một chiếc xe hatchback compact được thiết kế với công nghệ tiên tiến và thân thiện với môi trường. Xe được trang bị động cơ điện hiệu suất cao, cung cấp lực mạnh mẽ và gia tốc nhanh chóng. Động cơ điện của BMW i3 sản xuất mô-men xoắn tối đa ngay từ những vòng quay đầu tiên, mang lại trải nghiệm lái xe vô cùng mượt mà và phản ứng nhanh. Hệ thống pin lithium-ion tiên tiến cho phép xe đi được khoảng cách dài trên một lần sạc. Pin được thiết kế để có tuổi thọ dài và hiệu suất ổn định, giúp bạn có thể sử dụng xe hàng ngày mà không lo lắng về năng lượng. Ngoài ra, pin có khả năng sạc nhanh, chỉ mất một vài giờ để sạc đầy từ 10% đến 80% dung lượng. Bên ngoài, BMW i3 có thiết kế độc đáo và hiện đại với cửa mở ngược kế thừa từ những chiếc BMW lừng danh. Các cửa này không chỉ mang tính thẩm mỹ mà còn giúp tối ưu hóa không gian bên trong xe, cho phép dễ dàng vào ra, đặc biệt hữu ích trong những không gian đỗ xe hẹp. Nội thất của BMW i3 được thiết kế tối giản nhưng sang trọng, với việc sử dụng các vật liệu bền vững và tái chế. Ghế ngồi được thiết kế ergonomic để mang lại sự thoải mái tối đa, đặc biệt khi láXe điện BMW i3 là một chiếc xe hatchback compact được thiết kế với công nghệ tiên tiến và thân thiện với môi trường. Xe được trang bị động cơ điện hiệu suất cao, cung cấp lực mạnh mẽ và gia tốc nhanh chóng. Động cơ điện của BMW i3 sản xuất mô-men xoắn tối đa ngay từ những vòng quay đầu tiên, mang lại trải nghiệm lái xe vô cùng mượt mà và phản ứng nhanh. Hệ thống pin lithium-ion tiên tiến cho phép xe đi được khoảng cách dài trên một lần sạc. Pin được thiết kế để có tuổi thọ dài và hiệu suất ổn định, giúp bạn có thể sử dụng xe hàng ngày mà không lo lắng về năng lượng. Ngoài ra, pin có khả năng sạc nhanh, chỉ mất một vài giờ để sạc đầy từ 10% đến 80% dung lượng. Bên ngoài, BMW i3 có thiết kế độc đáo và hiện đại với cửa mở ngược kế thừa từ những chiếc BMW lừng danh. Các cửa này không chỉ mang tính thẩm mỹ mà còn giúp tối ưu hóa không gian bên trong xe, cho phép dễ dàng vào ra, đặc biệt hữu ích trong những không gian đỗ xe hẹp. Nội thất của BMW i3 được thiết kế tối giản nhưng sang trọng, với việc sử dụng các vật liệu bền vững và tái chế. Ghế ngồi được thiết kế ergonomic để mang lại sự thoải mái tối đa, đặc biệt khi láthiết kế tối giản nhưng sang trọng, với việc sử dụng các vật liệu bền vững và tái chế. Ghế ngồi được thiết kế ergonomic để mang lại sự thoải mái tối đa, đặc biệt khi láiệu bền vững và tái chế. Ghế ngồi được thiết kế ergonomic để mang lại sự thoải mái tối đa, đặc biệt khi lái xe trong thành phố. Hệ thống điều hòa độc lập cho từng hàng ghế giúp hành khách có thể điều chỉnh nhiệt độ theo ý thích. Công nghệ trong BMW i3 rất ấn tượng, bao gồm hệ thống thông tin giải trí tích hợp với công nghệ BMW ConnectedDrive, cho phép bạn kiểm soát nhiều chức năng của xe thông qua điện thoại thông minh hoặc bằng giọng nói. Hệ thống này cũng cung cấp thông tin về tình trạng pin, trạm sạc gần nhất và hướng dẫn lái xe tiết kiệm năng lượng. An toàn là ưu tiên hàng đầu với BMW i3, được trang bị các tính năng an toàn tích hợp như phanh tự động khẩn cấp, cảnh báo va chạm phía trước, hỗ trợ giữ làn đường và nhiều hệ thống hỗ trợ lái khác. Khung xe được thiết kế để cung cấp bảo vệ tối đa cho các hành khách trong trường hợp xảy ra tai nạn. Hiệu suất năng lượng của BMW i3 là một trong những điểm nổi bật, với mức tiêu thụ năng lượng rất thấp so với các xe chạy xăng tương tự. Xe có khả năng đi xa trên một lần sạc, làm cho nó trở thành một lựa chọn thực tế cho những người đi làm hàng ngày hoặc sử dụng xe trong thành phố. Bộ pin được đặt ở đáy xe, giúp cải thiện trọng lượng và cấu hình động học của xe. BMW i3 cũng hỗ trợ công nghệ sạc hai chiều, cho phép xe không chỉ nhận năng lượng từ lưới điện mà còn có thể cung cấp năng lượng ngược lại. Điều này mở ra những khả năng mới cho việc sử dụng năng lượng tái tạo và quản lý lưới điện thông minh. Ngoài ra, BMW i3 còn có khả năng tích hợp với các ứng dụng di động khác nhau, cho phép người dùng kiểm tra tình trạng xe, lịch sử sạc pin, và thậm chí điều khiển điều hòa từ xa. Bảo hành của BMW i3 thường rất tốt, với bảo hành toàn bộ xe khoảng 3-5 năm tùy vào thị trường, và bảo hành pin có thể lên đến 8-10 năm hoặc với số dặm nhất định. Dịch vụ bảo trì định kỳ cũng có sẵn với giá cạnh tranh. Khi nói đến phong cách, BMW i3 mang lại một thông điệp rõ ràng: bạn là người suy nghĩ tương lai và quan tâm đến môi trường. Những người chọn BMW i3 thường là những người sáng suốt, tìm kiếm một sự cân bằng giữa hiệu suất, công nghệ và trách nhiệm môi trường. Xe được coi là một biểu tượng của tiến bộ xã hội và tiên phong trong ngành công nghiệp ô tô. Cuối cùng, BMW i3 là một chiếc xe tuyệt vời cho những ai muốn lái xe điện hàng ngày mà không phải hy sinh hiệu suất, công nghệ hay phong cách. Với nhiều tính năng ấn tượng, thiết kế độc đáo và hiệu suất năng lượng xuất sắc, BMW i3 chắc chắn xứng đáng được xem xét bởi bất kỳ ai đang tìm kiếm một chiếc xe điện cao cấp và thiết thực. Hãy trải nghiệm sự khác biệt mà BMW i3 có thể mang lại cho cuộc sống hàng ngày của bạn và cảm nhận cách nó giúp bạn đóng góp vào một tương lai bền vững hơn.",
+        "price": "600000000",
+        "location": "Hà Nội"
+      }
+    },
+    {
+      "id": "TB29",
+      "name": "Ảnh bằng chứng >5MB",
+      "data": {
+        "title": "Xe điện Audi e-tron",
+        "description": "Xe điện Audi e-tron với công nghệ tiên tiến, hiệu suất cao, bảo quản tốt.",
         "price": "700000000",
         "location": "Hà Nội",
         "brand": "Audi",
@@ -475,36 +482,101 @@
         "condition": "Đã sử dụng - Như mới",
         "kilometers": "50",
         "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
-        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
-        "package": "Gói Luxury",
-        "auctionEnabled": true,
-        "startingBid": "45000000",
-        "buyNowPrice": "40000000"
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\anhTren5MB.jpg"
       }
     },
     {
-      "id": "TB27",
-      "name": "Thời gian kết thúc đấu giá không hợp lệ",
+      "id": "TB28",
+      "name": "Ảnh sản phẩm là file không hợp lệ",
       "data": {
-        "title": "Xe điện Tesla Model 3 - Đấu giá",
-        "description": "Xe điện Tesla Model 3 với công nghệ Autopilot, hiệu năng cao. Bảo quản tốt, còn như mới.",
-        "price": "800 000 000",
+        "title": "Xe điện Mercedes-Benz EQC",
+        "description": "Xe điện Mercedes-Benz EQC với thiết kế sang trọng, công nghệ tiên tiến.",
+        "price": "750000000",
+        "location": "Hà Nội",
+        "brand": "Mercedes-Benz",
+        "model": "EQC",
+        "batteryCapacity": "80",
+        "soh": "92",
+        "chargeCount": "4",
+        "yearOfManufacture": "2023",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "60",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\file.txt",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png"
+      }
+    },
+    {
+      "id": "TB30",
+      "name": "Ảnh bằng chứng là 1 file không hợp lệ",
+      "data": {
+        "title": "Xe điện Porsche Taycan",
+        "description": "Xe điện Porsche Taycan với hiệu suất cao, động cơ mạnh mẽ.",
+        "price": "800000000",
+        "location": "Hà Nội",
+        "brand": "Porsche",
+        "model": "Taycan",
+        "batteryCapacity": "100",
+        "soh": "96",
+        "chargeCount": "2",
+        "yearOfManufacture": "2024",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "40",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
+        "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\file.txt"
+      }
+    },
+    {
+      "id": "TB31",
+      "name": "Tải tối đa 5 ảnh hợp lệ của Hình ảnh sản phẩm",
+      "data": {
+        "title": "Xe điện Tesla Model S",
+        "description": "Xe điện Tesla Model S với công nghệ Autopilot tiên tiến, hiệu năng cao tuyệt vời.",
+        "price": "850000000",
         "location": "Hà Nội",
         "brand": "Tesla",
-        "model": "Model 3",
-        "batteryCapacity": "75",
-        "soh": "96",
+        "model": "Model S",
+        "batteryCapacity": "100",
+        "soh": "98",
         "chargeCount": "1",
         "yearOfManufacture": "2024",
         "condition": "Đã sử dụng - Như mới",
-        "kilometers": "10",
-        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5.jpg",
+        "kilometers": "20",
+        "productImages": [
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Mercedes Benz EQS-km.png",
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Pin-xe-o-to-dien-vinfast-vf6.png",
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Pin-xe-o-to-dien-vinfast-vf6-SOH.png",
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\vinfast vf5-km.png",
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\vinfast vf5-km.png"
+        ],
         "sohImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Hyundai Ioniq 5-km.png",
-        "package": "Gói Luxury",
-        "auctionEnabled": true,
-        "startingBid": "800 000 000",
-        "buyNowPrice": "900 000 000",
-        "auctionEndTime": "2026-03-03T17:00"
+        "package": "Gói Luxury"
+      }
+    },
+    {
+      "id": "TB32",
+      "name": "Tải tối đa 5 ảnh hợp lệ của Ảnh bằng chứng",
+      "data": {
+        "title": "Xe điện Lamborghini LM002",
+        "description": "Xe điện Lamborghini LM002 với thiết kế sang trọng, hiệu năng siêu cao.",
+        "price": "900000000",
+        "location": "Hà Nội",
+        "brand": "Lamborghini",
+        "model": "LM002",
+        "batteryCapacity": "110",
+        "soh": "99",
+        "chargeCount": "1",
+        "yearOfManufacture": "2024",
+        "condition": "Đã sử dụng - Như mới",
+        "kilometers": "15",
+        "productImage": "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Mercedes Benz EQS-km.png",
+        "sohImages": [
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Pin-xe-o-to-dien-vinfast-vf6.png",
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Pin-xe-o-to-dien-vinfast-vf6-SOH.png",
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\vinfast vf5-km.png",
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\vinfast vf5-km.png",
+          "C:\\Users\\quynh\\OneDrive - Hanoi University of Mining and Geology\\Đồ án\\Ảnh xe, soh\\Mercedes Benz EQS-km.png"
+        ],
+        "package": "Gói Luxury"
       }
     }
   ]
